@@ -1,4 +1,4 @@
-System.register(["./index-legacy-ukhvtLQA.js"],function(t,e){"use strict";var o,n;return{setters:[t=>{o=t.j,n=t.x}],execute:function(){
+System.register(["./index-legacy-DN3q3oNC.js"],function(t,e){"use strict";var o,n;return{setters:[t=>{o=t.j,n=t.x}],execute:function(){
 /*!
 			 * (C) Ionic http://ionicframework.com - MIT License
 			 */

@@ -522,7 +522,7 @@ export default function Cart() {
               title="Your cart is empty"
               description="Add frames from scan, ID entry, or recommendations."
               actionLabel="Browse Frames"
-              onAction={() => navigate('/recommendations')}
+              onAction={() => navigate('/frames')}
             />
           </div>
         ) : (

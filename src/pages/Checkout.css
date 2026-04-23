@@ -87,7 +87,7 @@
 .ck-body {
   padding: clamp(12px, 2vw, 22px) var(--page-pad-x, 20px)
     calc(clamp(120px, 14vw, 180px) + env(safe-area-inset-bottom));
-  max-width: 880px;
+  max-width: 1200px;
   margin-inline: auto;
   display: flex;
   flex-direction: column;
@@ -680,7 +680,7 @@
   gap: clamp(12px, 2vw, 18px);
   padding: clamp(12px, 1.8vw, 16px) clamp(16px, 2.4vw, 22px)
     calc(clamp(12px, 1.8vw, 16px) + env(safe-area-inset-bottom));
-  max-width: 880px;
+  max-width: 1200px;
   margin-inline: auto;
   width: 100%;
   box-sizing: border-box;
@@ -781,24 +781,43 @@
   height: 100%;
 }
 
-/* ==================== Small screens ==================== */
+/* ==================== Responsive ==================== */
 
+/* Small phones (≤ 480px) */
+@media (max-width: 480px) {
+  .ck-footer__inner {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .ck-footer__cta {
+    justify-content: center;
+    min-width: unset;
+    width: 100%;
+  }
+}
+
+/* Mobile (≤ 640px) */
 @media (max-width: 640px) {
   .ck-secure-chip {
     padding: 6px 10px;
   }
+
   .ck-pm {
     grid-template-columns: auto 1fr auto;
     row-gap: 10px;
   }
+
   .ck-pm__brands {
     grid-column: 1 / -1;
     flex-wrap: wrap;
   }
+
   .ck-pickup__row {
     grid-template-columns: auto 1fr;
     row-gap: 10px;
   }
+
   .ck-pickup__live {
     grid-column: 1 / -1;
     flex-direction: row;
@@ -806,11 +825,204 @@
     gap: 6px;
     padding-left: 0;
   }
+
   .ck-footer__inner {
     flex-direction: column;
     align-items: stretch;
   }
+
   .ck-footer__cta {
     justify-content: center;
+    min-width: unset;
   }
+}
+
+/* Desktop two-column layout (≥ 1024px): summary panel pinned on the right */
+@media (min-width: 1024px) {
+  .ck-body {
+    display: grid;
+    grid-template-columns: 1fr minmax(320px, 400px);
+    align-items: start;
+    column-gap: clamp(20px, 2.5vw, 36px);
+  }
+
+  /* Left column: intro + pickup + payment */
+  .ck-intro      { grid-column: 1; }
+  .ck-pickup     { grid-column: 1; }
+  .ck-payment    { grid-column: 1; }
+  .ck-mock       { grid-column: 1; }
+
+  /* Right column: order summary sticky */
+  .ck-summary {
+    grid-column: 2;
+    grid-row: 1 / span 10;
+    position: sticky;
+    top: clamp(76px, 9vw, 92px);
+  }
+
+  .ck-footer__inner {
+    max-width: 1200px;
+  }
+}
+
+/* ==================== UPI pay modal ==================== */
+
+.ck-upi-ionmodal {
+  --width: min(92vw, 400px);
+  --max-width: 400px;
+  --max-height: min(88vh, 640px);
+  --border-radius: 22px;
+  --box-shadow: 0 24px 48px -20px rgba(0, 0, 68, 0.45);
+}
+
+.ck-upi-ionmodal::part(backdrop) {
+  background: rgba(0, 0, 40, 0.42);
+}
+
+.ck-upi-modal__ionhead {
+  box-shadow: none;
+}
+
+.ck-upi-modal__toolbar {
+  --background: #ffffff;
+  --border-width: 0;
+  --min-height: 56px;
+  --padding-top: 8px;
+  --padding-bottom: 8px;
+}
+
+.ck-upi-modal__title {
+  font-size: clamp(17px, 2vw, 19px) !important;
+  font-weight: 800 !important;
+  color: #000042 !important;
+  padding-inline: 8px;
+}
+
+.ck-upi-modal__close {
+  --color: #000042;
+  font-weight: 800;
+  font-size: 15px;
+}
+
+.ck-upi-modal__ioncontent {
+  --background: #ffffff;
+}
+
+.ck-upi-modal {
+  padding: clamp(12px, 2vw, 20px) clamp(18px, 3vw, 24px)
+    calc(20px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: clamp(12px, 2vw, 16px);
+}
+
+.ck-upi-modal__eyebrow {
+  margin: 0;
+  font-size: clamp(11px, 1.3vw, 12px);
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: rgba(0, 0, 68, 0.55);
+}
+
+.ck-upi-modal__lead {
+  margin: 0;
+  font-size: clamp(13px, 1.5vw, 15px);
+  color: rgba(0, 0, 68, 0.68);
+  line-height: 1.45;
+  font-weight: 600;
+}
+
+.ck-upi-modal__qrwrap {
+  align-self: center;
+  width: min(240px, 72vw);
+  aspect-ratio: 1;
+  padding: clamp(10px, 2vw, 14px);
+  border-radius: 16px;
+  background: linear-gradient(165deg, #f2e6cc 0%, #ece0c2 55%, #e3d3ae 100%);
+  border: 1px solid rgba(0, 0, 68, 0.08);
+  box-shadow: 0 8px 20px -16px rgba(0, 0, 68, 0.22);
+}
+
+.ck-upi-qr {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.ck-upi-modal__amt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 4px 0 0;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: rgba(0, 0, 68, 0.04);
+  font-size: clamp(13px, 1.5vw, 15px);
+  color: rgba(0, 0, 68, 0.72);
+  font-weight: 700;
+}
+
+.ck-upi-modal__amt strong {
+  font-size: clamp(17px, 2vw, 20px);
+  font-weight: 800;
+  color: #000042;
+  letter-spacing: -0.02em;
+}
+
+.ck-upi-modal__cta {
+  appearance: none;
+  border: 0;
+  border-radius: 999px;
+  margin-top: 4px;
+  padding: clamp(14px, 2vw, 16px) clamp(22px, 3vw, 28px);
+  background: #000042 !important;
+  color: #ffffff !important;
+  font-size: clamp(15px, 1.8vw, 17px);
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  box-shadow: 0 12px 28px -16px rgba(0, 0, 68, 0.55);
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.12s ease, box-shadow 0.2s ease;
+}
+
+.ck-upi-modal__cta:active {
+  transform: scale(0.985);
+}
+
+.ck-upi-modal__processing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 14px;
+  padding: clamp(28px, 5vw, 48px) 12px clamp(20px, 4vw, 36px);
+  min-height: 220px;
+}
+
+.ck-upi-modal__spinner {
+  width: 44px;
+  height: 44px;
+  color: #000042;
+}
+
+.ck-upi-modal__processing-label {
+  margin: 0;
+  font-size: clamp(17px, 2vw, 19px);
+  font-weight: 800;
+  color: #000042;
+}
+
+.ck-upi-modal__processing-sub {
+  margin: 0;
+  font-size: clamp(13px, 1.5vw, 15px);
+  font-weight: 600;
+  color: rgba(0, 0, 68, 0.58);
+  max-width: 260px;
+  line-height: 1.4;
 }

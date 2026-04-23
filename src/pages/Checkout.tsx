@@ -1,7 +1,13 @@
 import {
+  IonButton,
+  IonButtons,
   IonContent,
   IonFooter,
+  IonHeader,
+  IonModal,
   IonPage,
+  IonSpinner,
+  IonTitle,
   IonToolbar,
   useIonLoading,
   useIonToast,
@@ -129,6 +135,66 @@ function UpiMarkIcon() {
   );
 }
 
+/** Decorative dummy QR for mock UPI (not scannable). */
+function DummyUpiQr() {
+  const n = 29;
+  const u = 100 / n;
+  const cells: { x: number; y: number }[] = [];
+
+  const finder = (bi: number, bj: number) => {
+    for (let i = 0; i < 7; i += 1) {
+      for (let j = 0; j < 7; j += 1) {
+        const row = bi + i;
+        const col = bj + j;
+        const edge = i === 0 || i === 6 || j === 0 || j === 6;
+        const core = i >= 2 && i <= 4 && j >= 2 && j <= 4;
+        if (edge || core) cells.push({ x: col, y: row });
+      }
+    }
+  };
+  finder(0, 0);
+  finder(0, n - 7);
+  finder(n - 7, 0);
+
+  for (let i = 0; i < n; i += 1) {
+    for (let j = 0; j < n; j += 1) {
+      const inFinder =
+        (i < 7 && j < 7) || (i < 7 && j >= n - 7) || (i >= n - 7 && j < 7);
+      if (inFinder) continue;
+      if (((i * 17 + j * 23) % 10) < 4) {
+        cells.push({ x: j, y: i });
+      }
+    }
+  }
+
+  return (
+    <svg viewBox="0 0 100 100" className="ck-upi-qr" aria-hidden>
+      <rect width="100" height="100" rx="6" fill="#ffffff" />
+      <rect
+        x="2"
+        y="2"
+        width="96"
+        height="96"
+        rx="4"
+        fill="none"
+        stroke="rgba(0, 0, 68, 0.12)"
+        strokeWidth="1"
+      />
+      {cells.map((c) => (
+        <rect
+          key={`${c.x}-${c.y}`}
+          x={2.5 + c.x * u}
+          y={2.5 + c.y * u}
+          width={u * 0.88}
+          height={u * 0.88}
+          fill="#000042"
+          rx="0.35"
+        />
+      ))}
+    </svg>
+  );
+}
+
 function CardIcon() {
   return (
     <svg viewBox="0 0 36 28" aria-hidden>
@@ -223,6 +289,10 @@ export default function Checkout() {
   const [presentLoading, dismissLoading] = useIonLoading();
   const [present] = useIonToast();
   const [isScrolled, setIsScrolled] = useState(false);
+  const [upiModalOpen, setUpiModalOpen] = useState(false);
+  const [upiModalStep, setUpiModalStep] = useState<'scan' | 'processing'>(
+    'scan'
+  );
 
   const canPay = items.length > 0;
 
@@ -252,14 +322,28 @@ export default function Checkout() {
     ? `${primaryLine.product.name}${primaryLine.product.id ? ` · ${primaryLine.product.id}` : ''}`
     : 'Your order';
 
+  const finalizeOrder = async () => {
+    const { orderId } = await createOrder(
+      items,
+      KIOSK_PICKUP_ADDRESS,
+      payment
+    );
+    sessionStorage.setItem('lastOrderId', orderId);
+    navigate('/success', { state: { orderId } });
+  };
+
   const pay = async () => {
+    if (payment === 'upi') {
+      setUpiModalStep('scan');
+      setUpiModalOpen(true);
+      return;
+    }
+
     await presentLoading({ message: 'Processing payment…', duration: 0 });
     try {
       await new Promise((r) => setTimeout(r, 1500));
-      const { orderId } = await createOrder(items, KIOSK_PICKUP_ADDRESS, payment);
-      sessionStorage.setItem('lastOrderId', orderId);
+      await finalizeOrder();
       await dismissLoading();
-      navigate('/success', { state: { orderId } });
     } catch {
       await dismissLoading();
       present({
@@ -269,6 +353,29 @@ export default function Checkout() {
         color: 'danger',
       });
     }
+  };
+
+  const completeUpiFromModal = async () => {
+    setUpiModalStep('processing');
+    try {
+      await new Promise((r) => setTimeout(r, 1500));
+      await finalizeOrder();
+      setUpiModalOpen(false);
+      setUpiModalStep('scan');
+    } catch {
+      setUpiModalStep('scan');
+      present({
+        message: 'Payment failed · please try again',
+        duration: 2400,
+        position: 'bottom',
+        color: 'danger',
+      });
+    }
+  };
+
+  const onUpiModalDismiss = () => {
+    setUpiModalOpen(false);
+    setUpiModalStep('scan');
   };
 
   return (
@@ -491,6 +598,69 @@ export default function Checkout() {
           </div>
         </IonToolbar>
       </IonFooter>
+
+      <IonModal
+        isOpen={upiModalOpen}
+        onDidDismiss={onUpiModalDismiss}
+        backdropDismiss={upiModalStep === 'scan'}
+        className="ck-upi-ionmodal"
+      >
+        <IonHeader className="ion-no-border ck-upi-modal__ionhead">
+          <IonToolbar className="ck-upi-modal__toolbar">
+            <IonTitle className="ck-upi-modal__title">Pay with UPI</IonTitle>
+            <IonButtons slot="end">
+              <IonButton
+                fill="clear"
+                className="ck-upi-modal__close"
+                onClick={() => setUpiModalOpen(false)}
+                disabled={upiModalStep === 'processing'}
+              >
+                Close
+              </IonButton>
+            </IonButtons>
+          </IonToolbar>
+        </IonHeader>
+        <IonContent className="ck-upi-modal__ioncontent">
+          <div className="ck-upi-modal">
+            {upiModalStep === 'scan' ? (
+              <>
+                <p className="ck-upi-modal__eyebrow">SCAN &amp; PAY</p>
+                <p className="ck-upi-modal__lead">
+                  Scan this code with any UPI app — this is a mock QR for the
+                  kiosk demo.
+                </p>
+                <div className="ck-upi-modal__qrwrap">
+                  <DummyUpiQr />
+                </div>
+                <p className="ck-upi-modal__amt">
+                  <span>Amount</span>
+                  <strong>{formatCurrency(summary.total)}</strong>
+                </p>
+                <button
+                  type="button"
+                  className="ck-upi-modal__cta btn-press"
+                  onClick={() => void completeUpiFromModal()}
+                >
+                  Mark as complete
+                  <span className="ck-footer__cta-chev" aria-hidden>
+                    <ChevronRightIcon />
+                  </span>
+                </button>
+              </>
+            ) : (
+              <div className="ck-upi-modal__processing">
+                <IonSpinner name="crescent" className="ck-upi-modal__spinner" />
+                <p className="ck-upi-modal__processing-label">
+                  Processing payment…
+                </p>
+                <p className="ck-upi-modal__processing-sub">
+                  Please wait while we confirm your order
+                </p>
+              </div>
+            )}
+          </div>
+        </IonContent>
+      </IonModal>
     </IonPage>
   );
 }
