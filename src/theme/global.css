@@ -1,0 +1,236 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--ion-font-family);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--text-primary);
+  background: var(--bg-base);
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+input,
+textarea,
+ion-input,
+ion-textarea {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+h1,
+.h1 {
+  margin: 0;
+  font-size: clamp(24px, 4.2vw, 34px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+}
+
+h2,
+.h2 {
+  margin: 0;
+  font-size: clamp(20px, 3vw, 26px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+}
+
+body {
+  font-size: clamp(15px, 1.6vw, 17px);
+}
+
+.caption {
+  font-size: clamp(12px, 1.3vw, 14px);
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.page-pad {
+  padding-left: var(--page-pad-x);
+  padding-right: var(--page-pad-x);
+}
+
+.page-container {
+  width: 100%;
+  max-width: var(--content-max);
+  margin-inline: auto;
+}
+
+.page-container--narrow {
+  max-width: var(--content-max-narrow);
+}
+
+.page-container--wide {
+  max-width: var(--content-max-wide);
+}
+
+.card-surface {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-soft);
+}
+
+.btn-press {
+  transition: transform 120ms ease-out;
+}
+
+.btn-press:active {
+  transform: scale(0.98);
+}
+
+.primary-btn {
+  --background: var(--brand-primary);
+  --background-activated: var(--brand-primary-hover);
+  --background-focused: var(--brand-primary-hover);
+  --color: #ffffff;
+  --border-radius: var(--radius-control);
+  --box-shadow: var(--shadow-soft);
+  font-weight: 600;
+  min-height: var(--btn-min-height);
+}
+
+.secondary-btn {
+  --background: #ffffff;
+  --color: var(--brand-primary);
+  --border-width: 1.5px;
+  --border-color: var(--brand-primary);
+  --border-style: solid;
+  --border-radius: var(--radius-control);
+  font-weight: 600;
+  min-height: var(--btn-min-height);
+}
+
+.tertiary-btn {
+  --background: transparent;
+  --color: var(--brand-primary);
+  --box-shadow: none;
+  text-decoration: none;
+  font-weight: 600;
+  min-height: 48px;
+}
+
+@media (min-width: 768px) {
+  .primary-btn,
+  .secondary-btn {
+    min-height: var(--btn-min-height-lg);
+    font-size: 17px;
+  }
+}
+
+.tertiary-btn:active {
+  text-decoration: underline;
+}
+
+.input-kiosk {
+  --background: var(--bg-surface);
+  --padding-start: 16px;
+  --padding-end: 16px;
+  --border-radius: var(--radius-control);
+  --min-height: 56px;
+  font-size: 16px;
+  font-weight: 500;
+  border: 1px solid transparent;
+}
+
+.input-kiosk.ion-focused {
+  border: 1.5px solid var(--brand-primary);
+}
+
+/* Ionic + Capacitor barcode scanner: WebView must be transparent so the camera preview shows through */
+body.scanner-active {
+  --background: transparent;
+  --ion-background-color: transparent;
+  background: transparent !important;
+}
+
+.scan-line {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--brand-accent),
+    transparent
+  );
+  animation: scan-sweep 2.2s ease-in-out infinite;
+  box-shadow: 0 0 12px rgba(255, 194, 0, 0.55);
+}
+
+@keyframes scan-sweep {
+  0% {
+    top: 12%;
+    opacity: 0.2;
+  }
+  50% {
+    top: 78%;
+    opacity: 1;
+  }
+  100% {
+    top: 12%;
+    opacity: 0.2;
+  }
+}
+
+.ring-pulse {
+  animation: ring-pulse 1.4s ease-out infinite;
+}
+
+@keyframes ring-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 194, 0, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 16px rgba(255, 194, 0, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 194, 0, 0);
+  }
+}
+
+.checkmark-path {
+  stroke-dasharray: 120;
+  stroke-dashoffset: 120;
+  animation: draw-check 900ms ease forwards 200ms;
+}
+
+@keyframes draw-check {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+ion-content {
+  --background: var(--bg-base);
+}
+
+ion-toolbar {
+  --border-width: 0;
+}
+
+ion-toast {
+  --border-radius: 12px;
+  --box-shadow: var(--shadow-soft);
+}
+
+ion-page {
+  letter-spacing: normal;
+}

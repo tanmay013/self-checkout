@@ -1,0 +1,80 @@
+/* Ionic + brand tokens — light retail kiosk */
+:root {
+  --brand-primary: #000042;
+  --brand-primary-hover: #1a1a5c;
+  --brand-accent: #ffc200;
+  --bg-base: #ffffff;
+  --bg-surface: #f7f8fb;
+  --bg-elevated: #ffffff;
+  --border-subtle: #e6e8ef;
+  --text-primary: #000042;
+  --text-secondary: #4a4a6a;
+  --text-muted: #8a8aa3;
+  --success: #15803d;
+  --error: #dc2626;
+
+  --shadow-soft: 0 4px 16px rgba(0, 0, 68, 0.06);
+
+  --radius-card: 16px;
+  --radius-control: 12px;
+
+  /* Fluid spacing (scales from phone → kiosk) */
+  --page-pad-x: clamp(16px, 4vw, 32px);
+  --page-pad-y: clamp(16px, 3vw, 28px);
+  --stack-gap: clamp(12px, 2.4vw, 20px);
+
+  /* Content width ceilings so large kiosks don't stretch layouts awkwardly */
+  --content-max-narrow: 560px;   /* forms, single-column pages */
+  --content-max: 720px;          /* default pages */
+  --content-max-wide: 1040px;    /* grids, cart/checkout */
+
+  /* Control heights for kiosk touch */
+  --btn-min-height: 56px;
+  --btn-min-height-lg: clamp(56px, 8vh, 72px);
+
+  --ion-font-family: 'Inter', 'SF Pro Display', system-ui, -apple-system, sans-serif;
+
+  --ion-color-primary: #000042;
+  --ion-color-primary-rgb: 0, 0, 66;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #00003a;
+  --ion-color-primary-tint: #1a1a55;
+
+  --ion-color-secondary: #ffffff;
+  --ion-color-secondary-rgb: 255, 255, 255;
+  --ion-color-secondary-contrast: #000042;
+  --ion-color-secondary-contrast-rgb: 0, 0, 66;
+  --ion-color-secondary-shade: #e0e0e0;
+  --ion-color-secondary-tint: #ffffff;
+
+  --ion-color-success: #15803d;
+  --ion-color-warning: #ffc200;
+  --ion-color-danger: #dc2626;
+  --ion-color-medium: #8a8aa3;
+  --ion-color-light: #f7f8fb;
+
+  --ion-background-color: #ffffff;
+  --ion-text-color: #000042;
+  --ion-toolbar-background: #ffffff;
+  --ion-toolbar-color: #000042;
+  --ion-item-background: #ffffff;
+  --ion-border-color: #e6e8ef;
+
+  --ion-card-background: #ffffff;
+}
+
+.ion-palette-light,
+.ion-palette-light.ios,
+.ion-palette-light.md {
+  --ion-background-color: #ffffff;
+  --ion-text-color: #000042;
+}
+
+html.ion-palette-dark,
+.ion-palette-dark.ios,
+.ion-palette-dark.md {
+  /* Force light palette for kiosk */
+  --ion-background-color: #ffffff;
+  --ion-text-color: #000042;
+}

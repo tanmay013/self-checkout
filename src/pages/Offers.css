@@ -1,0 +1,416 @@
+.offers-page {
+  --background: radial-gradient(
+    120% 80% at 50% 20%,
+    #f5f1ea 0%,
+    #e8e2d6 55%,
+    #b8b09e 100%
+  );
+}
+
+.offers-page__frame {
+  position: relative;
+  min-height: 100%;
+  padding: clamp(16px, 3vw, 32px) var(--page-pad-x) clamp(20px, 3.5vw, 36px);
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  gap: clamp(12px, 2vw, 24px);
+  max-width: 960px;
+  margin-inline: auto;
+  width: 100%;
+}
+
+/* ---------- Top bar ---------- */
+.offers-page__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  position: relative;
+  z-index: 2;
+}
+
+.offers-page__logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: clamp(8px, 1.4vw, 14px) clamp(16px, 2.4vw, 26px);
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: 0 6px 18px rgba(0, 0, 68, 0.12);
+}
+
+.offers-page__logo-mark {
+  display: block;
+  width: clamp(42px, 6vw, 64px);
+  height: auto;
+  object-fit: contain;
+}
+
+.offers-page__wordmark {
+  font-family: var(--ion-font-family);
+  font-size: clamp(20px, 3.2vw, 30px);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: var(--brand-primary);
+}
+
+.offers-page__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: clamp(8px, 1.2vw, 12px) clamp(12px, 2vw, 20px);
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--brand-primary);
+  font-size: clamp(12px, 1.4vw, 15px);
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(0, 0, 68, 0.1);
+  white-space: nowrap;
+}
+
+.offers-page__pill-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #3ba35e;
+  box-shadow: 0 0 0 4px rgba(59, 163, 94, 0.15);
+  flex-shrink: 0;
+}
+
+.offers-page__pill--btn {
+  border: 1px solid rgba(0, 0, 68, 0.08);
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform 0.12s ease, box-shadow 0.18s ease, background 0.18s ease,
+    color 0.18s ease;
+}
+
+.offers-page__pill--btn:hover {
+  background: var(--brand-primary, #000042);
+  color: #ffffff;
+  box-shadow: 0 8px 18px rgba(0, 0, 68, 0.25);
+}
+
+.offers-page__pill--btn:active {
+  transform: translateY(1px);
+}
+
+.offers-page__pill--btn:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 3px rgba(0, 0, 68, 0.18),
+    0 6px 14px rgba(0, 0, 68, 0.18);
+}
+
+.offers-page__pill-icon {
+  display: inline-flex;
+  width: clamp(16px, 1.6vw, 18px);
+  height: clamp(16px, 1.6vw, 18px);
+  color: currentColor;
+  flex-shrink: 0;
+}
+
+.offers-page__pill-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.offers-page__skip {
+  position: absolute;
+  top: clamp(76px, 11vh, 104px);
+  right: var(--page-pad-x);
+  background: transparent;
+  border: 0;
+  padding: 8px 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--brand-primary);
+  opacity: 0.7;
+  cursor: pointer;
+  z-index: 3;
+}
+
+.offers-page__skip:active {
+  text-decoration: underline;
+  opacity: 1;
+}
+
+/* ---------- Headline / offer strip ---------- */
+.offers-page__headline {
+  padding: 8px 4px 4px;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.offers-headline-swiper {
+  width: 100%;
+  max-width: 100%;
+  padding-bottom: 28px;
+  overflow: hidden;
+}
+
+.offers-headline-swiper .swiper-slide {
+  width: 100% !important;
+  flex-shrink: 0;
+  box-sizing: border-box;
+}
+
+.offers-headline {
+  text-align: center;
+  padding: 0 12px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.offers-headline--placeholder {
+  min-height: 96px;
+}
+
+.offers-headline__eyebrow {
+  font-size: clamp(10px, 1.2vw, 13px);
+  font-weight: 700;
+  letter-spacing: 0.38em;
+  color: var(--brand-primary);
+  opacity: 0.65;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.offers-headline__title {
+  margin: 0 auto;
+  font-size: clamp(22px, 4.4vw, 36px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--brand-primary);
+  max-width: 620px;
+  line-height: 1.15;
+}
+
+.offers-headline__sub {
+  margin: 8px auto 0;
+  font-size: clamp(13px, 1.6vw, 17px);
+  font-weight: 500;
+  color: var(--text-secondary);
+  max-width: 560px;
+  line-height: 1.45;
+}
+
+.offers-headline-swiper .swiper-pagination {
+  position: static !important;
+  margin-top: 12px;
+}
+
+.offers-headline-swiper .swiper-pagination-bullet {
+  background: var(--brand-primary);
+  opacity: 0.25;
+  width: 8px;
+  height: 8px;
+  margin: 0 4px !important;
+  transition: opacity 200ms ease, transform 200ms ease;
+}
+
+.offers-headline-swiper .swiper-pagination-bullet-active {
+  opacity: 1;
+  transform: scale(1.2);
+}
+
+/* ---------- Hero scene ---------- */
+.offers-scene {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  padding: 0 4px;
+}
+
+.offers-scene__svg {
+  width: 100%;
+  height: auto;
+  max-height: 58vh;
+  display: block;
+}
+
+/* ---------- Tap indicator (whole screen is tappable) ---------- */
+.offers-page__frame {
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.offers-page__frame:focus-visible {
+  box-shadow: inset 0 0 0 3px rgba(255, 194, 0, 0.55);
+  border-radius: 24px;
+}
+
+.offers-tap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: clamp(12px, 2vw, 20px);
+  padding-top: clamp(8px, 2vw, 20px);
+  padding-bottom: clamp(4px, 1vw, 12px);
+}
+
+.offers-tap__ring {
+  position: relative;
+  width: clamp(96px, 16vw, 136px);
+  height: clamp(96px, 16vw, 136px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.offers-tap__pulse {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid var(--brand-accent);
+  opacity: 0;
+  transform: scale(0.6);
+  animation: offers-tap-pulse 2.4s ease-out infinite;
+}
+
+.offers-tap__pulse--1 {
+  animation-delay: 0s;
+}
+
+.offers-tap__pulse--2 {
+  animation-delay: 0.8s;
+}
+
+.offers-tap__pulse--3 {
+  animation-delay: 1.6s;
+}
+
+@keyframes offers-tap-pulse {
+  0% {
+    opacity: 0;
+    transform: scale(0.55);
+  }
+  15% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.8);
+  }
+}
+
+.offers-tap__core {
+  position: relative;
+  width: 62%;
+  height: 62%;
+  border-radius: 50%;
+  background: var(--brand-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    0 10px 24px rgba(0, 0, 68, 0.28),
+    0 0 0 6px rgba(255, 194, 0, 0.18);
+  animation: offers-tap-bob 2.2s ease-in-out infinite;
+}
+
+@keyframes offers-tap-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.offers-tap__core svg {
+  width: 58%;
+  height: 58%;
+  display: block;
+}
+
+.offers-tap__text {
+  text-align: center;
+  pointer-events: none;
+}
+
+.offers-tap__title {
+  margin: 0;
+  font-size: clamp(18px, 2.6vw, 26px);
+  font-weight: 800;
+  color: var(--brand-primary);
+  letter-spacing: -0.01em;
+}
+
+.offers-tap__sub {
+  margin: 6px 0 0;
+  font-size: clamp(11px, 1.3vw, 13px);
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-transform: uppercase;
+}
+
+.offers-tap__arrow {
+  width: 14px;
+  height: 14px;
+  color: var(--text-secondary);
+  animation: offers-tap-arrow 1.6s ease-in-out infinite;
+}
+
+@keyframes offers-tap-arrow {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.6;
+  }
+  50% {
+    transform: translateY(2px);
+    opacity: 1;
+  }
+}
+
+/* ---------- Responsive tweaks ---------- */
+/* Narrow phones */
+@media (max-width: 340px) {
+  .offers-page__wordmark {
+    font-size: 20px;
+  }
+  .offers-page__pill {
+    padding: 8px 12px;
+  }
+}
+
+/* Landscape on phones / small tablets: shrink scene so tap stays visible */
+@media (orientation: landscape) and (max-height: 560px) {
+  .offers-page__frame {
+    padding-top: 12px;
+    padding-bottom: 16px;
+    gap: 10px;
+  }
+  .offers-scene__svg {
+    max-height: 42vh;
+  }
+  .offers-tap__ring {
+    width: 84px;
+    height: 84px;
+  }
+  .offers-tap__title {
+    font-size: 16px;
+  }
+}
+
+/* Tablets and up */
+@media (min-width: 768px) {
+  .offers-headline-swiper {
+    padding-bottom: 32px;
+  }
+  .offers-scene__svg {
+    max-height: 52vh;
+  }
+}

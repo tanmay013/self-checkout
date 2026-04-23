@@ -1,0 +1,5 @@
+{
+  "name": "kiosk-self-checkout",
+  "integrations": {},
+  "type": "react-vite"
+}

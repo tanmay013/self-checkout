@@ -1,0 +1,957 @@
+.scan-page {
+  --background: radial-gradient(
+    120% 80% at 50% 20%,
+    #f5f1ea 0%,
+    #e8e2d6 55%,
+    #b8b09e 100%
+  );
+}
+
+.scan-page__frame {
+  position: relative;
+  min-height: 100%;
+  padding: clamp(16px, 2.6vw, 28px) var(--page-pad-x) clamp(16px, 2.6vw, 28px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(12px, 2vw, 20px);
+  max-width: 760px;
+  margin-inline: auto;
+  width: 100%;
+}
+
+/* ---------- Top nav row ---------- */
+.scan-page__nav {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+}
+
+.scan-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: clamp(8px, 1.3vw, 12px) clamp(14px, 2vw, 20px);
+  border: 0;
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--brand-primary);
+  font-size: clamp(13px, 1.6vw, 16px);
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 68, 0.1);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.scan-nav-btn:active {
+  transform: scale(0.98);
+}
+
+.scan-nav-btn__icon {
+  width: 14px;
+  height: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.scan-nav-btn__icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.scan-nav-btn__icon--danger {
+  color: #dc2626;
+}
+
+/* Steps tracker */
+.scan-steps {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  flex-wrap: nowrap;
+  min-width: 0;
+}
+
+.scan-steps__group {
+  display: flex;
+  align-items: center;
+}
+
+.scan-steps__dot {
+  width: clamp(22px, 3vw, 28px);
+  height: clamp(22px, 3vw, 28px);
+  border-radius: 50%;
+  background: rgba(0, 0, 68, 0.1);
+  color: rgba(0, 0, 68, 0.45);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(11px, 1.3vw, 13px);
+  font-weight: 800;
+  border: 1.5px solid transparent;
+}
+
+.scan-steps__dot.is-active {
+  background: var(--brand-primary);
+  color: #ffffff;
+  border-color: var(--brand-primary);
+  box-shadow: 0 4px 10px rgba(0, 0, 68, 0.2);
+}
+
+.scan-steps__line {
+  width: clamp(14px, 2.5vw, 26px);
+  height: 2px;
+  background: rgba(0, 0, 68, 0.15);
+  border-radius: 2px;
+}
+
+/* ---------- Title section ---------- */
+.scan-page__title {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 4px;
+}
+
+.scan-page__eyebrow {
+  margin: 0;
+  font-size: clamp(11px, 1.2vw, 13px);
+  font-weight: 700;
+  letter-spacing: 0.32em;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+.scan-page__heading {
+  margin: 0;
+  font-size: clamp(24px, 3.6vw, 32px);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--brand-primary);
+}
+
+.scan-page__subtitle {
+  margin: 0;
+  font-size: clamp(13px, 1.6vw, 16px);
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+/* ---------- Viewfinder ---------- */
+.scan-vf {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 4.6;
+  max-height: 60vh;
+  border-radius: 28px;
+  background: radial-gradient(
+    120% 80% at 50% 40%,
+    #1a1f4a 0%,
+    #0c1033 55%,
+    #040618 100%
+  );
+  overflow: hidden;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  box-shadow: 0 24px 60px rgba(0, 0, 68, 0.28);
+}
+
+.scan-vf--live {
+  cursor: default;
+  box-shadow:
+    0 0 0 2px rgba(255, 194, 74, 0.45),
+    0 24px 60px rgba(0, 0, 68, 0.35);
+}
+
+/* Status pill upgrade when camera is live */
+.scan-vf__status--live {
+  top: clamp(16px, 3vw, 26px) !important;
+  padding: 10px 18px 10px 14px !important;
+  font-size: clamp(13px, 1.6vw, 15px) !important;
+  background: rgba(0, 0, 30, 0.82) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(14px);
+  z-index: 12;
+}
+
+.scan-vf__status--live .scan-vf__status-dot {
+  width: 10px;
+  height: 10px;
+  background: #ffc24a;
+  box-shadow: 0 0 10px rgba(255, 194, 74, 0.85);
+}
+
+.scan-vf--live .scan-vf__meta {
+  z-index: 11;
+  color: rgba(255, 255, 255, 0.9);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+}
+
+.scan-vf__grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 25% 25%;
+  pointer-events: none;
+}
+
+.scan-vf__bokeh {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 178, 77, 0.35) 0%,
+    rgba(255, 178, 77, 0) 70%
+  );
+  filter: blur(8px);
+  pointer-events: none;
+}
+
+.scan-vf__bokeh--1 {
+  top: 12%;
+  left: 14%;
+  width: 90px;
+  height: 90px;
+}
+
+.scan-vf__bokeh--2 {
+  top: 14%;
+  right: 12%;
+  width: 100px;
+  height: 100px;
+}
+
+.scan-vf__bokeh--3 {
+  bottom: 18%;
+  left: 8%;
+  width: 140px;
+  height: 140px;
+  background: radial-gradient(
+    circle,
+    rgba(80, 120, 255, 0.3) 0%,
+    rgba(80, 120, 255, 0) 70%
+  );
+}
+
+.scan-vf__bokeh--4 {
+  bottom: 12%;
+  right: 14%;
+  width: 120px;
+  height: 120px;
+}
+
+/* Status pill */
+.scan-vf__status {
+  position: absolute;
+  top: clamp(14px, 2.4vw, 22px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px 8px 12px;
+  border-radius: 999px;
+  background: rgba(0, 0, 68, 0.9);
+  color: #ffffff;
+  font-size: clamp(12px, 1.5vw, 15px);
+  font-weight: 700;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(8px);
+  z-index: 2;
+  white-space: nowrap;
+}
+
+.scan-vf__status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--brand-accent);
+  flex-shrink: 0;
+}
+
+.scan-vf__status-dot.is-pulsing {
+  animation: scan-vf-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes scan-vf-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 194, 0, 0.7);
+  }
+  60% {
+    box-shadow: 0 0 0 8px rgba(255, 194, 0, 0);
+  }
+}
+
+.scan-vf__status-ellipsis {
+  display: inline-flex;
+  gap: 3px;
+  margin-left: 2px;
+}
+
+.scan-vf__status-ellipsis span {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.75);
+  animation: scan-vf-dots 1.4s ease-in-out infinite;
+}
+
+.scan-vf__status-ellipsis span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.scan-vf__status-ellipsis span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes scan-vf-dots {
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+}
+
+/* Corner brackets */
+.scan-vf__corner {
+  position: absolute;
+  width: clamp(36px, 5.5vw, 52px);
+  height: clamp(36px, 5.5vw, 52px);
+  border: 4px solid var(--brand-accent);
+  border-radius: 4px;
+}
+
+.scan-vf__corner--tl {
+  top: clamp(60px, 9vw, 80px);
+  left: clamp(16px, 3vw, 26px);
+  border-right: 0;
+  border-bottom: 0;
+}
+
+.scan-vf__corner--tr {
+  top: clamp(60px, 9vw, 80px);
+  right: clamp(16px, 3vw, 26px);
+  border-left: 0;
+  border-bottom: 0;
+}
+
+.scan-vf__corner--bl {
+  bottom: clamp(52px, 8vw, 72px);
+  left: clamp(16px, 3vw, 26px);
+  border-right: 0;
+  border-top: 0;
+}
+
+.scan-vf__corner--br {
+  bottom: clamp(52px, 8vw, 72px);
+  right: clamp(16px, 3vw, 26px);
+  border-left: 0;
+  border-top: 0;
+}
+
+/* Scene */
+.scan-vf__scene {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(40px, 7vw, 64px);
+  pointer-events: none;
+}
+
+/* Initial "Tap to scan PID" overlay — covers the viewfinder with a subtle
+   dim + frosted CTA chip so it's unambiguous the user needs to tap. */
+.scan-vf__cta {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 1.6vw, 14px);
+  padding: clamp(24px, 4vw, 40px);
+  background: radial-gradient(
+    60% 50% at 50% 50%,
+    rgba(0, 0, 68, 0.32) 0%,
+    rgba(0, 0, 68, 0.55) 80%
+  );
+  color: #ffffff;
+  text-align: center;
+  pointer-events: none;
+  animation: scan-vf-cta-fade 0.4s ease-out both;
+}
+
+.scan-vf__cta-ring {
+  width: clamp(56px, 8vw, 72px);
+  height: clamp(56px, 8vw, 72px);
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: var(--brand-accent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 0 0 0 rgba(255, 194, 0, 0.55);
+  animation: scan-vf-cta-pulse 2s ease-out infinite;
+}
+
+.scan-vf__cta-ring svg {
+  width: 55%;
+  height: 55%;
+}
+
+.scan-vf__cta-title {
+  font-size: clamp(20px, 2.8vw, 28px);
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
+}
+
+.scan-vf__cta-sub {
+  font-size: clamp(12px, 1.5vw, 15px);
+  font-weight: 600;
+  opacity: 0.82;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.scan-vf--idle:hover .scan-vf__cta-ring,
+.scan-vf--idle:focus-visible .scan-vf__cta-ring {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.55);
+}
+
+@keyframes scan-vf-cta-fade {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes scan-vf-cta-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 194, 0, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 16px rgba(255, 194, 0, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 194, 0, 0);
+  }
+}
+
+/* Hide the small status pill while the big CTA is showing — avoids
+   duplicate "Tap to scan" messaging. */
+.scan-vf--idle .scan-vf__status {
+  display: none;
+}
+
+
+/* ── Camera feed (WebBarcodeCamera mounts <video> here) ── */
+.scan-vf__cam {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  overflow: hidden;
+  background: #000;
+}
+
+.scan-vf__cam-video,
+.scan-vf__cam video {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+}
+
+/* Fill the viewfinder cleanly — no letterbox. The QR can still be decoded
+   from any region of the video frame; the on-screen target is visual only. */
+.scan-vf--live .scan-vf__cam-video,
+.scan-vf--live .scan-vf__cam video {
+  object-fit: cover !important;
+  background: #02030a;
+}
+
+/* ── Live overlay: box-shadow punch-out ── */
+/* The scan window uses an enormous box-shadow to darken everything outside it.
+   .scan-vf has overflow:hidden which clips the shadow to the viewfinder bounds. */
+.scan-vf__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  pointer-events: none;
+  border-radius: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* Reserve space for top status pill and bottom LIVE/meta row so the
+     target square is vertically centered inside the usable area. */
+  padding: clamp(68px, 14%, 104px) clamp(12px, 4%, 28px) clamp(60px, 14%, 96px);
+}
+
+.scan-vf__overlay-window {
+  position: relative;
+  flex: 0 0 auto;
+  width: min(78%, 58vmin);
+  max-width: 100%;
+  aspect-ratio: 1;
+  max-height: 100%;
+  border-radius: 14px;
+  box-shadow:
+    0 0 0 9999px rgba(0, 0, 14, 0.62),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  animation: scan-vf-overlay-in 0.35s ease both;
+}
+
+/* Pulsing center target dot */
+.scan-vf__overlay-window::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 50%;
+  background: #ffc24a;
+  box-shadow:
+    0 0 0 2px rgba(255, 194, 74, 0.22),
+    0 0 22px rgba(255, 194, 74, 0.55);
+  animation: scan-vf-target 1.8s ease-in-out infinite;
+}
+
+@keyframes scan-vf-target {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(1.4);
+    opacity: 1;
+  }
+}
+
+@keyframes scan-vf-overlay-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Corner brackets — amber, glowing, larger */
+.scan-vf__ow-corner {
+  position: absolute;
+  width: clamp(26px, 5.5vw, 40px);
+  height: clamp(26px, 5.5vw, 40px);
+  border: 4px solid #ffc24a;
+  border-radius: 4px;
+  filter: drop-shadow(0 0 10px rgba(255, 194, 74, 0.55));
+  animation: scan-vf-corner-in 0.45s ease both;
+}
+
+@keyframes scan-vf-corner-in {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.scan-vf__ow-corner--tl {
+  top: -3px;
+  left: -3px;
+  border-right: 0;
+  border-bottom: 0;
+}
+
+.scan-vf__ow-corner--tr {
+  top: -3px;
+  right: -3px;
+  border-left: 0;
+  border-bottom: 0;
+}
+
+.scan-vf__ow-corner--bl {
+  bottom: -3px;
+  left: -3px;
+  border-right: 0;
+  border-top: 0;
+}
+
+.scan-vf__ow-corner--br {
+  bottom: -3px;
+  right: -3px;
+  border-left: 0;
+  border-top: 0;
+}
+
+/* Scan sweep line — confined to the target square */
+.scan-vf__ow-sweep {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 210, 100, 0.25) 15%,
+    #ffc24a 50%,
+    rgba(255, 210, 100, 0.25) 85%,
+    transparent 100%
+  );
+  box-shadow:
+    0 0 12px rgba(255, 194, 74, 0.95),
+    0 0 28px rgba(255, 194, 74, 0.45);
+  animation: scan-ow-sweep 2.4s ease-in-out infinite;
+}
+
+@keyframes scan-ow-sweep {
+  0%,
+  100% {
+    top: 6%;
+    opacity: 0.35;
+  }
+  50% {
+    top: 94%;
+    opacity: 1;
+  }
+}
+
+.scan-vf__overlay-hint {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(40px, 6%, 58px);
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 7px 16px;
+  max-width: 92%;
+  text-align: center;
+  white-space: normal;
+  font-size: clamp(11px, 1.4vw, 13px);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.25;
+  color: rgba(255, 255, 255, 0.95);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+  background: rgba(0, 0, 28, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  backdrop-filter: blur(10px);
+}
+
+.scan-vf__art {
+  width: 100%;
+  max-width: 440px;
+  height: auto;
+  display: block;
+}
+
+/* Bottom meta */
+.scan-vf__meta {
+  position: absolute;
+  bottom: clamp(12px, 2vw, 20px);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: clamp(11px, 1.3vw, 13px);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: rgba(255, 255, 255, 0.72);
+  text-transform: uppercase;
+}
+
+.scan-vf__meta--left {
+  left: clamp(16px, 2.6vw, 24px);
+}
+
+.scan-vf__meta--right {
+  right: clamp(16px, 2.6vw, 24px);
+  letter-spacing: 0.14em;
+}
+
+.scan-vf__live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ff4d4d;
+  box-shadow: 0 0 8px rgba(255, 77, 77, 0.8);
+  animation: scan-vf-live 1.2s ease-in-out infinite;
+}
+
+@keyframes scan-vf-live {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+/* ---------- OR divider ---------- */
+.scan-or {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: clamp(4px, 1vw, 8px) 0;
+}
+
+.scan-or__line {
+  flex: 1;
+  height: 1px;
+  background: rgba(0, 0, 68, 0.15);
+}
+
+.scan-or__text {
+  font-size: clamp(11px, 1.3vw, 13px);
+  font-weight: 800;
+  letter-spacing: 0.3em;
+  color: var(--text-secondary);
+}
+
+/* ---------- Manual entry ---------- */
+.scan-entry {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: clamp(8px, 1.4vw, 14px);
+  align-items: stretch;
+}
+
+.scan-entry__field {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: clamp(10px, 1.6vw, 14px) clamp(14px, 2vw, 20px);
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: 0 6px 18px rgba(0, 0, 68, 0.08);
+  border: 1px solid rgba(0, 0, 68, 0.06);
+  min-height: clamp(56px, 8vh, 68px);
+  cursor: text;
+}
+
+.scan-entry__leading,
+.scan-entry__trailing {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  color: var(--brand-primary);
+  flex-shrink: 0;
+}
+
+.scan-entry__trailing {
+  border: 0;
+  background: transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  color: var(--text-secondary);
+}
+
+.scan-entry__trailing:active {
+  background: rgba(0, 0, 68, 0.06);
+}
+
+.scan-entry__leading svg,
+.scan-entry__trailing svg {
+  width: 22px;
+  height: 22px;
+}
+
+.scan-entry__body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.scan-entry__label {
+  font-size: clamp(10px, 1.1vw, 12px);
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  color: var(--brand-primary);
+  text-transform: uppercase;
+}
+
+.scan-entry__input {
+  border: 0;
+  outline: none;
+  background: transparent;
+  font: inherit;
+  font-size: clamp(14px, 1.8vw, 16px);
+  font-weight: 500;
+  color: var(--text-primary);
+  width: 100%;
+  padding: 0;
+  min-width: 0;
+}
+
+.scan-entry__input::placeholder {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.scan-proceed {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 clamp(18px, 2.4vw, 26px);
+  border: 0;
+  border-radius: 999px;
+  background: var(--brand-primary);
+  color: #ffffff;
+  font-size: clamp(14px, 1.8vw, 16px);
+  font-weight: 700;
+  cursor: pointer;
+  min-height: clamp(56px, 8vh, 68px);
+  box-shadow: 0 8px 18px rgba(0, 0, 68, 0.22);
+  transition: transform 120ms ease-out, box-shadow 200ms ease;
+}
+
+.scan-proceed:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.scan-proceed:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.scan-proceed__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+}
+
+.scan-proceed__icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- Helper + demo ---------- */
+.scan-page__helper {
+  margin: 0;
+  text-align: center;
+  font-size: clamp(12px, 1.4vw, 14px);
+  color: var(--text-secondary);
+}
+
+.scan-page__demo-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 3vw, 22px);
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+
+.scan-page__demo-qr {
+  flex-shrink: 0;
+  padding: 8px;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 8px 22px rgba(0, 0, 68, 0.12);
+}
+
+.scan-page__demo-qr svg {
+  display: block;
+}
+
+.scan-page__demo-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+
+.scan-page__demo-caption {
+  margin: 0;
+  text-align: left;
+  font-size: clamp(11px, 1.3vw, 13px);
+  color: var(--text-secondary);
+  max-width: min(240px, 100%);
+  line-height: 1.35;
+}
+
+.scan-page__demo {
+  align-self: flex-start;
+  padding: 6px 12px;
+  background: transparent;
+  border: 0;
+  color: var(--brand-primary);
+  font-size: clamp(11px, 1.3vw, 13px);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: rgba(0, 0, 68, 0.25);
+  cursor: pointer;
+  opacity: 0.7;
+}
+
+.scan-page__demo:active {
+  opacity: 1;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 380px) {
+  .scan-nav-btn {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+  .scan-steps__line {
+    width: 10px;
+  }
+  .scan-entry {
+    grid-template-columns: 1fr;
+  }
+  .scan-proceed {
+    width: 100%;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 640px) {
+  .scan-vf {
+    aspect-ratio: auto;
+    max-height: 54vh;
+    min-height: 280px;
+  }
+  .scan-page__frame {
+    gap: 10px;
+  }
+}

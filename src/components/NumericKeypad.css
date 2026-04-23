@@ -1,0 +1,38 @@
+.numeric-keypad {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(12px, 2vw, 20px);
+  width: 100%;
+  max-width: 520px;
+  margin-inline: auto;
+}
+
+.numeric-keypad__display {
+  min-height: clamp(56px, 9vh, 72px);
+  border-radius: var(--radius-control);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(20px, 3vw, 26px);
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: 0.08em;
+}
+
+.numeric-keypad__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(8px, 1.6vw, 14px);
+}
+
+.numeric-keypad__key {
+  min-height: clamp(56px, 9vh, 72px);
+  font-size: clamp(18px, 2.4vw, 22px);
+  font-weight: 700;
+}
+
+.numeric-keypad__key.secondary-btn {
+  --background: #ffffff;
+}

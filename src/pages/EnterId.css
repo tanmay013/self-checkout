@@ -1,0 +1,14 @@
+.enter-id-page {
+  --background: var(--bg-base);
+}
+
+.enter-id-page__inner {
+  padding-top: 16px;
+  padding-bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(12px, 2.2vw, 20px);
+  max-width: var(--content-max-narrow);
+  margin-inline: auto;
+  width: 100%;
+}

@@ -1,0 +1,13 @@
+.price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 16px;
+  color: var(--text-secondary);
+}
+
+.price-row--strong {
+  font-weight: 700;
+  color: var(--brand-primary);
+  font-size: 18px;
+}

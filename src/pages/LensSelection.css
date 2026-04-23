@@ -1,0 +1,696 @@
+/* ==================== Page shell ==================== */
+/* Paint the entire IonPage with the same warm cream gradient as other pages
+   so the header area blends seamlessly with the body. */
+.ls-ionpage {
+  --ion-background-color: transparent;
+  background: radial-gradient(
+      140% 90% at 50% 0%,
+      #fff4dd 0%,
+      #f5dfbe 38%,
+      #e6c99f 72%,
+      #d8b784 100%
+    )
+    fixed;
+}
+
+.ls-page {
+  --background: transparent;
+}
+
+/* Transparent app header with scroll-aware fill (matches ProductDetail). */
+.ls-ionpage > ion-header.app-header {
+  --ion-background-color: transparent;
+  background: transparent;
+  box-shadow: none;
+  transition: background 0.25s ease, box-shadow 0.25s ease,
+    backdrop-filter 0.25s ease;
+}
+
+/* Breathing room around the header content (back button, title, step pills)
+   so nothing hugs the screen edge on large kiosk displays. */
+.ls-ionpage > ion-header.app-header ion-toolbar {
+  --padding-start: clamp(14px, 2.4vw, 24px);
+  --padding-end: clamp(14px, 2.4vw, 24px);
+  --padding-top: clamp(24px, 1.4vw, 14px);
+  --padding-bottom: clamp(8px, 1.4vw, 14px);
+  --min-height: 64px;
+}
+
+.ls-ionpage > ion-header.app-header ion-toolbar::part(background) {
+  background: transparent;
+  transition: background 0.25s ease;
+}
+
+.ls-ionpage.is-scrolled > ion-header.app-header {
+  background: rgba(249, 232, 201, 0.82);
+  backdrop-filter: saturate(160%) blur(14px);
+  -webkit-backdrop-filter: saturate(160%) blur(14px);
+  box-shadow: 0 6px 18px -14px rgba(29, 34, 80, 0.28);
+}
+
+.ls-ionpage.is-scrolled > ion-header.app-header ion-toolbar::part(background) {
+  background: rgba(249, 232, 201, 0.82);
+  backdrop-filter: saturate(160%) blur(14px);
+  -webkit-backdrop-filter: saturate(160%) blur(14px);
+}
+
+/* ==================== Step indicator (header end-slot) ==================== */
+
+.ls-steps {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 clamp(8px, 1.6vw, 14px);
+}
+
+.ls-step {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 12px;
+  background: rgba(0, 0, 68, 0.12);
+  color: rgba(0, 0, 68, 0.55);
+  transition: transform 0.2s ease;
+}
+
+.ls-step--done {
+  background: #000042;
+  color: #ffffff;
+}
+
+.ls-step--active {
+  background: #000042;
+  color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(0, 0, 68, 0.1);
+}
+
+.ls-step svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* ==================== Body ==================== */
+
+.ls-body {
+  padding: clamp(12px, 2vw, 22px) var(--page-pad-x, 20px)
+    calc(clamp(120px, 14vw, 180px) + env(safe-area-inset-bottom));
+  max-width: 880px;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(18px, 2.6vw, 26px);
+}
+
+/* ---------- Intro ---------- */
+
+.ls-intro {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ls-intro__eyebrow {
+  font-size: clamp(11px, 1.3vw, 12px);
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: rgba(0, 0, 68, 0.55);
+  margin: 0;
+}
+
+.ls-intro__title {
+  font-size: clamp(26px, 3.4vw, 34px);
+  font-weight: 800;
+  color: #000042;
+  margin: 0;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.ls-intro__sub {
+  font-size: clamp(14px, 1.7vw, 16px);
+  color: rgba(0, 0, 68, 0.68);
+  margin: 2px 0 0;
+}
+
+.ls-intro__underline {
+  display: block;
+  width: 72px;
+  height: 3px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #f5b84b, rgba(245, 184, 75, 0));
+  margin-top: 10px;
+}
+
+/* ---------- Sections ---------- */
+
+.ls-section {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(10px, 1.4vw, 14px);
+}
+
+.ls-section__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ls-section__title {
+  font-size: clamp(18px, 2.2vw, 22px);
+  font-weight: 800;
+  color: #000042;
+  margin: 0;
+  letter-spacing: -0.005em;
+}
+
+.ls-section__hint {
+  font-size: clamp(12px, 1.4vw, 13px);
+  color: rgba(0, 0, 68, 0.55);
+  font-weight: 600;
+}
+
+.ls-stack {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(10px, 1.4vw, 14px);
+}
+
+/* ---------- Vision option card ---------- */
+
+.ls-vision {
+  appearance: none;
+  border: 2px solid transparent;
+  background: #ffffff;
+  border-radius: 18px;
+  padding: clamp(14px, 2vw, 18px) clamp(14px, 2vw, 20px);
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: clamp(12px, 2vw, 18px);
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 8px 20px -16px rgba(0, 0, 68, 0.22);
+  transition: border-color 0.2s ease, transform 0.15s ease,
+    box-shadow 0.2s ease, background 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+  min-height: 84px;
+}
+
+.ls-vision:active {
+  transform: scale(0.995);
+}
+
+.ls-vision.is-selected {
+  border-color: #000042;
+  box-shadow: 0 12px 28px -18px rgba(0, 0, 68, 0.4);
+}
+
+.ls-vision.is-disabled {
+  cursor: not-allowed;
+  opacity: 0.8;
+}
+
+.ls-vision.is-disabled:active {
+  transform: none;
+}
+
+.ls-vision__icon {
+  width: clamp(44px, 5vw, 54px);
+  height: clamp(44px, 5vw, 54px);
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ls-vision__icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.ls-vision__body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.ls-vision__titlerow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.ls-vision__title {
+  font-size: clamp(16px, 1.9vw, 18px);
+  font-weight: 800;
+  color: #000042;
+}
+
+.ls-vision__desc {
+  font-size: clamp(12px, 1.5vw, 14px);
+  color: rgba(0, 0, 68, 0.68);
+  line-height: 1.35;
+}
+
+.ls-vision__tail {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 1.6vw, 14px);
+  flex-shrink: 0;
+}
+
+.ls-vision__pricecol {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  line-height: 1.2;
+}
+
+.ls-vision__price {
+  font-size: clamp(14px, 1.8vw, 16px);
+  font-weight: 800;
+  color: #000042;
+}
+
+.ls-vision__price--inc {
+  color: #1e8a5b;
+}
+
+.ls-vision__sub {
+  font-size: clamp(11px, 1.3vw, 12px);
+  color: rgba(0, 0, 68, 0.6);
+  font-weight: 600;
+}
+
+.ls-check {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid rgba(0, 0, 68, 0.2);
+  color: rgba(0, 0, 68, 0.3);
+  background: #ffffff;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.ls-check.is-on {
+  background: #000042;
+  border-color: #000042;
+  color: var(--brand-accent, #ffc24a);
+}
+
+.ls-check svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Coming-soon pill */
+.ls-soon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(0, 0, 68, 0.06);
+  color: rgba(0, 0, 68, 0.6);
+  font-size: clamp(11px, 1.3vw, 12px);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border: 1px dashed rgba(0, 0, 68, 0.2);
+  white-space: nowrap;
+}
+
+/* ---------- Badges ---------- */
+
+.ls-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: clamp(11px, 1.3vw, 12px);
+  font-weight: 700;
+  letter-spacing: 0.005em;
+  white-space: nowrap;
+}
+
+.ls-badge--neutral {
+  background: rgba(0, 0, 68, 0.06);
+  color: #000042;
+}
+
+.ls-badge--green {
+  background: rgba(30, 138, 91, 0.12);
+  color: #126c44;
+}
+
+.ls-badge--amber {
+  background: rgba(245, 184, 75, 0.22);
+  color: #7a4a10;
+}
+
+/* ---------- Add-on toggle card ---------- */
+
+.ls-addon {
+  appearance: none;
+  border: 2px solid transparent;
+  background: #ffffff;
+  border-radius: 18px;
+  padding: clamp(14px, 2vw, 18px) clamp(14px, 2vw, 20px);
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  align-items: center;
+  gap: clamp(12px, 2vw, 18px);
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 8px 20px -16px rgba(0, 0, 68, 0.22);
+  transition: border-color 0.2s ease, transform 0.15s ease,
+    box-shadow 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+  min-height: 76px;
+}
+
+.ls-addon:active {
+  transform: scale(0.995);
+}
+
+.ls-addon.is-on {
+  border-color: rgba(0, 0, 68, 0.12);
+  box-shadow: 0 12px 24px -18px rgba(0, 0, 68, 0.3);
+}
+
+.ls-addon__icon {
+  width: clamp(40px, 4.6vw, 48px);
+  height: clamp(40px, 4.6vw, 48px);
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ls-addon__icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.ls-addon__body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.ls-addon__title {
+  font-size: clamp(15px, 1.8vw, 17px);
+  font-weight: 800;
+  color: #000042;
+}
+
+.ls-addon__desc {
+  font-size: clamp(12px, 1.4vw, 14px);
+  color: rgba(0, 0, 68, 0.65);
+  line-height: 1.3;
+}
+
+.ls-addon__price {
+  font-size: clamp(14px, 1.7vw, 16px);
+  font-weight: 800;
+  color: #000042;
+  white-space: nowrap;
+}
+
+/* ---------- Toggle switch ---------- */
+
+.ls-switch {
+  width: 50px;
+  height: 28px;
+  border-radius: 999px;
+  background: rgba(0, 0, 68, 0.12);
+  position: relative;
+  flex-shrink: 0;
+  transition: background 0.2s ease;
+}
+
+.ls-switch__knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  transition: left 0.22s cubic-bezier(0.4, 0.0, 0.2, 1),
+    background 0.22s ease;
+}
+
+.ls-addon.is-on .ls-switch {
+  background: #000042;
+}
+
+.ls-addon.is-on .ls-switch__knob {
+  left: 25px;
+  background: var(--brand-accent, #ffc24a);
+}
+
+/* ---------- Summary card ---------- */
+
+.ls-summary {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: clamp(14px, 2vw, 20px) clamp(16px, 2.4vw, 22px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(8px, 1.2vw, 10px);
+  box-shadow: 0 8px 20px -16px rgba(0, 0, 68, 0.22);
+  border: 1px solid rgba(0, 0, 68, 0.06);
+}
+
+.ls-summary__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: clamp(13px, 1.6vw, 15px);
+  color: rgba(0, 0, 68, 0.78);
+}
+
+.ls-summary__row > span:first-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ls-summary__row > span:last-child {
+  font-weight: 700;
+  color: #000042;
+  white-space: nowrap;
+}
+
+.ls-summary__divider {
+  height: 1px;
+  background: rgba(0, 0, 68, 0.08);
+  margin: 2px 0;
+}
+
+.ls-summary__row--total {
+  font-size: clamp(15px, 1.9vw, 17px);
+  font-weight: 800;
+}
+
+.ls-summary__row--total > span:first-child {
+  color: #000042;
+}
+
+.ls-summary__totalgroup {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.ls-summary__tax {
+  font-size: clamp(11px, 1.3vw, 12px);
+  color: rgba(0, 0, 68, 0.55);
+  font-weight: 600;
+}
+
+.ls-summary__totalval {
+  font-size: clamp(18px, 2.2vw, 22px);
+  font-weight: 800;
+  color: #000042;
+}
+
+/* ==================== Footer ==================== */
+
+.ls-footer-wrap {
+  --ion-background-color: transparent;
+  background: transparent;
+}
+
+.ls-footer {
+  --background: #ffffff;
+  --border-color: transparent;
+  padding: 0;
+  box-shadow: 0 -12px 28px -18px rgba(0, 0, 68, 0.28);
+}
+
+.ls-footer__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(12px, 2vw, 18px);
+  padding: clamp(12px, 1.8vw, 16px) clamp(16px, 2.4vw, 22px)
+    calc(clamp(12px, 1.8vw, 16px) + env(safe-area-inset-bottom));
+  max-width: 880px;
+  margin-inline: auto;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.ls-footer__price {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 0 0 auto;
+}
+
+.ls-footer__label {
+  font-size: clamp(10px, 1.2vw, 11px);
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: rgba(0, 0, 68, 0.55);
+}
+
+.ls-footer__priceRow {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ls-footer__amount {
+  font-size: clamp(20px, 2.6vw, 26px);
+  font-weight: 800;
+  color: #000042;
+  letter-spacing: -0.01em;
+}
+
+.ls-footer__mrp {
+  font-size: clamp(13px, 1.5vw, 14px);
+  color: rgba(0, 0, 68, 0.45);
+  text-decoration: line-through;
+  font-weight: 600;
+}
+
+.ls-footer__cta {
+  appearance: none;
+  border: 0;
+  border-radius: 999px;
+  padding: clamp(14px, 2vw, 18px) clamp(26px, 3.2vw, 36px);
+  background: #000042 !important;
+  color: #ffffff !important;
+  font-size: clamp(15px, 1.9vw, 17px);
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  cursor: pointer;
+  box-shadow: 0 12px 28px -16px rgba(0, 0, 68, 0.6);
+  -webkit-tap-highlight-color: transparent;
+  white-space: nowrap;
+  /* Let the CTA grow and dominate the footer row like a primary action. */
+  flex: 1 1 auto;
+  min-width: clamp(260px, 42vw, 420px);
+  max-width: 560px;
+  transition: transform 0.12s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+.ls-footer__cta:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.ls-footer__cta:not(:disabled):active {
+  transform: scale(0.985);
+}
+
+.ls-footer__cta-bag {
+  width: 26px;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+}
+
+.ls-footer__cta-bag svg {
+  width: 100%;
+  height: 100%;
+}
+
+.ls-footer__cta-chev {
+  width: 14px;
+  height: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--brand-accent, #ffc24a);
+}
+
+.ls-footer__cta-chev svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* ==================== Small screens ==================== */
+
+@media (max-width: 540px) {
+  .ls-vision {
+    grid-template-columns: auto 1fr;
+    row-gap: 10px;
+  }
+  .ls-vision__tail {
+    grid-column: 1 / -1;
+    justify-content: space-between;
+    padding-left: calc(clamp(44px, 5vw, 54px) + clamp(12px, 2vw, 18px));
+  }
+  .ls-addon {
+    grid-template-columns: auto 1fr auto;
+    grid-template-rows: auto auto;
+    row-gap: 8px;
+  }
+  .ls-addon__price {
+    grid-column: 2;
+    grid-row: 2;
+    text-align: right;
+    justify-self: start;
+    margin-left: 0;
+  }
+  .ls-switch {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+    align-self: center;
+  }
+  .ls-footer__inner {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .ls-footer__cta {
+    justify-content: center;
+  }
+}

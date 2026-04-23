@@ -1,0 +1,45 @@
+.lens-option {
+  width: 100%;
+  text-align: left;
+  border-radius: var(--radius-card);
+  border: 2px solid var(--border-subtle);
+  background: var(--bg-surface);
+  padding: 16px;
+  cursor: pointer;
+}
+
+.lens-option--selected {
+  border-color: var(--brand-primary);
+  background: rgba(0, 0, 66, 0.04);
+}
+
+.lens-option__row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.lens-option__leading {
+  display: flex;
+  align-items: center;
+}
+
+.lens-option__text {
+  flex: 1;
+}
+
+.lens-option__title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.lens-option__sub {
+  margin-top: 4px;
+}
+
+.lens-option__price {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--brand-primary);
+}
