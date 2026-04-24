@@ -15,6 +15,12 @@ export const en = {
   'common.share': 'Share',
   'common.language': 'Language',
 
+  'voice.group': 'Voice guide',
+  'voice.toggleOn': 'Turn on voice guide',
+  'voice.toggleOff': 'Turn off voice guide',
+  'voice.shortOn': 'Voice on',
+  'voice.shortOff': 'Voice off',
+
   'appHeader.backAria': 'Back',
 
   'home.backAria': 'Back to offers',
@@ -420,6 +426,12 @@ export const hi: Record<MessageKey, string> = {
   'common.loading': 'लोड हो रहा है…',
   'common.share': 'शेयर',
   'common.language': 'भाषा',
+
+  'voice.group': 'आवाज़ मार्गदर्शन',
+  'voice.toggleOn': 'आवाज़ मार्गदर्शन चालू करें',
+  'voice.toggleOff': 'आवाज़ मार्गदर्शन बंद करें',
+  'voice.shortOn': 'आवाज़ चालू',
+  'voice.shortOff': 'आवाज़ बंद',
 
   'appHeader.backAria': 'पीछे',
 

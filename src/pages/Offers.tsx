@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Autoplay, Pagination } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
+import { VoiceGuideToggle } from '../components/VoiceGuideToggle';
 import { useTranslation } from '../i18n/useTranslation';
 import { getOffers } from '../services/productService';
 import { useCartStore } from '../store/useCartStore';
@@ -324,42 +325,50 @@ export default function Offers() {
               <span className="offers-page__wordmark">lenskart</span>
             </div>
 
-            <button
-              type="button"
-              className="offers-page__pill offers-page__pill--btn"
-              onClick={handleLogout}
-              onKeyDown={handleLogoutKey}
-              aria-label={t('offers.logoutAria')}
+            <div
+              className="offers-page__actions"
+              onClick={(e) => e.stopPropagation()}
+              onKeyDown={(e) => e.stopPropagation()}
+              role="presentation"
             >
-              <span className="offers-page__pill-icon" aria-hidden>
-                <svg viewBox="0 0 24 24">
-                  <path
-                    d="M14 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.8"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                  <path
-                    d="M10 17l-5-5 5-5"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.8"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  />
-                  <path
-                    d="M5 12h11"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1.8"
-                    strokeLinecap="round"
-                  />
-                </svg>
-              </span>
-              <span>{t('offers.logout')}</span>
-            </button>
+              <VoiceGuideToggle variant="compact" stopPropagation />
+              <button
+                type="button"
+                className="offers-page__pill offers-page__pill--btn"
+                onClick={handleLogout}
+                onKeyDown={handleLogoutKey}
+                aria-label={t('offers.logoutAria')}
+              >
+                <span className="offers-page__pill-icon" aria-hidden>
+                  <svg viewBox="0 0 24 24">
+                    <path
+                      d="M14 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.8"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                    <path
+                      d="M10 17l-5-5 5-5"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.8"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                    <path
+                      d="M5 12h11"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.8"
+                      strokeLinecap="round"
+                    />
+                  </svg>
+                </span>
+                <span>{t('offers.logout')}</span>
+              </button>
+            </div>
           </header>
 
           <section className="offers-page__headline" aria-live="polite">

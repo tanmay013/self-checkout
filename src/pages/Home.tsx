@@ -9,6 +9,7 @@ import {
 import { useCartStore } from '../store/useCartStore';
 import { useStoreSessionStore } from '../store/useStoreSessionStore';
 import { formatCurrency } from '../utils/formatCurrency';
+import { VoiceGuideToggle } from '../components/VoiceGuideToggle';
 import lkIconUrl from '../../lkIcon.svg?url';
 import shoppingIllustrationUrl from '../../shoppingIllustration.webp?url';
 import './Home.css';
@@ -402,21 +403,26 @@ export default function Home() {
               </p>
               <p className="home-page__help-sub">{t('home.helpSub')}</p>
             </div>
-            <div className="home-page__lang" role="group" aria-label={t('common.language')}>
-              <button
-                type="button"
-                className={`home-page__lang-btn${locale === 'en' ? ' is-active' : ''}`}
-                onClick={() => setLocale('en')}
-              >
-                EN
-              </button>
-              <button
-                type="button"
-                className={`home-page__lang-btn${locale === 'hi' ? ' is-active' : ''}`}
-                onClick={() => setLocale('hi')}
-              >
-                हिन्दी
-              </button>
+            <div className="home-page__footer-actions">
+              <div className="home-page__voice" role="group" aria-label={t('voice.group')}>
+                <VoiceGuideToggle />
+              </div>
+              <div className="home-page__lang" role="group" aria-label={t('common.language')}>
+                <button
+                  type="button"
+                  className={`home-page__lang-btn${locale === 'en' ? ' is-active' : ''}`}
+                  onClick={() => setLocale('en')}
+                >
+                  EN
+                </button>
+                <button
+                  type="button"
+                  className={`home-page__lang-btn${locale === 'hi' ? ' is-active' : ''}`}
+                  onClick={() => setLocale('hi')}
+                >
+                  हिन्दी
+                </button>
+              </div>
             </div>
           </footer>
         </div>

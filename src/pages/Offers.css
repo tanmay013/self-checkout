@@ -29,6 +29,17 @@
   z-index: 2;
 }
 
+.offers-page__actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.offers-page__actions .voice-guide-toggle {
+  box-shadow: 0 4px 14px rgba(0, 0, 68, 0.12);
+}
+
 .offers-page__logo {
   display: inline-flex;
   align-items: center;

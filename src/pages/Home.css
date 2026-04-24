@@ -647,6 +647,18 @@
   color: var(--text-secondary);
 }
 
+.home-page__footer-actions {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.home-page__voice {
+  display: inline-flex;
+  align-items: center;
+}
+
 .home-page__lang {
   display: inline-flex;
   gap: 8px;
@@ -691,8 +703,12 @@
     flex-direction: column;
     align-items: flex-start;
   }
-  .home-page__lang {
+  .home-page__footer-actions {
     align-self: stretch;
+    justify-content: flex-end;
+  }
+
+  .home-page__lang {
     justify-content: flex-end;
   }
 }

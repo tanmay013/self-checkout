@@ -2,6 +2,7 @@ import { IonApp, setupIonicReact } from '@ionic/react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { IdleGuard } from './components/IdleGuard';
 import { LocaleHtmlLang } from './components/LocaleHtmlLang';
+import { VoiceGuideAnnouncer } from './components/VoiceGuideAnnouncer';
 import { PrivateRoute } from './components/PrivateRoute';
 import Address from './pages/Address';
 import Cart from './pages/Cart';
@@ -56,6 +57,7 @@ const App: React.FC = () => (
   <IonApp>
     <BrowserRouter>
       <LocaleHtmlLang />
+      <VoiceGuideAnnouncer />
       <IdleGuard />
       <Routes>
         <Route path="/" element={<RootRedirect />} />
