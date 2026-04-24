@@ -29,20 +29,27 @@ export async function scanWithNativePlugin(): Promise<
   try {
     const { BarcodeScanner, CameraDirection } = await import('@capacitor-community/barcode-scanner');
 
-    let permDenied = false;
     try {
       const perm = await BarcodeScanner.checkPermission({ force: true });
-      if (perm.denied || perm.restricted) {
-        permDenied = true;
+      /*
+       * Android: if the user taps "Deny" once, the plugin often resolves with
+       * { asked: true } and no `granted` / `denied`. We must not call startScan
+       * without GRANTED — otherwise native code never completes the plugin call.
+       */
+      if (perm.denied || perm.restricted || perm.granted !== true) {
+        return { ok: false, reason: 'permission' };
       }
     } catch {
-      permDenied = true;
-    }
-    if (permDenied) {
       return { ok: false, reason: 'permission' };
     }
 
     document.querySelector('body')?.classList.add('scanner-active');
+    /* Let layout apply transparent scanner-active rules before hiding the WebView tint */
+    await new Promise<void>((resolve) => {
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => resolve());
+      });
+    });
     await BarcodeScanner.hideBackground();
 
     const result = await BarcodeScanner.startScan({

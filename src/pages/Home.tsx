@@ -14,6 +14,21 @@ import './Home.css';
 
 type Lang = 'en' | 'hi' | 'kn';
 
+function ChevronLeftIcon() {
+  return (
+    <svg viewBox="0 0 16 16" aria-hidden>
+      <path
+        d="M 10 3 L 5 8 L 10 13"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 function ScanArt() {
   return (
     <svg className="home-card__art-svg" viewBox="0 0 220 160" aria-hidden>
@@ -237,6 +252,17 @@ export default function Home() {
       <IonContent fullscreen className="home-page">
         <div className="home-page__frame">
           <header className="home-page__top">
+            <button
+              type="button"
+              className="home-page__back btn-press"
+              onClick={() => navigate('/offers')}
+              aria-label="Back to offers"
+            >
+              <span className="home-page__back-icon" aria-hidden>
+                <ChevronLeftIcon />
+              </span>
+              Back
+            </button>
             <div className="home-page__pill" role="status">
               <span className="home-page__pill-dot" />
               <span>5,000+ styles</span>
@@ -289,7 +315,7 @@ export default function Home() {
 
             <button
               type="button"
-              className="home-card home-card--dark btn-press"
+              className="home-card home-card--light btn-press"
               onClick={() => navigate('/frames')}
             >
               <span className="home-card__tag home-card__tag--live">
@@ -304,10 +330,8 @@ export default function Home() {
                 <BrowseFramesArt />
               </div>
               <div className="home-card__text">
-                <h3 className="home-card__title home-card__title--light">
-                  Browse frames
-                </h3>
-                <p className="home-card__desc home-card__desc--light">{framesDesc}</p>
+                <h3 className="home-card__title">Frames Available In-Store</h3>
+                <p className="home-card__desc">{framesDesc}</p>
               </div>
               <div className="home-card__methods home-card__methods--brands">
                 <span className="home-card__method home-card__method--featured">

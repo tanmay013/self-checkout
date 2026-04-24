@@ -153,10 +153,35 @@ body {
   border: 1.5px solid var(--brand-primary);
 }
 
-/* Ionic + Capacitor barcode scanner: WebView must be transparent so the camera preview shows through */
+/*
+ * Capacitor community barcode scanner (Android/iOS): native preview sits *behind*
+ * the WebView. Everything above it must be transparent or you only see a blank UI.
+ * Ionic sets opaque backgrounds on ion-app / ion-page / ion-content — override all of them.
+ */
+html:has(body.scanner-active),
 body.scanner-active {
-  --background: transparent;
-  --ion-background-color: transparent;
+  --background: transparent !important;
+  --ion-background-color: transparent !important;
+  background: transparent !important;
+}
+
+body.scanner-active #root,
+body.scanner-active ion-app,
+body.scanner-active ion-router-outlet,
+body.scanner-active ion-page,
+body.scanner-active ion-content,
+body.scanner-active ion-content .inner-scroll,
+body.scanner-active .ion-page {
+  --background: transparent !important;
+  --ion-background-color: transparent !important;
+  background: transparent !important;
+}
+
+body.scanner-active ion-content.scan-page {
+  --background: transparent !important;
+}
+
+body.scanner-active .scan-page__frame {
   background: transparent !important;
 }
 
