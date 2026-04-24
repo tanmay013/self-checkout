@@ -11,8 +11,12 @@
   position: relative;
   min-height: 100%;
   /* Clear status bar / notch on native shells (viewport-fit=cover). */
+  /* keyboard-inset-height: extra scroll room when the OS keyboard is open (Safari / some WKWebViews). */
   padding: calc(env(safe-area-inset-top, 0px) + clamp(12px, 2.4vw, 22px)) var(--page-pad-x)
-    calc(env(safe-area-inset-bottom, 0px) + clamp(14px, 2.6vw, 28px));
+    calc(
+      env(safe-area-inset-bottom, 0px) + env(keyboard-inset-height, 0px) +
+        clamp(14px, 2.6vw, 28px)
+    );
   display: flex;
   flex-direction: column;
   gap: clamp(12px, 2vw, 20px);

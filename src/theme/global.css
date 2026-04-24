@@ -10,6 +10,15 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
+/* Capacitor iOS: keep layout height stable; keyboard scroll is handled by ion-content + Keyboard resize ionic. */
+html.plt-capacitor.ios,
+html.plt-capacitor.ios body,
+html.plt-capacitor.ios #root,
+html.plt-capacitor.ios ion-app {
+  height: 100%;
+  min-height: 100%;
+}
+
 body {
   margin: 0;
   font-family: var(--ion-font-family);

@@ -1,6 +1,7 @@
 import { Capacitor } from '@capacitor/core';
+import { Keyboard } from '@capacitor/keyboard';
 import { IonContent, IonPage, useIonToast, useIonViewWillLeave } from '@ionic/react';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { WebBarcodeCamera } from '../components/WebBarcodeCamera';
 import { getProductById } from '../services/productService';
@@ -204,6 +205,9 @@ const STEPS = [1, 2, 3, 4] as const;
 
 export default function Scan() {
   const navigate = useNavigate();
+  const contentRef = useRef<HTMLIonContentElement>(null);
+  const manualFormRef = useRef<HTMLFormElement>(null);
+  const manualInputRef = useRef<HTMLInputElement>(null);
   const [status, setStatus] = useState<ScannerStatus>('idle');
   const [manualId, setManualId] = useState('');
   const [webCameraOn, setWebCameraOn] = useState(false);
@@ -313,6 +317,74 @@ export default function Scan() {
     };
   }, []);
 
+  /** Keep manual PID field above the iOS keyboard (ionic resize shrinks ion-content; we still need to scroll). */
+  const scrollManualEntryIntoView = useCallback(async () => {
+    const content = contentRef.current;
+    const form = manualFormRef.current;
+    if (!content || !form) return;
+    try {
+      const scrollEl = await content.getScrollElement();
+      const pad = 20;
+      const formRect = form.getBoundingClientRect();
+      const scrollRect = scrollEl.getBoundingClientRect();
+      if (formRect.bottom > scrollRect.bottom - pad) {
+        const delta = formRect.bottom - scrollRect.bottom + pad;
+        await content.scrollToPoint(0, scrollEl.scrollTop + delta, 220);
+      }
+    } catch {
+      form.scrollIntoView({ block: 'end', behavior: 'smooth' });
+    }
+  }, []);
+
+  const kickScrollForKeyboard = useCallback(() => {
+    void scrollManualEntryIntoView();
+    window.setTimeout(() => void scrollManualEntryIntoView(), 140);
+    window.setTimeout(() => void scrollManualEntryIntoView(), 420);
+  }, [scrollManualEntryIntoView]);
+
+  useEffect(() => {
+    if (!Capacitor.isNativePlatform()) return undefined;
+    let removed = false;
+    let handle: { remove: () => void } | undefined;
+    void Keyboard.addListener('keyboardDidShow', () => {
+      if (removed) return;
+      if (document.activeElement === manualInputRef.current) {
+        kickScrollForKeyboard();
+      }
+    }).then((h) => {
+      if (removed) {
+        h.remove();
+        return;
+      }
+      handle = h;
+    });
+    return () => {
+      removed = true;
+      handle?.remove();
+    };
+  }, [kickScrollForKeyboard]);
+
+  useEffect(() => {
+    const vv = window.visualViewport;
+    if (!vv) return undefined;
+    let debounce: number | undefined;
+    const onVvChange = () => {
+      if (document.activeElement !== manualInputRef.current) return;
+      if (debounce !== undefined) window.clearTimeout(debounce);
+      debounce = window.setTimeout(() => {
+        debounce = undefined;
+        void scrollManualEntryIntoView();
+      }, 72);
+    };
+    vv.addEventListener('resize', onVvChange);
+    vv.addEventListener('scroll', onVvChange);
+    return () => {
+      if (debounce !== undefined) window.clearTimeout(debounce);
+      vv.removeEventListener('resize', onVvChange);
+      vv.removeEventListener('scroll', onVvChange);
+    };
+  }, [scrollManualEntryIntoView]);
+
   const statusLabel = (() => {
     switch (status) {
       case 'searching':
@@ -339,7 +411,12 @@ export default function Scan() {
 
   return (
     <IonPage>
-      <IonContent fullscreen className="scan-page scan-page--safe">
+      <IonContent
+        ref={contentRef}
+        fullscreen
+        className="scan-page scan-page--safe"
+        scrollY
+      >
         <div className="scan-page__frame">
           <header className="scan-page__nav">
             <button
@@ -476,7 +553,11 @@ export default function Scan() {
             <span className="scan-or__line" />
           </div>
 
-          <form className="scan-entry" onSubmit={handleManualSubmit}>
+          <form
+            ref={manualFormRef}
+            className="scan-entry"
+            onSubmit={handleManualSubmit}
+          >
             <label className="scan-entry__field">
               <span className="scan-entry__leading">
                 <KeyboardIcon />
@@ -484,6 +565,7 @@ export default function Scan() {
               <span className="scan-entry__body">
                 <span className="scan-entry__label">PRODUCT ID</span>
                 <input
+                  ref={manualInputRef}
                   className="scan-entry__input"
                   type="text"
                   inputMode="text"
@@ -491,6 +573,7 @@ export default function Scan() {
                   spellCheck={false}
                   value={manualId}
                   onChange={(e) => setManualId(e.target.value)}
+                  onFocus={() => kickScrollForKeyboard()}
                   placeholder="SKU or PID (e.g. lkpid-222496)"
                   aria-label="Product ID"
                 />

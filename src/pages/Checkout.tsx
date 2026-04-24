@@ -17,6 +17,12 @@ import { useMemo, useState, type ReactElement } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { AppHeader } from '../components/AppHeader';
 import { createOrder } from '../services/orderService';
+import {
+  createRazorpayOrder,
+  inrToPaise,
+  isRazorpayConfigured,
+  openRazorpayCheckout,
+} from '../services/razorpayPayment';
 import { useCartStore } from '../store/useCartStore';
 import { useCustomerSignInStore } from '../store/useCustomerSignInStore';
 import type { Address, PaymentMethod } from '../types';
@@ -293,8 +299,10 @@ export default function Checkout() {
   const [upiModalStep, setUpiModalStep] = useState<'scan' | 'processing'>(
     'scan'
   );
+  const mobileDigits = useCustomerSignInStore((s) => s.mobileDigits);
 
   const canPay = items.length > 0;
+  const razorpayLive = isRazorpayConfigured();
 
   useIonViewDidEnter(() => {
     void Promise.resolve(useCustomerSignInStore.persist.rehydrate()).then(() => {
@@ -332,34 +340,115 @@ export default function Checkout() {
     navigate('/success', { state: { orderId } });
   };
 
-  const pay = async () => {
-    if (payment === 'upi') {
-      setUpiModalStep('scan');
-      setUpiModalOpen(true);
-      return;
-    }
+  /** Kiosk mock: short delay then create order (cash, card without Razorpay, or UPI modal). */
+  const runMockPaymentFinalize = async () => {
+    await new Promise((r) => setTimeout(r, 1500));
+    await finalizeOrder();
+  };
 
-    await presentLoading({ message: 'Processing payment…', duration: 0 });
+  const payWithRazorpay = async () => {
+    let razorpayCheckoutSucceeded = false;
+    await presentLoading({ message: 'Preparing Razorpay…', duration: 0 });
     try {
-      await new Promise((r) => setTimeout(r, 1500));
+      const keyId = (import.meta.env.VITE_RAZORPAY_KEY_ID ?? '').trim();
+      const amountPaise = inrToPaise(total);
+      const rzOrder = await createRazorpayOrder(amountPaise, PICKUP_ORDER_REF);
+      await dismissLoading();
+
+      await openRazorpayCheckout({
+        keyId,
+        orderId: rzOrder.orderId,
+        amountPaise: rzOrder.amount,
+        currency: rzOrder.currency,
+        name: 'Store Kiosk',
+        description: primaryTitle.slice(0, 120),
+        prefillContact:
+          mobileDigits.length === 10 ? `+91${mobileDigits}` : undefined,
+      });
+      razorpayCheckoutSucceeded = true;
       await finalizeOrder();
-      await dismissLoading();
-    } catch {
-      await dismissLoading();
+    } catch (err) {
+      await dismissLoading().catch(() => undefined);
+      if (razorpayCheckoutSucceeded) {
+        present({
+          message:
+            'Payment may have succeeded · order could not be confirmed. Please speak to staff.',
+          duration: 4200,
+          position: 'bottom',
+          color: 'danger',
+        });
+        return;
+      }
+      const detail = err instanceof Error ? err.message : 'Payment was not completed';
       present({
-        message: 'Payment failed · please try again',
-        duration: 2400,
+        message:
+          detail === 'Razorpay checkout dismissed'
+            ? 'Payment cancelled · no charge was made'
+            : `Payment failed · ${detail}`,
+        duration: 3800,
         position: 'bottom',
         color: 'danger',
       });
     }
   };
 
+  const pay = async () => {
+    if (payment === 'cash') {
+      await presentLoading({ message: 'Processing payment…', duration: 0 });
+      try {
+        await runMockPaymentFinalize();
+      } catch {
+        present({
+          message: 'Payment failed · please try again',
+          duration: 2400,
+          position: 'bottom',
+          color: 'danger',
+        });
+      } finally {
+        await dismissLoading();
+      }
+      return;
+    }
+
+    if (payment === 'upi' && !razorpayLive) {
+      setUpiModalStep('scan');
+      setUpiModalOpen(true);
+      return;
+    }
+
+    if (razorpayLive) {
+      try {
+        await payWithRazorpay();
+      } catch {
+        present({
+          message: 'Payment failed · please try again',
+          duration: 2400,
+          position: 'bottom',
+          color: 'danger',
+        });
+      }
+      return;
+    }
+
+    await presentLoading({ message: 'Processing payment…', duration: 0 });
+    try {
+      await runMockPaymentFinalize();
+    } catch {
+      present({
+        message: 'Payment failed · please try again',
+        duration: 2400,
+        position: 'bottom',
+        color: 'danger',
+      });
+    } finally {
+      await dismissLoading();
+    }
+  };
+
   const completeUpiFromModal = async () => {
     setUpiModalStep('processing');
     try {
-      await new Promise((r) => setTimeout(r, 1500));
-      await finalizeOrder();
+      await runMockPaymentFinalize();
       setUpiModalOpen(false);
       setUpiModalStep('scan');
     } catch {
@@ -407,7 +496,9 @@ export default function Checkout() {
             <p className="ck-intro__eyebrow">FINAL STEP · PAYMENT</p>
             <h1 className="ck-intro__title">Confirm &amp; pay</h1>
             <p className="ck-intro__sub">
-              Payment is mocked · no charges will actually be made
+              {razorpayLive
+                ? 'Secured by Razorpay for UPI & card · order completes only after a successful payment'
+                : 'Demo checkout · configure Razorpay in .env for live test payments'}
             </p>
             <span className="ck-intro__underline" aria-hidden />
           </section>
@@ -563,7 +654,11 @@ export default function Checkout() {
             </div>
 
             <p className="ck-mock">
-              <em>Mock payment — no charges will be made on this kiosk</em>
+              <em>
+                {razorpayLive
+                  ? 'Razorpay for UPI & card · cash still uses demo checkout on this kiosk'
+                  : 'Demo payment — no charges until Razorpay keys are configured'}
+              </em>
             </p>
           </section>
         </div>
