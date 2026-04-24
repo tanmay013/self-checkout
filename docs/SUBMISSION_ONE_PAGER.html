@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Store Kiosk Self-Checkout — Submission One-Pager</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-size: 10pt;
+      line-height: 1.35;
+      color: #111;
+      max-width: 8.25in;
+      margin: 0 auto;
+      padding: 0.45in 0.55in;
+    }
+    h1 {
+      font-size: 14pt;
+      margin: 0 0 0.15em;
+      border-bottom: 2px solid #222;
+      padding-bottom: 0.2em;
+    }
+    h2 {
+      font-size: 10pt;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin: 0.65em 0 0.25em;
+      color: #333;
+    }
+    p { margin: 0.25em 0; }
+    ul { margin: 0.2em 0; padding-left: 1.15em; }
+    li { margin: 0.12em 0; }
+    .muted { color: #555; font-size: 9pt; }
+    .fill { background: #fff9e6; padding: 0.15em 0.35em; font-weight: 600; }
+    @media print {
+      body { padding: 0.4in; }
+      @page { size: A4; margin: 12mm; }
+    }
+  </style>
+</head>
+<body>
+
+<h1>Store Kiosk Self-Checkout — Submission One-Pager</h1>
+<p class="muted">Optical retail · In-store guided checkout · Voice accessibility</p>
+
+<h2>What it is</h2>
+<p>A <strong>touch-first kiosk application</strong> (web + Android/iOS via Capacitor) that walks customers through <strong>scan → frames/lenses → cart → address → payment → success/tracking</strong>, with an optional <strong>spoken voice guide</strong> (English/Hindi) so the kiosk acts like a lightweight <strong>guided-flow “agent”</strong> without a chat UI.</p>
+
+<h2>Problem statement</h2>
+<p><strong>Hackathon problem:</strong> <span class="fill">[Insert problem # / title from the 41 options in your portal]</span></p>
+<p><strong>Pain point:</strong> Shoppers rely on staff to repeat “what to do next”; self-serve kiosks see low completion when the UI is silent or unfamiliar. <strong>Baseline (example):</strong> staff-assisted optical orders often run <strong>~8–15 minutes</strong> of hand-holding for frames + lenses + payment—<strong>measure in your pilot</strong> and replace with your store’s numbers.</p>
+
+<h2>Your solution</h2>
+<ul>
+  <li><strong>Store session</strong> — Staff login; customer stays in a gated kiosk flow.</li>
+  <li><strong>End-to-end checkout</strong> — Barcode/manual ID, inventory, recommendations, product detail, lens builder, cart, address, <strong>Razorpay</strong> (UPI/card) or demo checkout, success + tracking.</li>
+  <li><strong>Voice guide</strong> — Route-based short lines via <strong>Web Speech API</strong>; default voices tuned for <strong>Google (Android/web)</strong> and <strong>Apple Veena/Lekha (native iOS)</strong>.</li>
+  <li><strong>Kiosk behaviour</strong> — Idle reset, portrait Android, native or web barcode.</li>
+</ul>
+<p><strong>AI / LLM technique:</strong> <em>No server LLM, RAG, or ReAct in this codebase.</em> Behaviour is <strong>scripted rules + TTS</strong> (deterministic copy per screen). Add Bedrock/RAG here if you extend the product.</p>
+
+<h2>Tech stack</h2>
+<ul>
+  <li><strong>UI:</strong> Ionic React 8, React 19, React Router 6, TypeScript</li>
+  <li><strong>Build:</strong> Vite 5 (+ legacy plugin)</li>
+  <li><strong>Native:</strong> Capacitor 5, community barcode scanner</li>
+  <li><strong>State:</strong> Zustand · <strong>Payments:</strong> Razorpay + dev Vite middleware for order creation</li>
+  <li><strong>Voice:</strong> Browser <code>speechSynthesis</code> + in-app voice picker</li>
+  <li><span class="muted">Not in repo: Open Claw, Bedrock, SageMaker — add if your deployment uses them.</span></li>
+</ul>
+
+<h2>Business impact</h2>
+<p><strong>Target metrics:</strong> reduce <strong>staff minutes per order</strong> and <strong>queue wait</strong> by shifting explanation to the kiosk (UI + optional voice). <strong>Illustrative goal:</strong> e.g. <strong>−30–50%</strong> staff touch-time for self-completed orders vs. fully assisted baseline — <strong>quantify after pilot</strong> (A/B vs. counter-only).</p>
+
+<h2>Assumptions &amp; limitations</h2>
+<ul>
+  <li><strong>Assumes</strong> network for payments; TTS voices present on device; secure backend for production order API.</li>
+  <li><strong>Limits:</strong> voice quality varies by OS; no generative Q&amp;A—scripted steps only; production needs hardened API, analytics, and accessibility audit.</li>
+</ul>
+
+<p class="muted" style="margin-top: 0.8em;"><strong>PDF:</strong> Chrome → Print → Save as PDF. <strong>DOCX:</strong> Open <code>SUBMISSION_ONE_PAGER.rtf</code> in Word and Save As .docx, or paste this HTML into Google Docs.</p>
+
+</body>
+</html>
