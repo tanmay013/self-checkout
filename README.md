@@ -9,6 +9,7 @@ In-store kiosk app for eyeglass retail: store login (no consumer mobile OTP), ca
 | **[docs/RUNBOOK.md](./docs/RUNBOOK.md)** | Full setup, environment variables, commands, native builds, Razorpay and voice-guide troubleshooting, project map. **Start here** to replicate the environment. |
 | **[docs/AI_PROMPT_GUIDE.md](./docs/AI_PROMPT_GUIDE.md)** | Stack conventions and copy-paste prompts for Cursor / Copilot when changing this repo. |
 | **[docs/SUBMISSION_ONE_PAGER.md](./docs/SUBMISSION_ONE_PAGER.md)** | Hackathon one-pager (problem, solution, stack, impact). **Word:** `npm run doc:submission` → `docs/SUBMISSION_ONE_PAGER.docx`. **PDF:** print `docs/SUBMISSION_ONE_PAGER.html` from Chrome. |
+| **[docs/DEMO_TRANSCRIPT.txt](./docs/DEMO_TRANSCRIPT.txt)** | **Section 4 demo transcript** — copy the file contents into the portal text field (do not attach separately). Edit timestamps/names to match your recording if needed. |
 | **[.env.example](./.env.example)** | Template for local `.env` (no secrets committed). |
 
 ## Requirements

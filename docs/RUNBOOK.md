@@ -134,6 +134,7 @@ The app uses **`react-router-dom` v6** with `BrowserRouter`, not `@ionic/react-r
 - **Markdown:** [SUBMISSION_ONE_PAGER.md](./SUBMISSION_ONE_PAGER.md) — problem, solution, stack, impact, assumptions (fill in hackathon problem #).
 - **Microsoft Word:** `npm run doc:submission` at repo root writes `docs/SUBMISSION_ONE_PAGER.docx`.
 - **PDF:** Open `docs/SUBMISSION_ONE_PAGER.html` in Chrome → Print → Save as PDF.
+- **Demo transcript (portal field):** [DEMO_TRANSCRIPT.txt](./DEMO_TRANSCRIPT.txt) — paste the whole thing into the form’s “4. DEMO TRANSCRIPT” text box; portals often reject a separate attachment for AI scoring.
 
 ## Getting help
 

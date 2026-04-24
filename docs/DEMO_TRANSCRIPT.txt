@@ -1,0 +1,54 @@
+4. DEMO TRANSCRIPT
+
+Project: Store Kiosk — In-store self-checkout (optical retail)
+Stack: Ionic React + Capacitor, guided UI + optional voice guide (Web Speech API, en-IN / hi-IN)
+
+--- Transcript (demo session, ~3 minutes) ---
+
+[00:00] STAFF: I’m starting the morning kiosk session. I enter Store ID LK001 and passcode 1234, then Start Session.
+
+[00:12] KIOSK (screen): Login succeeds. Offers screen appears — “Tap anywhere to open the main menu.”
+
+[00:18] CUSTOMER: I tap the screen.
+
+[00:20] KIOSK: Home menu opens — options to Scan frame tag, Browse frames, Cart, Help.
+
+[00:25] CUSTOMER: I choose Scan — I want to try a frame I saw on display.
+
+[00:30] KIOSK: Scan page opens. Camera viewfinder is shown (or I use “Enter ID manually” / demo barcode on web).
+
+[00:45] CUSTOMER: I scan the barcode on the price tag (or type a 6-digit / SKU product id).
+
+[00:52] KIOSK: Product detail opens — hero image carousel, price, specs, “Add to cart” and “Choose lenses.”
+
+[00:55] VOICE GUIDE (optional, if toggled ON): Spoken line matches the route script — English example: “Product details. Review price and options, then add to cart or choose lenses.” Hindi example uses “फ्रेम विवरण…” on the same screen.
+
+[01:05] CUSTOMER: I tap Choose lenses.
+
+[01:10] KIOSK: Lens selection — vision type (e.g. zero power for this kiosk demo), add-ons, save to cart.
+
+[01:40] CUSTOMER: I save lens choices to the cart.
+
+[01:45] KIOSK: Cart shows line items, pickup flow, total.
+
+[01:55] CUSTOMER: I proceed to checkout — delivery address if needed, then payment method.
+
+[02:10] KIOSK: Checkout — Razorpay for UPI/card when keys are configured, or demo path for cash / unconfigured test.
+
+[02:35] CUSTOMER: I complete payment (or demo complete).
+
+[02:42] KIOSK: Success screen — order reference, pickup instructions (e.g. counter / WhatsApp receipt).
+
+[02:50] CUSTOMER: I open Track order from the flow to confirm status text.
+
+[03:00] STAFF: Session stays on store login; idle timeout later returns customer UI to offers without logging the store out — kiosk is ready for the next shopper.
+
+--- What this demonstrates ---
+
+• End-to-end self-serve path: login → browse/scan → detail → lenses → cart → address → pay → success → track.
+• Accessibility: optional voice guide reads short, route-based hints in English or Hindi; voice defaults favor Indian female TTS on Google (web/Android) and Veena/Lekha on native iOS.
+• Kiosk constraints: portrait Android build, idle guard, barcode native or web fallback.
+
+--- Edits before you paste ---
+
+Replace bracket times with your real recording if you have one. Add your official hackathon problem number in the first line if required. Remove this “Edits” section when pasting into the form if the scorer expects only the transcript body.

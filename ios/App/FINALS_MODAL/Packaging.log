@@ -1,0 +1,627 @@
+2026-04-24 09:10:24 +0000  Initial pipeline context: <IDEDistributionProcessingPipelineContext: 0xacd530600; archive(resolved)="<IDEArchive: 0xad3fe56c0>", distributionTask(resolved)="2", distributionDestination(resolved)="1", distributionMethod(resolved)="<IDEDistributionMethodiOSEnterprise: 0xac155a080>", team(resolved)="<IDEProvisioningDisambiguatableBasicTeam: 0xaca44cb80; teamID='BS96Y25UE5', teamName='LENSKART SOLUTIONS PRIVATE LIMITED', teamType='Enterprise', username='tanmay.pandey@lenskart.in', isFreeProvisioningTeam='0'>">
+	Chain (16, self inclusive):
+	<IDEDistributionProcessingPipelineContext: 0xacd530600; archive = "<IDEArchive: 0xad3fe56c0>", distributionMethod="<IDEDistributionMethodiOSEnterprise: 0xac155a080>", team="<IDEProvisioningDisambiguatableBasicTeam: 0xaca44cb80; teamID='BS96Y25UE5', teamName='LENSKART SOLUTIONS PRIVATE LIMITED', teamType='Enterprise', username='tanmay.pandey@lenskart.in', isFreeProvisioningTeam='0'>">
+	<IDEDistributionProcessingPipelineContext: 0xac35ac300; archive = "<IDEArchive: 0xad3fe56c0>", distributionMethod="<IDEDistributionMethodiOSEnterprise: 0xac155a080>", team="<IDEProvisioningDisambiguatableBasicTeam: 0xaca44cb80; teamID='BS96Y25UE5', teamName='LENSKART SOLUTIONS PRIVATE LIMITED', teamType='Enterprise', username='tanmay.pandey@lenskart.in', isFreeProvisioningTeam='0'>">
+	<IDEDistributionContext: 0xac6821900; archive = "<IDEArchive: 0xad3fe56c0>", distributionMethod="<IDEDistributionMethodiOSEnterprise: 0xac155a080>", team="<IDEProvisioningDisambiguatableBasicTeam: 0xaca44cb80; teamID='BS96Y25UE5', teamName='LENSKART SOLUTIONS PRIVATE LIMITED', teamType='Enterprise', username='tanmay.pandey@lenskart.in', isFreeProvisioningTeam='0'>">
+	<IDEDistributionContext: 0xace251400; archive = "<IDEArchive: 0xad3fe56c0>", distributionMethod="<IDEDistributionMethodiOSEnterprise: 0xac155a080>", team="<IDEProvisioningDisambiguatableBasicTeam: 0xaca44cb80; teamID='BS96Y25UE5', teamName='LENSKART SOLUTIONS PRIVATE LIMITED', teamType='Enterprise', username='tanmay.pandey@lenskart.in', isFreeProvisioningTeam='0'>">
+	<IDEDistributionContext: 0xacbacf700; archive = "<IDEArchive: 0xad3fe56c0>", distributionMethod="<IDEDistributionMethodiOSEnterprise: 0xac155a080>", team="<IDEProvisioningDisambiguatableBasicTeam: 0xaca44cb80; teamID='BS96Y25UE5', teamName='LENSKART SOLUTIONS PRIVATE LIMITED', teamType='Enterprise', username='tanmay.pandey@lenskart.in', isFreeProvisioningTeam='0'>">
+	<IDEDistributionContext: 0xac809b480; archive = "<IDEArchive: 0xad3fe56c0>", distributionMethod="<IDEDistributionMethodiOSEnterprise: 0xac155a080>", team="<IDEProvisioningDisambiguatableBasicTeam: 0xaca44cb80; teamID='BS96Y25UE5', teamName='LENSKART SOLUTIONS PRIVATE LIMITED', teamType='Enterprise', username='tanmay.pandey@lenskart.in', isFreeProvisioningTeam='0'>">
+	<IDEDistributionContext: 0xac809aa80; archive = "<IDEArchive: 0xad3fe56c0>", distributionMethod="<IDEDistributionMethodiOSEnterprise: 0xac155a080>", team="<IDEProvisioningDisambiguatableBasicTeam: 0xaca44cb80; teamID='BS96Y25UE5', teamName='LENSKART SOLUTIONS PRIVATE LIMITED', teamType='Enterprise', username='tanmay.pandey@lenskart.in', isFreeProvisioningTeam='0'>">
+	<IDEDistributionContext: 0xac809b200; archive = "<IDEArchive: 0xad3fe56c0>", distributionMethod="<IDEDistributionMethodiOSEnterprise: 0xac155a080>", team="<IDEProvisioningDisambiguatableBasicTeam: 0xaca44cb80; teamID='BS96Y25UE5', teamName='LENSKART SOLUTIONS PRIVATE LIMITED', teamType='Enterprise', username='tanmay.pandey@lenskart.in', isFreeProvisioningTeam='0'>">
+	<IDEDistributionContext: 0xac6bce800; archive = "<IDEArchive: 0xad3fe56c0>", distributionMethod="<IDEDistributionMethodiOSEnterprise: 0xac155a080>", team="<IDEProvisioningDisambiguatableBasicTeam: 0xaca44cb80; teamID='BS96Y25UE5', teamName='LENSKART SOLUTIONS PRIVATE LIMITED', teamType='Enterprise', username='tanmay.pandey@lenskart.in', isFreeProvisioningTeam='0'>">
+	<IDEDistributionContext: 0xac785a300; archive = "<IDEArchive: 0xad3fe56c0>", distributionMethod="<IDEDistributionMethodiOSEnterprise: 0xac155a080>", team="(null)">
+	<IDEDistributionContext: 0xac7b05e00; archive = "<IDEArchive: 0xad3fe56c0>", distributionMethod="<IDEDistributionMethodiOSEnterprise: 0xac155a080>", team="(null)">
+	<IDEDistributionContext: 0xac7b05180; archive = "<IDEArchive: 0xad3fe56c0>", distributionMethod="<IDEDistributionMethodiOSEnterprise: 0xac155a080>", team="(null)">
+	<IDEDistributionContext: 0xac7b04500; archive = "<IDEArchive: 0xad3fe56c0>", distributionMethod="<IDEDistributionMethodiOSEnterprise: 0xac155a080>", team="(null)">
+	<IDEDistributionContext: 0xac5ad8000; archive = "<IDEArchive: 0xad3fe56c0>", distributionMethod="(null)", team="(null)">
+	<IDEDistributionContext: 0xac785a080; archive = "<IDEArchive: 0xad3fe56c0>", distributionMethod="(null)", team="(null)">
+	<IDEDistributionContext: 0xac7858500; archive = "<IDEArchive: 0xad3fe56c0>", distributionMethod="(null)", team="(null)">
+</IDEDistributionProcessingPipelineContext: 0xacd530600>
+2026-04-24 09:10:24 +0000  Processing step: IDEDistributionCreateDestRootStep
+2026-04-24 09:10:24 +0000  Processing step: IDEDistributionCopyItemStep
+2026-04-24 09:10:24 +0000  Running /usr/bin/ditto '-V' '/Users/tanmaypanday/Library/Developer/Xcode/Archives/2026-04-24/App 24-04-26, 2.40 PM.xcarchive/Products/Applications/App.app' '/var/folders/fh/z1lp7_dj1zl_mt46lmswyr580000gp/T/XcodeDistPipeline.~~~hX7Bep/Root/Payload/App.app'
+2026-04-24 09:10:24 +0000  >>> Copying /Users/tanmaypanday/Library/Developer/Xcode/Archives/2026-04-24/App 24-04-26, 2.40 PM.xcarchive/Products/Applications/App.app 
+2026-04-24 09:10:24 +0000  copying file ./_CodeSignature/CodeResources ... 
+2026-04-24 09:10:24 +0000  18655 bytes for ./_CodeSignature/CodeResources
+2026-04-24 09:10:24 +0000  copying file ./App ... 
+2026-04-24 09:10:24 +0000  111072 bytes for ./App
+2026-04-24 09:10:24 +0000  copying file ./AppIcon60x60@2x.png ... 
+2026-04-24 09:10:24 +0000  4734 bytes for ./AppIcon60x60@2x.png
+2026-04-24 09:10:24 +0000  copying file ./Base.lproj/Main.storyboardc/UIViewController-BYZ-38-t0r.nib ... 
+2026-04-24 09:10:24 +0000  858 bytes for ./Base.lproj/Main.storyboardc/UIViewController-BYZ-38-t0r.nib
+2026-04-24 09:10:24 +0000  copying file ./Base.lproj/Main.storyboardc/Info.plist ... 
+2026-04-24 09:10:24 +0000  258 bytes for ./Base.lproj/Main.storyboardc/Info.plist
+2026-04-24 09:10:24 +0000  copying file ./Base.lproj/LaunchScreen.storyboardc/01J-lp-oVM-view-snD-IY-ifK.nib ... 
+2026-04-24 09:10:24 +0000  1278 bytes for ./Base.lproj/LaunchScreen.storyboardc/01J-lp-oVM-view-snD-IY-ifK.nib
+2026-04-24 09:10:24 +0000  copying file ./Base.lproj/LaunchScreen.storyboardc/UIViewController-01J-lp-oVM.nib ... 
+2026-04-24 09:10:24 +0000  924 bytes for ./Base.lproj/LaunchScreen.storyboardc/UIViewController-01J-lp-oVM.nib
+2026-04-24 09:10:24 +0000  copying file ./Base.lproj/LaunchScreen.storyboardc/Info.plist ... 
+2026-04-24 09:10:24 +0000  258 bytes for ./Base.lproj/LaunchScreen.storyboardc/Info.plist
+2026-04-24 09:10:24 +0000  copying file ./config.xml ... 
+2026-04-24 09:10:24 +0000  185 bytes for ./config.xml
+2026-04-24 09:10:24 +0000  copying file ./public/index.html ... 
+2026-04-24 09:10:24 +0000  2332 bytes for ./public/index.html
+2026-04-24 09:10:24 +0000  copying file ./public/cordova.js ... 
+2026-04-24 09:10:24 +0000  0 bytes for ./public/cordova.js
+2026-04-24 09:10:24 +0000  copying file ./public/favicon.png ... 
+2026-04-24 09:10:24 +0000  930 bytes for ./public/favicon.png
+2026-04-24 09:10:24 +0000  copying file ./public/manifest.json ... 
+2026-04-24 09:10:24 +0000  438 bytes for ./public/manifest.json
+2026-04-24 09:10:24 +0000  copying file ./public/cordova_plugins.js ... 
+2026-04-24 09:10:24 +0000  0 bytes for ./public/cordova_plugins.js
+2026-04-24 09:10:24 +0000  copying file ./public/assets/index-CH1ltIa6.css ... 
+2026-04-24 09:10:24 +0000  214683 bytes for ./public/assets/index-CH1ltIa6.css
+2026-04-24 09:10:24 +0000  copying file ./public/assets/p-CBzELu-H-BXpcJ0gd.js ... 
+2026-04-24 09:10:24 +0000  11041 bytes for ./public/assets/p-CBzELu-H-BXpcJ0gd.js
+2026-04-24 09:10:24 +0000  copying file ./public/assets/web-CT_By4lB.js ... 
+2026-04-24 09:10:24 +0000  803918 bytes for ./public/assets/web-CT_By4lB.js
+2026-04-24 09:10:24 +0000  copying file ./public/assets/p-CU1SSH8_-legacy-BW8Gdkh0.js ... 
+2026-04-24 09:10:24 +0000  1104 bytes for ./public/assets/p-CU1SSH8_-legacy-BW8Gdkh0.js
+2026-04-24 09:10:24 +0000  copying file ./public/assets/shoppingIllustration-BSlsp9-Y.webp ... 
+2026-04-24 09:10:24 +0000  193794 bytes for ./public/assets/shoppingIllustration-BSlsp9-Y.webp
+2026-04-24 09:10:24 +0000  copying file ./public/assets/p-CBzELu-H-legacy-DvobBj8a.js ... 
+2026-04-24 09:10:24 +0000  10574 bytes for ./public/assets/p-CBzELu-H-legacy-DvobBj8a.js
+2026-04-24 09:10:24 +0000  copying file ./public/assets/p-CneGxKsZ-legacy-CB8kH2l1.js ... 
+2026-04-24 09:10:24 +0000  559 bytes for ./public/assets/p-CneGxKsZ-legacy-CB8kH2l1.js
+2026-04-24 09:10:24 +0000  copying file ./public/assets/index-DiyqoyGb.js ... 
+2026-04-24 09:10:24 +0000  1681752 bytes for ./public/assets/index-DiyqoyGb.js
+2026-04-24 09:10:24 +0000  copying file ./public/assets/index-legacy-BwoL1J4c.js ... 
+2026-04-24 09:10:24 +0000  1872953 bytes for ./public/assets/index-legacy-BwoL1J4c.js
+2026-04-24 09:10:24 +0000  copying file ./public/assets/p-Cwv-vmkN-C40rTzoy.js ... 
+2026-04-24 09:10:24 +0000  4921 bytes for ./public/assets/p-Cwv-vmkN-C40rTzoy.js
+2026-04-24 09:10:24 +0000  copying file ./public/assets/web-legacy-C8_DxIRk.js ... 
+2026-04-24 09:10:24 +0000  802171 bytes for ./public/assets/web-legacy-C8_DxIRk.js
+2026-04-24 09:10:24 +0000  copying file ./public/assets/index-legacy-D3Zy57pf.js ... 
+2026-04-24 09:10:24 +0000  714 bytes for ./public/assets/index-legacy-D3Zy57pf.js
+2026-04-24 09:10:24 +0000  copying file ./public/assets/index-D8W51Fnj.js ... 
+2026-04-24 09:10:24 +0000  813 bytes for ./public/assets/index-D8W51Fnj.js
+2026-04-24 09:10:24 +0000  copying file ./public/assets/p-BgwEQWW6-legacy-CzdCbcvm.js ... 
+2026-04-24 09:10:24 +0000  1705 bytes for ./public/assets/p-BgwEQWW6-legacy-CzdCbcvm.js
+2026-04-24 09:10:24 +0000  copying file ./public/assets/polyfills-legacy-51yBChQX.js ... 
+2026-04-24 09:10:24 +0000  56815 bytes for ./public/assets/polyfills-legacy-51yBChQX.js
+2026-04-24 09:10:24 +0000  copying file ./public/assets/p-Cz5nLPGT-Bfp3falt.js ... 
+2026-04-24 09:10:24 +0000  669 bytes for ./public/assets/p-Cz5nLPGT-Bfp3falt.js
+2026-04-24 09:10:24 +0000  copying file ./public/assets/p-CU1SSH8_-wVNwyJcW.js ... 
+2026-04-24 09:10:24 +0000  1038 bytes for ./public/assets/p-CU1SSH8_-wVNwyJcW.js
+2026-04-24 09:10:24 +0000  copying file ./public/assets/p-Cz5nLPGT-legacy-BbnXgJXU.js ... 
+2026-04-24 09:10:24 +0000  763 bytes for ./public/assets/p-Cz5nLPGT-legacy-BbnXgJXU.js
+2026-04-24 09:10:24 +0000  copying file ./public/assets/p-CneGxKsZ-a0XHt20b.js ... 
+2026-04-24 09:10:24 +0000  467 bytes for ./public/assets/p-CneGxKsZ-a0XHt20b.js
+2026-04-24 09:10:24 +0000  copying file ./public/assets/p-BgwEQWW6-DGXTvbhs.js ... 
+2026-04-24 09:10:24 +0000  1615 bytes for ./public/assets/p-BgwEQWW6-DGXTvbhs.js
+2026-04-24 09:10:24 +0000  copying file ./public/assets/logo.svg ... 
+2026-04-24 09:10:24 +0000  333 bytes for ./public/assets/logo.svg
+2026-04-24 09:10:24 +0000  copying file ./public/assets/p-Cwv-vmkN-legacy-DE0-MXBh.js ... 
+2026-04-24 09:10:24 +0000  4973 bytes for ./public/assets/p-Cwv-vmkN-legacy-DE0-MXBh.js
+2026-04-24 09:10:24 +0000  copying file ./Assets.car ... 
+2026-04-24 09:10:24 +0000  295656 bytes for ./Assets.car
+2026-04-24 09:10:24 +0000  copying file ./AppIcon76x76@2x~ipad.png ... 
+2026-04-24 09:10:24 +0000  6563 bytes for ./AppIcon76x76@2x~ipad.png
+2026-04-24 09:10:24 +0000  copying file ./capacitor.config.json ... 
+2026-04-24 09:10:24 +0000  504 bytes for ./capacitor.config.json
+2026-04-24 09:10:24 +0000  copying file ./Frameworks/Capacitor.framework/_CodeSignature/CodeResources ... 
+2026-04-24 09:10:24 +0000  2252 bytes for ./Frameworks/Capacitor.framework/_CodeSignature/CodeResources
+2026-04-24 09:10:24 +0000  copying file ./Frameworks/Capacitor.framework/native-bridge.js ... 
+2026-04-24 09:10:24 +0000  51793 bytes for ./Frameworks/Capacitor.framework/native-bridge.js
+2026-04-24 09:10:24 +0000  copying file ./Frameworks/Capacitor.framework/Capacitor ... 
+2026-04-24 09:10:24 +0000  1036464 bytes for ./Frameworks/Capacitor.framework/Capacitor
+2026-04-24 09:10:24 +0000  copying file ./Frameworks/Capacitor.framework/PrivacyInfo.xcprivacy ... 
+2026-04-24 09:10:24 +0000  598 bytes for ./Frameworks/Capacitor.framework/PrivacyInfo.xcprivacy
+2026-04-24 09:10:24 +0000  copying file ./Frameworks/Capacitor.framework/Info.plist ... 
+2026-04-24 09:10:24 +0000  790 bytes for ./Frameworks/Capacitor.framework/Info.plist
+2026-04-24 09:10:24 +0000  copying file ./Frameworks/CapacitorStatusBar.framework/_CodeSignature/CodeResources ... 
+2026-04-24 09:10:24 +0000  1798 bytes for ./Frameworks/CapacitorStatusBar.framework/_CodeSignature/CodeResources
+2026-04-24 09:10:24 +0000  copying file ./Frameworks/CapacitorStatusBar.framework/CapacitorStatusBar ... 
+2026-04-24 09:10:24 +0000  142048 bytes for ./Frameworks/CapacitorStatusBar.framework/CapacitorStatusBar
+2026-04-24 09:10:24 +0000  copying file ./Frameworks/CapacitorStatusBar.framework/Info.plist ... 
+2026-04-24 09:10:24 +0000  810 bytes for ./Frameworks/CapacitorStatusBar.framework/Info.plist
+2026-04-24 09:10:24 +0000  copying file ./Frameworks/CapacitorKeyboard.framework/_CodeSignature/CodeResources ... 
+2026-04-24 09:10:24 +0000  1798 bytes for ./Frameworks/CapacitorKeyboard.framework/_CodeSignature/CodeResources
+2026-04-24 09:10:24 +0000  copying file ./Frameworks/CapacitorKeyboard.framework/CapacitorKeyboard ... 
+2026-04-24 09:10:24 +0000  103760 bytes for ./Frameworks/CapacitorKeyboard.framework/CapacitorKeyboard
+2026-04-24 09:10:24 +0000  copying file ./Frameworks/CapacitorKeyboard.framework/Info.plist ... 
+2026-04-24 09:10:24 +0000  808 bytes for ./Frameworks/CapacitorKeyboard.framework/Info.plist
+2026-04-24 09:10:24 +0000  copying file ./Frameworks/CapacitorHaptics.framework/_CodeSignature/CodeResources ... 
+2026-04-24 09:10:24 +0000  1798 bytes for ./Frameworks/CapacitorHaptics.framework/_CodeSignature/CodeResources
+2026-04-24 09:10:24 +0000  copying file ./Frameworks/CapacitorHaptics.framework/CapacitorHaptics ... 
+2026-04-24 09:10:24 +0000  152464 bytes for ./Frameworks/CapacitorHaptics.framework/CapacitorHaptics
+2026-04-24 09:10:24 +0000  copying file ./Frameworks/CapacitorHaptics.framework/Info.plist ... 
+2026-04-24 09:10:24 +0000  806 bytes for ./Frameworks/CapacitorHaptics.framework/Info.plist
+2026-04-24 09:10:24 +0000  copying file ./Frameworks/Cordova.framework/_CodeSignature/CodeResources ... 
+2026-04-24 09:10:24 +0000  2034 bytes for ./Frameworks/Cordova.framework/_CodeSignature/CodeResources
+2026-04-24 09:10:24 +0000  copying file ./Frameworks/Cordova.framework/Cordova ... 
+2026-04-24 09:10:24 +0000  148576 bytes for ./Frameworks/Cordova.framework/Cordova
+2026-04-24 09:10:24 +0000  copying file ./Frameworks/Cordova.framework/PrivacyInfo.xcprivacy ... 
+2026-04-24 09:10:24 +0000  373 bytes for ./Frameworks/Cordova.framework/PrivacyInfo.xcprivacy
+2026-04-24 09:10:24 +0000  copying file ./Frameworks/Cordova.framework/Info.plist ... 
+2026-04-24 09:10:24 +0000  786 bytes for ./Frameworks/Cordova.framework/Info.plist
+2026-04-24 09:10:24 +0000  copying file ./Frameworks/CapacitorCommunityBarcodeScanner.framework/_CodeSignature/CodeResources ... 
+2026-04-24 09:10:24 +0000  1798 bytes for ./Frameworks/CapacitorCommunityBarcodeScanner.framework/_CodeSignature/CodeResources
+2026-04-24 09:10:24 +0000  copying file ./Frameworks/CapacitorCommunityBarcodeScanner.framework/Info.plist ... 
+2026-04-24 09:10:24 +0000  838 bytes for ./Frameworks/CapacitorCommunityBarcodeScanner.framework/Info.plist
+2026-04-24 09:10:24 +0000  copying file ./Frameworks/CapacitorCommunityBarcodeScanner.framework/CapacitorCommunityBarcodeScanner ... 
+2026-04-24 09:10:24 +0000  236528 bytes for ./Frameworks/CapacitorCommunityBarcodeScanner.framework/CapacitorCommunityBarcodeScanner
+2026-04-24 09:10:24 +0000  copying file ./Frameworks/CapacitorApp.framework/_CodeSignature/CodeResources ... 
+2026-04-24 09:10:24 +0000  1798 bytes for ./Frameworks/CapacitorApp.framework/_CodeSignature/CodeResources
+2026-04-24 09:10:24 +0000  copying file ./Frameworks/CapacitorApp.framework/CapacitorApp ... 
+2026-04-24 09:10:24 +0000  149152 bytes for ./Frameworks/CapacitorApp.framework/CapacitorApp
+2026-04-24 09:10:24 +0000  copying file ./Frameworks/CapacitorApp.framework/Info.plist ... 
+2026-04-24 09:10:24 +0000  796 bytes for ./Frameworks/CapacitorApp.framework/Info.plist
+2026-04-24 09:10:24 +0000  copying file ./embedded.mobileprovision ... 
+2026-04-24 09:10:24 +0000  79597 bytes for ./embedded.mobileprovision
+2026-04-24 09:10:24 +0000  copying file ./Info.plist ... 
+2026-04-24 09:10:24 +0000  1483 bytes for ./Info.plist
+2026-04-24 09:10:24 +0000  copying file ./PkgInfo ... 
+2026-04-24 09:10:24 +0000  8 bytes for ./PkgInfo
+2026-04-24 09:10:24 +0000  /usr/bin/ditto exited with 0
+2026-04-24 09:10:24 +0000  Processing step: IDEDistributionEmbedProfileStep
+2026-04-24 09:10:24 +0000  Skipping profile for item: <IDEDistributionItem: 0xab8ef3060; bundleID='org.cocoapods.Capacitor', path='<DVTFilePath:0xad5072300:'/Users/tanmaypanday/Library/Developer/Xcode/Archives/2026-04-24/App 24-04-26, 2.40 PM.xcarchive/Products/Applications/App.app/Frameworks/Capacitor.framework'>', codeSigningInfo='<_DVTCodeSigningInformation_Path: 0xab8ef0180; isSigned='1', isAdHocSigned='0', signingCertificate='<DVTSigningCertificate: 0xab88d2700; name='Apple Development: Tanmay Pandey (5J4MDSGLH9)', hash='E1574BBD0FD82728EDD12071E8436CCC6DB620B8', serialNumber='1C7933A264E9244A7B5919A732180181', certificateKinds='(
+    "1.2.840.113635.100.6.1.12",
+    "1.2.840.113635.100.6.1.2"
+), issueDate='2025-09-23 06:56:27 +0000''>', entitlements='(null)', teamID='BS96Y25UE5', identifier='org.cocoapods.Capacitor', executablePath='<DVTFilePath:0xab93d1a40:'/Users/tanmaypanday/Library/Developer/Xcode/Archives/2026-04-24/App 24-04-26, 2.40 PM.xcarchive/Products/Applications/App.app/Frameworks/Capacitor.framework/Capacitor'>', hardenedRuntime='0'>'>
+2026-04-24 09:10:24 +0000  Skipping profile for item: <IDEDistributionItem: 0xab8ef1bc0; bundleID='org.cocoapods.CapacitorApp', path='<DVTFilePath:0xad5073330:'/Users/tanmaypanday/Library/Developer/Xcode/Archives/2026-04-24/App 24-04-26, 2.40 PM.xcarchive/Products/Applications/App.app/Frameworks/CapacitorApp.framework'>', codeSigningInfo='<_DVTCodeSigningInformation_Path: 0xab8ef1b60; isSigned='1', isAdHocSigned='0', signingCertificate='<DVTSigningCertificate: 0xab88d2700; name='Apple Development: Tanmay Pandey (5J4MDSGLH9)', hash='E1574BBD0FD82728EDD12071E8436CCC6DB620B8', serialNumber='1C7933A264E9244A7B5919A732180181', certificateKinds='(
+    "1.2.840.113635.100.6.1.12",
+    "1.2.840.113635.100.6.1.2"
+), issueDate='2025-09-23 06:56:27 +0000''>', entitlements='(null)', teamID='BS96Y25UE5', identifier='org.cocoapods.CapacitorApp', executablePath='<DVTFilePath:0xab93d1800:'/Users/tanmaypanday/Library/Developer/Xcode/Archives/2026-04-24/App 24-04-26, 2.40 PM.xcarchive/Products/Applications/App.app/Frameworks/CapacitorApp.framework/CapacitorApp'>', hardenedRuntime='0'>'>
+2026-04-24 09:10:24 +0000  Skipping profile for item: <IDEDistributionItem: 0xab8ef1c80; bundleID='org.cocoapods.CapacitorCommunityBarcodeScanner', path='<DVTFilePath:0xab8a3f900:'/Users/tanmaypanday/Library/Developer/Xcode/Archives/2026-04-24/App 24-04-26, 2.40 PM.xcarchive/Products/Applications/App.app/Frameworks/CapacitorCommunityBarcodeScanner.framework'>', codeSigningInfo='<_DVTCodeSigningInformation_Path: 0xab8ef1c20; isSigned='1', isAdHocSigned='0', signingCertificate='<DVTSigningCertificate: 0xab88d2700; name='Apple Development: Tanmay Pandey (5J4MDSGLH9)', hash='E1574BBD0FD82728EDD12071E8436CCC6DB620B8', serialNumber='1C7933A264E9244A7B5919A732180181', certificateKinds='(
+    "1.2.840.113635.100.6.1.12",
+    "1.2.840.113635.100.6.1.2"
+), issueDate='2025-09-23 06:56:27 +0000''>', entitlements='(null)', teamID='BS96Y25UE5', identifier='org.cocoapods.CapacitorCommunityBarcodeScanner', executablePath='<DVTFilePath:0xab8a3f600:'/Users/tanmaypanday/Library/Developer/Xcode/Archives/2026-04-24/App 24-04-26, 2.40 PM.xcarchive/Products/Applications/App.app/Frameworks/CapacitorCommunityBarcodeScanner.framework/CapacitorCommunityBarcodeScanner'>', hardenedRuntime='0'>'>
+2026-04-24 09:10:24 +0000  Skipping profile for item: <IDEDistributionItem: 0xab8ef1d40; bundleID='org.cocoapods.CapacitorHaptics', path='<DVTFilePath:0xad5073790:'/Users/tanmaypanday/Library/Developer/Xcode/Archives/2026-04-24/App 24-04-26, 2.40 PM.xcarchive/Products/Applications/App.app/Frameworks/CapacitorHaptics.framework'>', codeSigningInfo='<_DVTCodeSigningInformation_Path: 0xab8ef1800; isSigned='1', isAdHocSigned='0', signingCertificate='<DVTSigningCertificate: 0xab88d2700; name='Apple Development: Tanmay Pandey (5J4MDSGLH9)', hash='E1574BBD0FD82728EDD12071E8436CCC6DB620B8', serialNumber='1C7933A264E9244A7B5919A732180181', certificateKinds='(
+    "1.2.840.113635.100.6.1.12",
+    "1.2.840.113635.100.6.1.2"
+), issueDate='2025-09-23 06:56:27 +0000''>', entitlements='(null)', teamID='BS96Y25UE5', identifier='org.cocoapods.CapacitorHaptics', executablePath='<DVTFilePath:0xad5073bf0:'/Users/tanmaypanday/Library/Developer/Xcode/Archives/2026-04-24/App 24-04-26, 2.40 PM.xcarchive/Products/Applications/App.app/Frameworks/CapacitorHaptics.framework/CapacitorHaptics'>', hardenedRuntime='0'>'>
+2026-04-24 09:10:24 +0000  Skipping profile for item: <IDEDistributionItem: 0xab8ef1aa0; bundleID='org.cocoapods.CapacitorKeyboard', path='<DVTFilePath:0xad5073170:'/Users/tanmaypanday/Library/Developer/Xcode/Archives/2026-04-24/App 24-04-26, 2.40 PM.xcarchive/Products/Applications/App.app/Frameworks/CapacitorKeyboard.framework'>', codeSigningInfo='<_DVTCodeSigningInformation_Path: 0xab8ef1e00; isSigned='1', isAdHocSigned='0', signingCertificate='<DVTSigningCertificate: 0xab88d2700; name='Apple Development: Tanmay Pandey (5J4MDSGLH9)', hash='E1574BBD0FD82728EDD12071E8436CCC6DB620B8', serialNumber='1C7933A264E9244A7B5919A732180181', certificateKinds='(
+    "1.2.840.113635.100.6.1.12",
+    "1.2.840.113635.100.6.1.2"
+), issueDate='2025-09-23 06:56:27 +0000''>', entitlements='(null)', teamID='BS96Y25UE5', identifier='org.cocoapods.CapacitorKeyboard', executablePath='<DVTFilePath:0xad5073f00:'/Users/tanmaypanday/Library/Developer/Xcode/Archives/2026-04-24/App 24-04-26, 2.40 PM.xcarchive/Products/Applications/App.app/Frameworks/CapacitorKeyboard.framework/CapacitorKeyboard'>', hardenedRuntime='0'>'>
+2026-04-24 09:10:24 +0000  Skipping profile for item: <IDEDistributionItem: 0xab8ef12c0; bundleID='org.cocoapods.CapacitorStatusBar', path='<DVTFilePath:0xad5073100:'/Users/tanmaypanday/Library/Developer/Xcode/Archives/2026-04-24/App 24-04-26, 2.40 PM.xcarchive/Products/Applications/App.app/Frameworks/CapacitorStatusBar.framework'>', codeSigningInfo='<_DVTCodeSigningInformation_Path: 0xab8ef3660; isSigned='1', isAdHocSigned='0', signingCertificate='<DVTSigningCertificate: 0xab88d2700; name='Apple Development: Tanmay Pandey (5J4MDSGLH9)', hash='E1574BBD0FD82728EDD12071E8436CCC6DB620B8', serialNumber='1C7933A264E9244A7B5919A732180181', certificateKinds='(
+    "1.2.840.113635.100.6.1.12",
+    "1.2.840.113635.100.6.1.2"
+), issueDate='2025-09-23 06:56:27 +0000''>', entitlements='(null)', teamID='BS96Y25UE5', identifier='org.cocoapods.CapacitorStatusBar', executablePath='<DVTFilePath:0xad50732c0:'/Users/tanmaypanday/Library/Developer/Xcode/Archives/2026-04-24/App 24-04-26, 2.40 PM.xcarchive/Products/Applications/App.app/Frameworks/CapacitorStatusBar.framework/CapacitorStatusBar'>', hardenedRuntime='0'>'>
+2026-04-24 09:10:24 +0000  Skipping profile for item: <IDEDistributionItem: 0xab8ef0000; bundleID='org.cocoapods.Cordova', path='<DVTFilePath:0xad5073800:'/Users/tanmaypanday/Library/Developer/Xcode/Archives/2026-04-24/App 24-04-26, 2.40 PM.xcarchive/Products/Applications/App.app/Frameworks/Cordova.framework'>', codeSigningInfo='<_DVTCodeSigningInformation_Path: 0xab8ef1b00; isSigned='1', isAdHocSigned='0', signingCertificate='<DVTSigningCertificate: 0xab88d2700; name='Apple Development: Tanmay Pandey (5J4MDSGLH9)', hash='E1574BBD0FD82728EDD12071E8436CCC6DB620B8', serialNumber='1C7933A264E9244A7B5919A732180181', certificateKinds='(
+    "1.2.840.113635.100.6.1.12",
+    "1.2.840.113635.100.6.1.2"
+), issueDate='2025-09-23 06:56:27 +0000''>', entitlements='(null)', teamID='BS96Y25UE5', identifier='org.cocoapods.Cordova', executablePath='<DVTFilePath:0xabfd44780:'/Users/tanmaypanday/Library/Developer/Xcode/Archives/2026-04-24/App 24-04-26, 2.40 PM.xcarchive/Products/Applications/App.app/Frameworks/Cordova.framework/Cordova'>', hardenedRuntime='0'>'>
+2026-04-24 09:10:24 +0000  Processing step: IDEDistributionInfoPlistStep
+2026-04-24 09:10:24 +0000  Skipping step: IDEDistributionInfoPlistStep because it said so
+2026-04-24 09:10:24 +0000  Skipping step: IDEDistributionInfoPlistStep because it said so
+2026-04-24 09:10:24 +0000  Skipping step: IDEDistributionInfoPlistStep because it said so
+2026-04-24 09:10:24 +0000  Skipping step: IDEDistributionInfoPlistStep because it said so
+2026-04-24 09:10:24 +0000  Skipping step: IDEDistributionInfoPlistStep because it said so
+2026-04-24 09:10:24 +0000  Skipping step: IDEDistributionInfoPlistStep because it said so
+2026-04-24 09:10:24 +0000  Skipping step: IDEDistributionInfoPlistStep because it said so
+2026-04-24 09:10:24 +0000  Skipping step: IDEDistributionInfoPlistStep because it said so
+2026-04-24 09:10:24 +0000  Processing step: IDEDistributionAppThinningPlistStep
+2026-04-24 09:10:24 +0000  Skipping step: IDEDistributionAppThinningPlistStep because it said so
+2026-04-24 09:10:24 +0000  Processing step: IDEDistributionSymbolsStep
+2026-04-24 09:10:24 +0000  Skipping step: IDEDistributionSymbolsStep because it said so
+2026-04-24 09:10:24 +0000  Processing step: IDEDistributionAppThinningStep
+2026-04-24 09:10:24 +0000  Skipping step: IDEDistributionAppThinningStep because it said so
+2026-04-24 09:10:24 +0000  Processing step: IDEDistributionArchThinningStep
+2026-04-24 09:10:24 +0000  Archs to thin for item /Users/tanmaypanday/Library/Developer/Xcode/Archives/2026-04-24/App 24-04-26, 2.40 PM.xcarchive/Products/Applications/App.app/Frameworks/Capacitor.framework are []
+2026-04-24 09:10:24 +0000  Archs to thin for item /Users/tanmaypanday/Library/Developer/Xcode/Archives/2026-04-24/App 24-04-26, 2.40 PM.xcarchive/Products/Applications/App.app/Frameworks/CapacitorApp.framework are []
+2026-04-24 09:10:24 +0000  Archs to thin for item /Users/tanmaypanday/Library/Developer/Xcode/Archives/2026-04-24/App 24-04-26, 2.40 PM.xcarchive/Products/Applications/App.app/Frameworks/CapacitorCommunityBarcodeScanner.framework are []
+2026-04-24 09:10:24 +0000  Archs to thin for item /Users/tanmaypanday/Library/Developer/Xcode/Archives/2026-04-24/App 24-04-26, 2.40 PM.xcarchive/Products/Applications/App.app/Frameworks/CapacitorHaptics.framework are []
+2026-04-24 09:10:24 +0000  Archs to thin for item /Users/tanmaypanday/Library/Developer/Xcode/Archives/2026-04-24/App 24-04-26, 2.40 PM.xcarchive/Products/Applications/App.app/Frameworks/CapacitorKeyboard.framework are []
+2026-04-24 09:10:24 +0000  Archs to thin for item /Users/tanmaypanday/Library/Developer/Xcode/Archives/2026-04-24/App 24-04-26, 2.40 PM.xcarchive/Products/Applications/App.app/Frameworks/CapacitorStatusBar.framework are []
+2026-04-24 09:10:24 +0000  Archs to thin for item /Users/tanmaypanday/Library/Developer/Xcode/Archives/2026-04-24/App 24-04-26, 2.40 PM.xcarchive/Products/Applications/App.app/Frameworks/Cordova.framework are []
+2026-04-24 09:10:24 +0000  Archs to thin for item /Users/tanmaypanday/Library/Developer/Xcode/Archives/2026-04-24/App 24-04-26, 2.40 PM.xcarchive/Products/Applications/App.app are []
+2026-04-24 09:10:24 +0000  Processing step: IDEDistributionODRStep
+2026-04-24 09:10:24 +0000  Processing step: IDEDistributionStripXattrsStep
+2026-04-24 09:10:24 +0000  Skipping stripping extended attributes because the codesign step will strip them.
+2026-04-24 09:10:24 +0000  Skipping stripping extended attributes because the codesign step will strip them.
+2026-04-24 09:10:24 +0000  Skipping stripping extended attributes because the codesign step will strip them.
+2026-04-24 09:10:24 +0000  Skipping stripping extended attributes because the codesign step will strip them.
+2026-04-24 09:10:24 +0000  Skipping stripping extended attributes because the codesign step will strip them.
+2026-04-24 09:10:24 +0000  Skipping stripping extended attributes because the codesign step will strip them.
+2026-04-24 09:10:24 +0000  Skipping stripping extended attributes because the codesign step will strip them.
+2026-04-24 09:10:24 +0000  Skipping stripping extended attributes because the codesign step will strip them.
+2026-04-24 09:10:24 +0000  Processing step: IDEDistributionCodesignStep
+2026-04-24 09:10:24 +0000  Entitlements for <IDEDistributionItem: 0xab8ef3060; bundleID='org.cocoapods.Capacitor', path='<DVTFilePath:0xad5072300:'/Users/tanmaypanday/Library/Developer/Xcode/Archives/2026-04-24/App 24-04-26, 2.40 PM.xcarchive/Products/Applications/App.app/Frameworks/Capacitor.framework'>', codeSigningInfo='<_DVTCodeSigningInformation_Path: 0xab8ef0180; isSigned='1', isAdHocSigned='0', signingCertificate='<DVTSigningCertificate: 0xab88d2700; name='Apple Development: Tanmay Pandey (5J4MDSGLH9)', hash='E1574BBD0FD82728EDD12071E8436CCC6DB620B8', serialNumber='1C7933A264E9244A7B5919A732180181', certificateKinds='(
+    "1.2.840.113635.100.6.1.12",
+    "1.2.840.113635.100.6.1.2"
+), issueDate='2025-09-23 06:56:27 +0000''>', entitlements='(null)', teamID='BS96Y25UE5', identifier='org.cocoapods.Capacitor', executablePath='<DVTFilePath:0xab93d1a40:'/Users/tanmaypanday/Library/Developer/Xcode/Archives/2026-04-24/App 24-04-26, 2.40 PM.xcarchive/Products/Applications/App.app/Frameworks/Capacitor.framework/Capacitor'>', hardenedRuntime='0'>'>: {
+}
+2026-04-24 09:10:24 +0000  Associated App Clip Identifiers Filter: Skipping because "com.apple.developer.associated-appclip-app-identifiers" is not present
+2026-04-24 09:10:24 +0000  Entitlements for <IDEDistributionItem: 0xab8ef3060; bundleID='org.cocoapods.Capacitor', path='<DVTFilePath:0xad5072300:'/Users/tanmaypanday/Library/Developer/Xcode/Archives/2026-04-24/App 24-04-26, 2.40 PM.xcarchive/Products/Applications/App.app/Frameworks/Capacitor.framework'>', codeSigningInfo='<_DVTCodeSigningInformation_Path: 0xab8ef0180; isSigned='1', isAdHocSigned='0', signingCertificate='<DVTSigningCertificate: 0xab88d2640; name='Apple Development: Tanmay Pandey (5J4MDSGLH9)', hash='E1574BBD0FD82728EDD12071E8436CCC6DB620B8', serialNumber='1C7933A264E9244A7B5919A732180181', certificateKinds='(
+    "1.2.840.113635.100.6.1.12",
+    "1.2.840.113635.100.6.1.2"
+), issueDate='2025-09-23 06:56:27 +0000''>', entitlements='(null)', teamID='BS96Y25UE5', identifier='org.cocoapods.Capacitor', executablePath='<DVTFilePath:0xab93d1a40:'/Users/tanmaypanday/Library/Developer/Xcode/Archives/2026-04-24/App 24-04-26, 2.40 PM.xcarchive/Products/Applications/App.app/Frameworks/Capacitor.framework/Capacitor'>', hardenedRuntime='0'>'> are: {
+}
+2026-04-24 09:10:24 +0000  Writing entitlements for <IDEDistributionItem: 0xab8ef3060; bundleID='org.cocoapods.Capacitor', path='<DVTFilePath:0xad5072300:'/Users/tanmaypanday/Library/Developer/Xcode/Archives/2026-04-24/App 24-04-26, 2.40 PM.xcarchive/Products/Applications/App.app/Frameworks/Capacitor.framework'>', codeSigningInfo='<_DVTCodeSigningInformation_Path: 0xab8ef0180; isSigned='1', isAdHocSigned='0', signingCertificate='<DVTSigningCertificate: 0xab88d2640; name='Apple Development: Tanmay Pandey (5J4MDSGLH9)', hash='E1574BBD0FD82728EDD12071E8436CCC6DB620B8', serialNumber='1C7933A264E9244A7B5919A732180181', certificateKinds='(
+    "1.2.840.113635.100.6.1.12",
+    "1.2.840.113635.100.6.1.2"
+), issueDate='2025-09-23 06:56:27 +0000''>', entitlements='(null)', teamID='BS96Y25UE5', identifier='org.cocoapods.Capacitor', executablePath='<DVTFilePath:0xab93d1a40:'/Users/tanmaypanday/Library/Developer/Xcode/Archives/2026-04-24/App 24-04-26, 2.40 PM.xcarchive/Products/Applications/App.app/Frameworks/Capacitor.framework/Capacitor'>', hardenedRuntime='0'>'> to: /var/folders/fh/z1lp7_dj1zl_mt46lmswyr580000gp/T/XcodeDistPipeline.~~~hX7Bep/entitlements~~~CqkGJ0
+2026-04-24 09:10:24 +0000  invoking codesign: <NSConcreteTask: 0xac1a3f110; launchPath='/usr/bin/codesign', arguments='(
+    "-f",
+    "-s",
+    2CE2F5A8BF31E86EA0F44D4EEB4CFC24FD20546C,
+    "--entitlements",
+    "/var/folders/fh/z1lp7_dj1zl_mt46lmswyr580000gp/T/XcodeDistPipeline.~~~hX7Bep/entitlements~~~CqkGJ0",
+    "--preserve-metadata=identifier,flags,runtime,launch-constraints,library-constraints",
+    "--generate-entitlement-der",
+    "--strip-disallowed-xattrs",
+    "-vvv",
+    "/var/folders/fh/z1lp7_dj1zl_mt46lmswyr580000gp/T/XcodeDistPipeline.~~~hX7Bep/Root/Payload/App.app/Frameworks/Capacitor.framework"
+)'>
+2026-04-24 09:10:24 +0000  codesign output: /var/folders/fh/z1lp7_dj1zl_mt46lmswyr580000gp/T/XcodeDistPipeline.~~~hX7Bep/Root/Payload/App.app/Frameworks/Capacitor.framework: replacing existing signature
+/var/folders/fh/z1lp7_dj1zl_mt46lmswyr580000gp/T/XcodeDistPipeline.~~~hX7Bep/Root/Payload/App.app/Frameworks/Capacitor.framework: signed bundle with Mach-O thin (arm64) [org.cocoapods.Capacitor]
+2026-04-24 09:10:24 +0000  Entitlements for <IDEDistributionItem: 0xab8ef1bc0; bundleID='org.cocoapods.CapacitorApp', path='<DVTFilePath:0xad5073330:'/Users/tanmaypanday/Library/Developer/Xcode/Archives/2026-04-24/App 24-04-26, 2.40 PM.xcarchive/Products/Applications/App.app/Frameworks/CapacitorApp.framework'>', codeSigningInfo='<_DVTCodeSigningInformation_Path: 0xab8ef1b60; isSigned='1', isAdHocSigned='0', signingCertificate='<DVTSigningCertificate: 0xab88d2700; name='Apple Development: Tanmay Pandey (5J4MDSGLH9)', hash='E1574BBD0FD82728EDD12071E8436CCC6DB620B8', serialNumber='1C7933A264E9244A7B5919A732180181', certificateKinds='(
+    "1.2.840.113635.100.6.1.12",
+    "1.2.840.113635.100.6.1.2"
+), issueDate='2025-09-23 06:56:27 +0000''>', entitlements='(null)', teamID='BS96Y25UE5', identifier='org.cocoapods.CapacitorApp', executablePath='<DVTFilePath:0xab93d1800:'/Users/tanmaypanday/Library/Developer/Xcode/Archives/2026-04-24/App 24-04-26, 2.40 PM.xcarchive/Products/Applications/App.app/Frameworks/CapacitorApp.framework/CapacitorApp'>', hardenedRuntime='0'>'>: {
+}
+2026-04-24 09:10:24 +0000  Associated App Clip Identifiers Filter: Skipping because "com.apple.developer.associated-appclip-app-identifiers" is not present
+2026-04-24 09:10:24 +0000  Entitlements for <IDEDistributionItem: 0xab8ef1bc0; bundleID='org.cocoapods.CapacitorApp', path='<DVTFilePath:0xad5073330:'/Users/tanmaypanday/Library/Developer/Xcode/Archives/2026-04-24/App 24-04-26, 2.40 PM.xcarchive/Products/Applications/App.app/Frameworks/CapacitorApp.framework'>', codeSigningInfo='<_DVTCodeSigningInformation_Path: 0xab8ef1b60; isSigned='1', isAdHocSigned='0', signingCertificate='<DVTSigningCertificate: 0xab88d2640; name='Apple Development: Tanmay Pandey (5J4MDSGLH9)', hash='E1574BBD0FD82728EDD12071E8436CCC6DB620B8', serialNumber='1C7933A264E9244A7B5919A732180181', certificateKinds='(
+    "1.2.840.113635.100.6.1.12",
+    "1.2.840.113635.100.6.1.2"
+), issueDate='2025-09-23 06:56:27 +0000''>', entitlements='(null)', teamID='BS96Y25UE5', identifier='org.cocoapods.CapacitorApp', executablePath='<DVTFilePath:0xab93d1800:'/Users/tanmaypanday/Library/Developer/Xcode/Archives/2026-04-24/App 24-04-26, 2.40 PM.xcarchive/Products/Applications/App.app/Frameworks/CapacitorApp.framework/CapacitorApp'>', hardenedRuntime='0'>'> are: {
+}
+2026-04-24 09:10:24 +0000  Writing entitlements for <IDEDistributionItem: 0xab8ef1bc0; bundleID='org.cocoapods.CapacitorApp', path='<DVTFilePath:0xad5073330:'/Users/tanmaypanday/Library/Developer/Xcode/Archives/2026-04-24/App 24-04-26, 2.40 PM.xcarchive/Products/Applications/App.app/Frameworks/CapacitorApp.framework'>', codeSigningInfo='<_DVTCodeSigningInformation_Path: 0xab8ef1b60; isSigned='1', isAdHocSigned='0', signingCertificate='<DVTSigningCertificate: 0xab88d2640; name='Apple Development: Tanmay Pandey (5J4MDSGLH9)', hash='E1574BBD0FD82728EDD12071E8436CCC6DB620B8', serialNumber='1C7933A264E9244A7B5919A732180181', certificateKinds='(
+    "1.2.840.113635.100.6.1.12",
+    "1.2.840.113635.100.6.1.2"
+), issueDate='2025-09-23 06:56:27 +0000''>', entitlements='(null)', teamID='BS96Y25UE5', identifier='org.cocoapods.CapacitorApp', executablePath='<DVTFilePath:0xab93d1800:'/Users/tanmaypanday/Library/Developer/Xcode/Archives/2026-04-24/App 24-04-26, 2.40 PM.xcarchive/Products/Applications/App.app/Frameworks/CapacitorApp.framework/CapacitorApp'>', hardenedRuntime='0'>'> to: /var/folders/fh/z1lp7_dj1zl_mt46lmswyr580000gp/T/XcodeDistPipeline.~~~hX7Bep/entitlements~~~LjpisG
+2026-04-24 09:10:24 +0000  invoking codesign: <NSConcreteTask: 0xac1a3e990; launchPath='/usr/bin/codesign', arguments='(
+    "-f",
+    "-s",
+    2CE2F5A8BF31E86EA0F44D4EEB4CFC24FD20546C,
+    "--entitlements",
+    "/var/folders/fh/z1lp7_dj1zl_mt46lmswyr580000gp/T/XcodeDistPipeline.~~~hX7Bep/entitlements~~~LjpisG",
+    "--preserve-metadata=identifier,flags,runtime,launch-constraints,library-constraints",
+    "--generate-entitlement-der",
+    "--strip-disallowed-xattrs",
+    "-vvv",
+    "/var/folders/fh/z1lp7_dj1zl_mt46lmswyr580000gp/T/XcodeDistPipeline.~~~hX7Bep/Root/Payload/App.app/Frameworks/CapacitorApp.framework"
+)'>
+2026-04-24 09:10:24 +0000  codesign output: /var/folders/fh/z1lp7_dj1zl_mt46lmswyr580000gp/T/XcodeDistPipeline.~~~hX7Bep/Root/Payload/App.app/Frameworks/CapacitorApp.framework: replacing existing signature
+/var/folders/fh/z1lp7_dj1zl_mt46lmswyr580000gp/T/XcodeDistPipeline.~~~hX7Bep/Root/Payload/App.app/Frameworks/CapacitorApp.framework: signed bundle with Mach-O thin (arm64) [org.cocoapods.CapacitorApp]
+2026-04-24 09:10:24 +0000  Entitlements for <IDEDistributionItem: 0xab8ef1c80; bundleID='org.cocoapods.CapacitorCommunityBarcodeScanner', path='<DVTFilePath:0xab8a3f900:'/Users/tanmaypanday/Library/Developer/Xcode/Archives/2026-04-24/App 24-04-26, 2.40 PM.xcarchive/Products/Applications/App.app/Frameworks/CapacitorCommunityBarcodeScanner.framework'>', codeSigningInfo='<_DVTCodeSigningInformation_Path: 0xab8ef1c20; isSigned='1', isAdHocSigned='0', signingCertificate='<DVTSigningCertificate: 0xab88d2700; name='Apple Development: Tanmay Pandey (5J4MDSGLH9)', hash='E1574BBD0FD82728EDD12071E8436CCC6DB620B8', serialNumber='1C7933A264E9244A7B5919A732180181', certificateKinds='(
+    "1.2.840.113635.100.6.1.12",
+    "1.2.840.113635.100.6.1.2"
+), issueDate='2025-09-23 06:56:27 +0000''>', entitlements='(null)', teamID='BS96Y25UE5', identifier='org.cocoapods.CapacitorCommunityBarcodeScanner', executablePath='<DVTFilePath:0xab8a3f600:'/Users/tanmaypanday/Library/Developer/Xcode/Archives/2026-04-24/App 24-04-26, 2.40 PM.xcarchive/Products/Applications/App.app/Frameworks/CapacitorCommunityBarcodeScanner.framework/CapacitorCommunityBarcodeScanner'>', hardenedRuntime='0'>'>: {
+}
+2026-04-24 09:10:24 +0000  Associated App Clip Identifiers Filter: Skipping because "com.apple.developer.associated-appclip-app-identifiers" is not present
+2026-04-24 09:10:24 +0000  Entitlements for <IDEDistributionItem: 0xab8ef1c80; bundleID='org.cocoapods.CapacitorCommunityBarcodeScanner', path='<DVTFilePath:0xab8a3f900:'/Users/tanmaypanday/Library/Developer/Xcode/Archives/2026-04-24/App 24-04-26, 2.40 PM.xcarchive/Products/Applications/App.app/Frameworks/CapacitorCommunityBarcodeScanner.framework'>', codeSigningInfo='<_DVTCodeSigningInformation_Path: 0xab8ef1c20; isSigned='1', isAdHocSigned='0', signingCertificate='<DVTSigningCertificate: 0xab88d2640; name='Apple Development: Tanmay Pandey (5J4MDSGLH9)', hash='E1574BBD0FD82728EDD12071E8436CCC6DB620B8', serialNumber='1C7933A264E9244A7B5919A732180181', certificateKinds='(
+    "1.2.840.113635.100.6.1.12",
+    "1.2.840.113635.100.6.1.2"
+), issueDate='2025-09-23 06:56:27 +0000''>', entitlements='(null)', teamID='BS96Y25UE5', identifier='org.cocoapods.CapacitorCommunityBarcodeScanner', executablePath='<DVTFilePath:0xab8a3f600:'/Users/tanmaypanday/Library/Developer/Xcode/Archives/2026-04-24/App 24-04-26, 2.40 PM.xcarchive/Products/Applications/App.app/Frameworks/CapacitorCommunityBarcodeScanner.framework/CapacitorCommunityBarcodeScanner'>', hardenedRuntime='0'>'> are: {
+}
+2026-04-24 09:10:24 +0000  Writing entitlements for <IDEDistributionItem: 0xab8ef1c80; bundleID='org.cocoapods.CapacitorCommunityBarcodeScanner', path='<DVTFilePath:0xab8a3f900:'/Users/tanmaypanday/Library/Developer/Xcode/Archives/2026-04-24/App 24-04-26, 2.40 PM.xcarchive/Products/Applications/App.app/Frameworks/CapacitorCommunityBarcodeScanner.framework'>', codeSigningInfo='<_DVTCodeSigningInformation_Path: 0xab8ef1c20; isSigned='1', isAdHocSigned='0', signingCertificate='<DVTSigningCertificate: 0xab88d2640; name='Apple Development: Tanmay Pandey (5J4MDSGLH9)', hash='E1574BBD0FD82728EDD12071E8436CCC6DB620B8', serialNumber='1C7933A264E9244A7B5919A732180181', certificateKinds='(
+    "1.2.840.113635.100.6.1.12",
+    "1.2.840.113635.100.6.1.2"
+), issueDate='2025-09-23 06:56:27 +0000''>', entitlements='(null)', teamID='BS96Y25UE5', identifier='org.cocoapods.CapacitorCommunityBarcodeScanner', executablePath='<DVTFilePath:0xab8a3f600:'/Users/tanmaypanday/Library/Developer/Xcode/Archives/2026-04-24/App 24-04-26, 2.40 PM.xcarchive/Products/Applications/App.app/Frameworks/CapacitorCommunityBarcodeScanner.framework/CapacitorCommunityBarcodeScanner'>', hardenedRuntime='0'>'> to: /var/folders/fh/z1lp7_dj1zl_mt46lmswyr580000gp/T/XcodeDistPipeline.~~~hX7Bep/entitlements~~~OsWtrr
+2026-04-24 09:10:24 +0000  invoking codesign: <NSConcreteTask: 0xac1a3e990; launchPath='/usr/bin/codesign', arguments='(
+    "-f",
+    "-s",
+    2CE2F5A8BF31E86EA0F44D4EEB4CFC24FD20546C,
+    "--entitlements",
+    "/var/folders/fh/z1lp7_dj1zl_mt46lmswyr580000gp/T/XcodeDistPipeline.~~~hX7Bep/entitlements~~~OsWtrr",
+    "--preserve-metadata=identifier,flags,runtime,launch-constraints,library-constraints",
+    "--generate-entitlement-der",
+    "--strip-disallowed-xattrs",
+    "-vvv",
+    "/var/folders/fh/z1lp7_dj1zl_mt46lmswyr580000gp/T/XcodeDistPipeline.~~~hX7Bep/Root/Payload/App.app/Frameworks/CapacitorCommunityBarcodeScanner.framework"
+)'>
+2026-04-24 09:10:24 +0000  codesign output: /var/folders/fh/z1lp7_dj1zl_mt46lmswyr580000gp/T/XcodeDistPipeline.~~~hX7Bep/Root/Payload/App.app/Frameworks/CapacitorCommunityBarcodeScanner.framework: replacing existing signature
+/var/folders/fh/z1lp7_dj1zl_mt46lmswyr580000gp/T/XcodeDistPipeline.~~~hX7Bep/Root/Payload/App.app/Frameworks/CapacitorCommunityBarcodeScanner.framework: signed bundle with Mach-O thin (arm64) [org.cocoapods.CapacitorCommunityBarcodeScanner]
+2026-04-24 09:10:24 +0000  Entitlements for <IDEDistributionItem: 0xab8ef1d40; bundleID='org.cocoapods.CapacitorHaptics', path='<DVTFilePath:0xad5073790:'/Users/tanmaypanday/Library/Developer/Xcode/Archives/2026-04-24/App 24-04-26, 2.40 PM.xcarchive/Products/Applications/App.app/Frameworks/CapacitorHaptics.framework'>', codeSigningInfo='<_DVTCodeSigningInformation_Path: 0xab8ef1800; isSigned='1', isAdHocSigned='0', signingCertificate='<DVTSigningCertificate: 0xab88d2700; name='Apple Development: Tanmay Pandey (5J4MDSGLH9)', hash='E1574BBD0FD82728EDD12071E8436CCC6DB620B8', serialNumber='1C7933A264E9244A7B5919A732180181', certificateKinds='(
+    "1.2.840.113635.100.6.1.12",
+    "1.2.840.113635.100.6.1.2"
+), issueDate='2025-09-23 06:56:27 +0000''>', entitlements='(null)', teamID='BS96Y25UE5', identifier='org.cocoapods.CapacitorHaptics', executablePath='<DVTFilePath:0xad5073bf0:'/Users/tanmaypanday/Library/Developer/Xcode/Archives/2026-04-24/App 24-04-26, 2.40 PM.xcarchive/Products/Applications/App.app/Frameworks/CapacitorHaptics.framework/CapacitorHaptics'>', hardenedRuntime='0'>'>: {
+}
+2026-04-24 09:10:24 +0000  Associated App Clip Identifiers Filter: Skipping because "com.apple.developer.associated-appclip-app-identifiers" is not present
+2026-04-24 09:10:24 +0000  Entitlements for <IDEDistributionItem: 0xab8ef1d40; bundleID='org.cocoapods.CapacitorHaptics', path='<DVTFilePath:0xad5073790:'/Users/tanmaypanday/Library/Developer/Xcode/Archives/2026-04-24/App 24-04-26, 2.40 PM.xcarchive/Products/Applications/App.app/Frameworks/CapacitorHaptics.framework'>', codeSigningInfo='<_DVTCodeSigningInformation_Path: 0xab8ef1800; isSigned='1', isAdHocSigned='0', signingCertificate='<DVTSigningCertificate: 0xab88d2640; name='Apple Development: Tanmay Pandey (5J4MDSGLH9)', hash='E1574BBD0FD82728EDD12071E8436CCC6DB620B8', serialNumber='1C7933A264E9244A7B5919A732180181', certificateKinds='(
+    "1.2.840.113635.100.6.1.12",
+    "1.2.840.113635.100.6.1.2"
+), issueDate='2025-09-23 06:56:27 +0000''>', entitlements='(null)', teamID='BS96Y25UE5', identifier='org.cocoapods.CapacitorHaptics', executablePath='<DVTFilePath:0xad5073bf0:'/Users/tanmaypanday/Library/Developer/Xcode/Archives/2026-04-24/App 24-04-26, 2.40 PM.xcarchive/Products/Applications/App.app/Frameworks/CapacitorHaptics.framework/CapacitorHaptics'>', hardenedRuntime='0'>'> are: {
+}
+2026-04-24 09:10:24 +0000  Writing entitlements for <IDEDistributionItem: 0xab8ef1d40; bundleID='org.cocoapods.CapacitorHaptics', path='<DVTFilePath:0xad5073790:'/Users/tanmaypanday/Library/Developer/Xcode/Archives/2026-04-24/App 24-04-26, 2.40 PM.xcarchive/Products/Applications/App.app/Frameworks/CapacitorHaptics.framework'>', codeSigningInfo='<_DVTCodeSigningInformation_Path: 0xab8ef1800; isSigned='1', isAdHocSigned='0', signingCertificate='<DVTSigningCertificate: 0xab88d2640; name='Apple Development: Tanmay Pandey (5J4MDSGLH9)', hash='E1574BBD0FD82728EDD12071E8436CCC6DB620B8', serialNumber='1C7933A264E9244A7B5919A732180181', certificateKinds='(
+    "1.2.840.113635.100.6.1.12",
+    "1.2.840.113635.100.6.1.2"
+), issueDate='2025-09-23 06:56:27 +0000''>', entitlements='(null)', teamID='BS96Y25UE5', identifier='org.cocoapods.CapacitorHaptics', executablePath='<DVTFilePath:0xad5073bf0:'/Users/tanmaypanday/Library/Developer/Xcode/Archives/2026-04-24/App 24-04-26, 2.40 PM.xcarchive/Products/Applications/App.app/Frameworks/CapacitorHaptics.framework/CapacitorHaptics'>', hardenedRuntime='0'>'> to: /var/folders/fh/z1lp7_dj1zl_mt46lmswyr580000gp/T/XcodeDistPipeline.~~~hX7Bep/entitlements~~~BxpKMV
+2026-04-24 09:10:24 +0000  invoking codesign: <NSConcreteTask: 0xac1a3e990; launchPath='/usr/bin/codesign', arguments='(
+    "-f",
+    "-s",
+    2CE2F5A8BF31E86EA0F44D4EEB4CFC24FD20546C,
+    "--entitlements",
+    "/var/folders/fh/z1lp7_dj1zl_mt46lmswyr580000gp/T/XcodeDistPipeline.~~~hX7Bep/entitlements~~~BxpKMV",
+    "--preserve-metadata=identifier,flags,runtime,launch-constraints,library-constraints",
+    "--generate-entitlement-der",
+    "--strip-disallowed-xattrs",
+    "-vvv",
+    "/var/folders/fh/z1lp7_dj1zl_mt46lmswyr580000gp/T/XcodeDistPipeline.~~~hX7Bep/Root/Payload/App.app/Frameworks/CapacitorHaptics.framework"
+)'>
+2026-04-24 09:10:24 +0000  codesign output: /var/folders/fh/z1lp7_dj1zl_mt46lmswyr580000gp/T/XcodeDistPipeline.~~~hX7Bep/Root/Payload/App.app/Frameworks/CapacitorHaptics.framework: replacing existing signature
+/var/folders/fh/z1lp7_dj1zl_mt46lmswyr580000gp/T/XcodeDistPipeline.~~~hX7Bep/Root/Payload/App.app/Frameworks/CapacitorHaptics.framework: signed bundle with Mach-O thin (arm64) [org.cocoapods.CapacitorHaptics]
+2026-04-24 09:10:24 +0000  Entitlements for <IDEDistributionItem: 0xab8ef1aa0; bundleID='org.cocoapods.CapacitorKeyboard', path='<DVTFilePath:0xad5073170:'/Users/tanmaypanday/Library/Developer/Xcode/Archives/2026-04-24/App 24-04-26, 2.40 PM.xcarchive/Products/Applications/App.app/Frameworks/CapacitorKeyboard.framework'>', codeSigningInfo='<_DVTCodeSigningInformation_Path: 0xab8ef1e00; isSigned='1', isAdHocSigned='0', signingCertificate='<DVTSigningCertificate: 0xab88d2700; name='Apple Development: Tanmay Pandey (5J4MDSGLH9)', hash='E1574BBD0FD82728EDD12071E8436CCC6DB620B8', serialNumber='1C7933A264E9244A7B5919A732180181', certificateKinds='(
+    "1.2.840.113635.100.6.1.12",
+    "1.2.840.113635.100.6.1.2"
+), issueDate='2025-09-23 06:56:27 +0000''>', entitlements='(null)', teamID='BS96Y25UE5', identifier='org.cocoapods.CapacitorKeyboard', executablePath='<DVTFilePath:0xad5073f00:'/Users/tanmaypanday/Library/Developer/Xcode/Archives/2026-04-24/App 24-04-26, 2.40 PM.xcarchive/Products/Applications/App.app/Frameworks/CapacitorKeyboard.framework/CapacitorKeyboard'>', hardenedRuntime='0'>'>: {
+}
+2026-04-24 09:10:24 +0000  Associated App Clip Identifiers Filter: Skipping because "com.apple.developer.associated-appclip-app-identifiers" is not present
+2026-04-24 09:10:24 +0000  Entitlements for <IDEDistributionItem: 0xab8ef1aa0; bundleID='org.cocoapods.CapacitorKeyboard', path='<DVTFilePath:0xad5073170:'/Users/tanmaypanday/Library/Developer/Xcode/Archives/2026-04-24/App 24-04-26, 2.40 PM.xcarchive/Products/Applications/App.app/Frameworks/CapacitorKeyboard.framework'>', codeSigningInfo='<_DVTCodeSigningInformation_Path: 0xab8ef1e00; isSigned='1', isAdHocSigned='0', signingCertificate='<DVTSigningCertificate: 0xab88d2640; name='Apple Development: Tanmay Pandey (5J4MDSGLH9)', hash='E1574BBD0FD82728EDD12071E8436CCC6DB620B8', serialNumber='1C7933A264E9244A7B5919A732180181', certificateKinds='(
+    "1.2.840.113635.100.6.1.12",
+    "1.2.840.113635.100.6.1.2"
+), issueDate='2025-09-23 06:56:27 +0000''>', entitlements='(null)', teamID='BS96Y25UE5', identifier='org.cocoapods.CapacitorKeyboard', executablePath='<DVTFilePath:0xad5073f00:'/Users/tanmaypanday/Library/Developer/Xcode/Archives/2026-04-24/App 24-04-26, 2.40 PM.xcarchive/Products/Applications/App.app/Frameworks/CapacitorKeyboard.framework/CapacitorKeyboard'>', hardenedRuntime='0'>'> are: {
+}
+2026-04-24 09:10:24 +0000  Writing entitlements for <IDEDistributionItem: 0xab8ef1aa0; bundleID='org.cocoapods.CapacitorKeyboard', path='<DVTFilePath:0xad5073170:'/Users/tanmaypanday/Library/Developer/Xcode/Archives/2026-04-24/App 24-04-26, 2.40 PM.xcarchive/Products/Applications/App.app/Frameworks/CapacitorKeyboard.framework'>', codeSigningInfo='<_DVTCodeSigningInformation_Path: 0xab8ef1e00; isSigned='1', isAdHocSigned='0', signingCertificate='<DVTSigningCertificate: 0xab88d2640; name='Apple Development: Tanmay Pandey (5J4MDSGLH9)', hash='E1574BBD0FD82728EDD12071E8436CCC6DB620B8', serialNumber='1C7933A264E9244A7B5919A732180181', certificateKinds='(
+    "1.2.840.113635.100.6.1.12",
+    "1.2.840.113635.100.6.1.2"
+), issueDate='2025-09-23 06:56:27 +0000''>', entitlements='(null)', teamID='BS96Y25UE5', identifier='org.cocoapods.CapacitorKeyboard', executablePath='<DVTFilePath:0xad5073f00:'/Users/tanmaypanday/Library/Developer/Xcode/Archives/2026-04-24/App 24-04-26, 2.40 PM.xcarchive/Products/Applications/App.app/Frameworks/CapacitorKeyboard.framework/CapacitorKeyboard'>', hardenedRuntime='0'>'> to: /var/folders/fh/z1lp7_dj1zl_mt46lmswyr580000gp/T/XcodeDistPipeline.~~~hX7Bep/entitlements~~~WoLUad
+2026-04-24 09:10:24 +0000  invoking codesign: <NSConcreteTask: 0xac1a3e990; launchPath='/usr/bin/codesign', arguments='(
+    "-f",
+    "-s",
+    2CE2F5A8BF31E86EA0F44D4EEB4CFC24FD20546C,
+    "--entitlements",
+    "/var/folders/fh/z1lp7_dj1zl_mt46lmswyr580000gp/T/XcodeDistPipeline.~~~hX7Bep/entitlements~~~WoLUad",
+    "--preserve-metadata=identifier,flags,runtime,launch-constraints,library-constraints",
+    "--generate-entitlement-der",
+    "--strip-disallowed-xattrs",
+    "-vvv",
+    "/var/folders/fh/z1lp7_dj1zl_mt46lmswyr580000gp/T/XcodeDistPipeline.~~~hX7Bep/Root/Payload/App.app/Frameworks/CapacitorKeyboard.framework"
+)'>
+2026-04-24 09:10:24 +0000  codesign output: /var/folders/fh/z1lp7_dj1zl_mt46lmswyr580000gp/T/XcodeDistPipeline.~~~hX7Bep/Root/Payload/App.app/Frameworks/CapacitorKeyboard.framework: replacing existing signature
+/var/folders/fh/z1lp7_dj1zl_mt46lmswyr580000gp/T/XcodeDistPipeline.~~~hX7Bep/Root/Payload/App.app/Frameworks/CapacitorKeyboard.framework: signed bundle with Mach-O thin (arm64) [org.cocoapods.CapacitorKeyboard]
+2026-04-24 09:10:24 +0000  Entitlements for <IDEDistributionItem: 0xab8ef12c0; bundleID='org.cocoapods.CapacitorStatusBar', path='<DVTFilePath:0xad5073100:'/Users/tanmaypanday/Library/Developer/Xcode/Archives/2026-04-24/App 24-04-26, 2.40 PM.xcarchive/Products/Applications/App.app/Frameworks/CapacitorStatusBar.framework'>', codeSigningInfo='<_DVTCodeSigningInformation_Path: 0xab8ef3660; isSigned='1', isAdHocSigned='0', signingCertificate='<DVTSigningCertificate: 0xab88d2700; name='Apple Development: Tanmay Pandey (5J4MDSGLH9)', hash='E1574BBD0FD82728EDD12071E8436CCC6DB620B8', serialNumber='1C7933A264E9244A7B5919A732180181', certificateKinds='(
+    "1.2.840.113635.100.6.1.12",
+    "1.2.840.113635.100.6.1.2"
+), issueDate='2025-09-23 06:56:27 +0000''>', entitlements='(null)', teamID='BS96Y25UE5', identifier='org.cocoapods.CapacitorStatusBar', executablePath='<DVTFilePath:0xad50732c0:'/Users/tanmaypanday/Library/Developer/Xcode/Archives/2026-04-24/App 24-04-26, 2.40 PM.xcarchive/Products/Applications/App.app/Frameworks/CapacitorStatusBar.framework/CapacitorStatusBar'>', hardenedRuntime='0'>'>: {
+}
+2026-04-24 09:10:24 +0000  Associated App Clip Identifiers Filter: Skipping because "com.apple.developer.associated-appclip-app-identifiers" is not present
+2026-04-24 09:10:24 +0000  Entitlements for <IDEDistributionItem: 0xab8ef12c0; bundleID='org.cocoapods.CapacitorStatusBar', path='<DVTFilePath:0xad5073100:'/Users/tanmaypanday/Library/Developer/Xcode/Archives/2026-04-24/App 24-04-26, 2.40 PM.xcarchive/Products/Applications/App.app/Frameworks/CapacitorStatusBar.framework'>', codeSigningInfo='<_DVTCodeSigningInformation_Path: 0xab8ef3660; isSigned='1', isAdHocSigned='0', signingCertificate='<DVTSigningCertificate: 0xab88d2640; name='Apple Development: Tanmay Pandey (5J4MDSGLH9)', hash='E1574BBD0FD82728EDD12071E8436CCC6DB620B8', serialNumber='1C7933A264E9244A7B5919A732180181', certificateKinds='(
+    "1.2.840.113635.100.6.1.12",
+    "1.2.840.113635.100.6.1.2"
+), issueDate='2025-09-23 06:56:27 +0000''>', entitlements='(null)', teamID='BS96Y25UE5', identifier='org.cocoapods.CapacitorStatusBar', executablePath='<DVTFilePath:0xad50732c0:'/Users/tanmaypanday/Library/Developer/Xcode/Archives/2026-04-24/App 24-04-26, 2.40 PM.xcarchive/Products/Applications/App.app/Frameworks/CapacitorStatusBar.framework/CapacitorStatusBar'>', hardenedRuntime='0'>'> are: {
+}
+2026-04-24 09:10:24 +0000  Writing entitlements for <IDEDistributionItem: 0xab8ef12c0; bundleID='org.cocoapods.CapacitorStatusBar', path='<DVTFilePath:0xad5073100:'/Users/tanmaypanday/Library/Developer/Xcode/Archives/2026-04-24/App 24-04-26, 2.40 PM.xcarchive/Products/Applications/App.app/Frameworks/CapacitorStatusBar.framework'>', codeSigningInfo='<_DVTCodeSigningInformation_Path: 0xab8ef3660; isSigned='1', isAdHocSigned='0', signingCertificate='<DVTSigningCertificate: 0xab88d2640; name='Apple Development: Tanmay Pandey (5J4MDSGLH9)', hash='E1574BBD0FD82728EDD12071E8436CCC6DB620B8', serialNumber='1C7933A264E9244A7B5919A732180181', certificateKinds='(
+    "1.2.840.113635.100.6.1.12",
+    "1.2.840.113635.100.6.1.2"
+), issueDate='2025-09-23 06:56:27 +0000''>', entitlements='(null)', teamID='BS96Y25UE5', identifier='org.cocoapods.CapacitorStatusBar', executablePath='<DVTFilePath:0xad50732c0:'/Users/tanmaypanday/Library/Developer/Xcode/Archives/2026-04-24/App 24-04-26, 2.40 PM.xcarchive/Products/Applications/App.app/Frameworks/CapacitorStatusBar.framework/CapacitorStatusBar'>', hardenedRuntime='0'>'> to: /var/folders/fh/z1lp7_dj1zl_mt46lmswyr580000gp/T/XcodeDistPipeline.~~~hX7Bep/entitlements~~~wMQwIE
+2026-04-24 09:10:24 +0000  invoking codesign: <NSConcreteTask: 0xac1a3e990; launchPath='/usr/bin/codesign', arguments='(
+    "-f",
+    "-s",
+    2CE2F5A8BF31E86EA0F44D4EEB4CFC24FD20546C,
+    "--entitlements",
+    "/var/folders/fh/z1lp7_dj1zl_mt46lmswyr580000gp/T/XcodeDistPipeline.~~~hX7Bep/entitlements~~~wMQwIE",
+    "--preserve-metadata=identifier,flags,runtime,launch-constraints,library-constraints",
+    "--generate-entitlement-der",
+    "--strip-disallowed-xattrs",
+    "-vvv",
+    "/var/folders/fh/z1lp7_dj1zl_mt46lmswyr580000gp/T/XcodeDistPipeline.~~~hX7Bep/Root/Payload/App.app/Frameworks/CapacitorStatusBar.framework"
+)'>
+2026-04-24 09:10:24 +0000  codesign output: /var/folders/fh/z1lp7_dj1zl_mt46lmswyr580000gp/T/XcodeDistPipeline.~~~hX7Bep/Root/Payload/App.app/Frameworks/CapacitorStatusBar.framework: replacing existing signature
+/var/folders/fh/z1lp7_dj1zl_mt46lmswyr580000gp/T/XcodeDistPipeline.~~~hX7Bep/Root/Payload/App.app/Frameworks/CapacitorStatusBar.framework: signed bundle with Mach-O thin (arm64) [org.cocoapods.CapacitorStatusBar]
+2026-04-24 09:10:24 +0000  Entitlements for <IDEDistributionItem: 0xab8ef0000; bundleID='org.cocoapods.Cordova', path='<DVTFilePath:0xad5073800:'/Users/tanmaypanday/Library/Developer/Xcode/Archives/2026-04-24/App 24-04-26, 2.40 PM.xcarchive/Products/Applications/App.app/Frameworks/Cordova.framework'>', codeSigningInfo='<_DVTCodeSigningInformation_Path: 0xab8ef1b00; isSigned='1', isAdHocSigned='0', signingCertificate='<DVTSigningCertificate: 0xab88d2700; name='Apple Development: Tanmay Pandey (5J4MDSGLH9)', hash='E1574BBD0FD82728EDD12071E8436CCC6DB620B8', serialNumber='1C7933A264E9244A7B5919A732180181', certificateKinds='(
+    "1.2.840.113635.100.6.1.12",
+    "1.2.840.113635.100.6.1.2"
+), issueDate='2025-09-23 06:56:27 +0000''>', entitlements='(null)', teamID='BS96Y25UE5', identifier='org.cocoapods.Cordova', executablePath='<DVTFilePath:0xabfd44780:'/Users/tanmaypanday/Library/Developer/Xcode/Archives/2026-04-24/App 24-04-26, 2.40 PM.xcarchive/Products/Applications/App.app/Frameworks/Cordova.framework/Cordova'>', hardenedRuntime='0'>'>: {
+}
+2026-04-24 09:10:24 +0000  Associated App Clip Identifiers Filter: Skipping because "com.apple.developer.associated-appclip-app-identifiers" is not present
+2026-04-24 09:10:24 +0000  Entitlements for <IDEDistributionItem: 0xab8ef0000; bundleID='org.cocoapods.Cordova', path='<DVTFilePath:0xad5073800:'/Users/tanmaypanday/Library/Developer/Xcode/Archives/2026-04-24/App 24-04-26, 2.40 PM.xcarchive/Products/Applications/App.app/Frameworks/Cordova.framework'>', codeSigningInfo='<_DVTCodeSigningInformation_Path: 0xab8ef1b00; isSigned='1', isAdHocSigned='0', signingCertificate='<DVTSigningCertificate: 0xab88d2640; name='Apple Development: Tanmay Pandey (5J4MDSGLH9)', hash='E1574BBD0FD82728EDD12071E8436CCC6DB620B8', serialNumber='1C7933A264E9244A7B5919A732180181', certificateKinds='(
+    "1.2.840.113635.100.6.1.12",
+    "1.2.840.113635.100.6.1.2"
+), issueDate='2025-09-23 06:56:27 +0000''>', entitlements='(null)', teamID='BS96Y25UE5', identifier='org.cocoapods.Cordova', executablePath='<DVTFilePath:0xabfd44780:'/Users/tanmaypanday/Library/Developer/Xcode/Archives/2026-04-24/App 24-04-26, 2.40 PM.xcarchive/Products/Applications/App.app/Frameworks/Cordova.framework/Cordova'>', hardenedRuntime='0'>'> are: {
+}
+2026-04-24 09:10:24 +0000  Writing entitlements for <IDEDistributionItem: 0xab8ef0000; bundleID='org.cocoapods.Cordova', path='<DVTFilePath:0xad5073800:'/Users/tanmaypanday/Library/Developer/Xcode/Archives/2026-04-24/App 24-04-26, 2.40 PM.xcarchive/Products/Applications/App.app/Frameworks/Cordova.framework'>', codeSigningInfo='<_DVTCodeSigningInformation_Path: 0xab8ef1b00; isSigned='1', isAdHocSigned='0', signingCertificate='<DVTSigningCertificate: 0xab88d2640; name='Apple Development: Tanmay Pandey (5J4MDSGLH9)', hash='E1574BBD0FD82728EDD12071E8436CCC6DB620B8', serialNumber='1C7933A264E9244A7B5919A732180181', certificateKinds='(
+    "1.2.840.113635.100.6.1.12",
+    "1.2.840.113635.100.6.1.2"
+), issueDate='2025-09-23 06:56:27 +0000''>', entitlements='(null)', teamID='BS96Y25UE5', identifier='org.cocoapods.Cordova', executablePath='<DVTFilePath:0xabfd44780:'/Users/tanmaypanday/Library/Developer/Xcode/Archives/2026-04-24/App 24-04-26, 2.40 PM.xcarchive/Products/Applications/App.app/Frameworks/Cordova.framework/Cordova'>', hardenedRuntime='0'>'> to: /var/folders/fh/z1lp7_dj1zl_mt46lmswyr580000gp/T/XcodeDistPipeline.~~~hX7Bep/entitlements~~~67ORJ2
+2026-04-24 09:10:24 +0000  invoking codesign: <NSConcreteTask: 0xac1a3e990; launchPath='/usr/bin/codesign', arguments='(
+    "-f",
+    "-s",
+    2CE2F5A8BF31E86EA0F44D4EEB4CFC24FD20546C,
+    "--entitlements",
+    "/var/folders/fh/z1lp7_dj1zl_mt46lmswyr580000gp/T/XcodeDistPipeline.~~~hX7Bep/entitlements~~~67ORJ2",
+    "--preserve-metadata=identifier,flags,runtime,launch-constraints,library-constraints",
+    "--generate-entitlement-der",
+    "--strip-disallowed-xattrs",
+    "-vvv",
+    "/var/folders/fh/z1lp7_dj1zl_mt46lmswyr580000gp/T/XcodeDistPipeline.~~~hX7Bep/Root/Payload/App.app/Frameworks/Cordova.framework"
+)'>
+2026-04-24 09:10:24 +0000  codesign output: /var/folders/fh/z1lp7_dj1zl_mt46lmswyr580000gp/T/XcodeDistPipeline.~~~hX7Bep/Root/Payload/App.app/Frameworks/Cordova.framework: replacing existing signature
+/var/folders/fh/z1lp7_dj1zl_mt46lmswyr580000gp/T/XcodeDistPipeline.~~~hX7Bep/Root/Payload/App.app/Frameworks/Cordova.framework: signed bundle with Mach-O thin (arm64) [org.cocoapods.Cordova]
+2026-04-24 09:10:24 +0000  Entitlements for <IDEDistributionItem: 0xab8ef3ba0; bundleID='com.lkstores.app', path='<DVTFilePath:0xab9327060:'/Users/tanmaypanday/Library/Developer/Xcode/Archives/2026-04-24/App 24-04-26, 2.40 PM.xcarchive/Products/Applications/App.app'>', codeSigningInfo='<_DVTCodeSigningInformation_Path: 0xab8ef2fa0; isSigned='1', isAdHocSigned='0', signingCertificate='<DVTSigningCertificate: 0xab88d2700; name='Apple Development: Tanmay Pandey (5J4MDSGLH9)', hash='E1574BBD0FD82728EDD12071E8436CCC6DB620B8', serialNumber='1C7933A264E9244A7B5919A732180181', certificateKinds='(
+    "1.2.840.113635.100.6.1.12",
+    "1.2.840.113635.100.6.1.2"
+), issueDate='2025-09-23 06:56:27 +0000''>', entitlements='{
+    "application-identifier" = "BS96Y25UE5.com.lkstores.app";
+    "com.apple.developer.team-identifier" = BS96Y25UE5;
+    "get-task-allow" = 1;
+}', teamID='BS96Y25UE5', identifier='com.lkstores.app', executablePath='<DVTFilePath:0xab93262e0:'/Users/tanmaypanday/Library/Developer/Xcode/Archives/2026-04-24/App 24-04-26, 2.40 PM.xcarchive/Products/Applications/App.app/App'>', hardenedRuntime='0'>'>: {
+    "application-identifier" = "BS96Y25UE5.com.lkstores.app";
+    "com.apple.developer.team-identifier" = BS96Y25UE5;
+    "get-task-allow" = 0;
+}
+2026-04-24 09:10:24 +0000  Associated App Clip Identifiers Filter: Skipping because "com.apple.developer.associated-appclip-app-identifiers" is not present
+2026-04-24 09:10:24 +0000  Entitlements for <IDEDistributionItem: 0xab8ef3ba0; bundleID='com.lkstores.app', path='<DVTFilePath:0xab9327060:'/Users/tanmaypanday/Library/Developer/Xcode/Archives/2026-04-24/App 24-04-26, 2.40 PM.xcarchive/Products/Applications/App.app'>', codeSigningInfo='<_DVTCodeSigningInformation_Path: 0xab8ef2fa0; isSigned='1', isAdHocSigned='0', signingCertificate='<DVTSigningCertificate: 0xab88d2640; name='Apple Development: Tanmay Pandey (5J4MDSGLH9)', hash='E1574BBD0FD82728EDD12071E8436CCC6DB620B8', serialNumber='1C7933A264E9244A7B5919A732180181', certificateKinds='(
+    "1.2.840.113635.100.6.1.12",
+    "1.2.840.113635.100.6.1.2"
+), issueDate='2025-09-23 06:56:27 +0000''>', entitlements='{
+    "application-identifier" = "BS96Y25UE5.com.lkstores.app";
+    "com.apple.developer.team-identifier" = BS96Y25UE5;
+    "get-task-allow" = 1;
+}', teamID='BS96Y25UE5', identifier='com.lkstores.app', executablePath='<DVTFilePath:0xab93262e0:'/Users/tanmaypanday/Library/Developer/Xcode/Archives/2026-04-24/App 24-04-26, 2.40 PM.xcarchive/Products/Applications/App.app/App'>', hardenedRuntime='0'>'> are: {
+    "application-identifier" = "BS96Y25UE5.com.lkstores.app";
+    "com.apple.developer.team-identifier" = BS96Y25UE5;
+    "get-task-allow" = 0;
+}
+2026-04-24 09:10:24 +0000  Writing entitlements for <IDEDistributionItem: 0xab8ef3ba0; bundleID='com.lkstores.app', path='<DVTFilePath:0xab9327060:'/Users/tanmaypanday/Library/Developer/Xcode/Archives/2026-04-24/App 24-04-26, 2.40 PM.xcarchive/Products/Applications/App.app'>', codeSigningInfo='<_DVTCodeSigningInformation_Path: 0xab8ef2fa0; isSigned='1', isAdHocSigned='0', signingCertificate='<DVTSigningCertificate: 0xab88d2640; name='Apple Development: Tanmay Pandey (5J4MDSGLH9)', hash='E1574BBD0FD82728EDD12071E8436CCC6DB620B8', serialNumber='1C7933A264E9244A7B5919A732180181', certificateKinds='(
+    "1.2.840.113635.100.6.1.12",
+    "1.2.840.113635.100.6.1.2"
+), issueDate='2025-09-23 06:56:27 +0000''>', entitlements='{
+    "application-identifier" = "BS96Y25UE5.com.lkstores.app";
+    "com.apple.developer.team-identifier" = BS96Y25UE5;
+    "get-task-allow" = 1;
+}', teamID='BS96Y25UE5', identifier='com.lkstores.app', executablePath='<DVTFilePath:0xab93262e0:'/Users/tanmaypanday/Library/Developer/Xcode/Archives/2026-04-24/App 24-04-26, 2.40 PM.xcarchive/Products/Applications/App.app/App'>', hardenedRuntime='0'>'> to: /var/folders/fh/z1lp7_dj1zl_mt46lmswyr580000gp/T/XcodeDistPipeline.~~~hX7Bep/entitlements~~~qgT91G
+2026-04-24 09:10:24 +0000  invoking codesign: <NSConcreteTask: 0xac1a3e990; launchPath='/usr/bin/codesign', arguments='(
+    "-f",
+    "-s",
+    2CE2F5A8BF31E86EA0F44D4EEB4CFC24FD20546C,
+    "--entitlements",
+    "/var/folders/fh/z1lp7_dj1zl_mt46lmswyr580000gp/T/XcodeDistPipeline.~~~hX7Bep/entitlements~~~qgT91G",
+    "--preserve-metadata=identifier,flags,runtime,launch-constraints,library-constraints",
+    "--generate-entitlement-der",
+    "--strip-disallowed-xattrs",
+    "-vvv",
+    "/var/folders/fh/z1lp7_dj1zl_mt46lmswyr580000gp/T/XcodeDistPipeline.~~~hX7Bep/Root/Payload/App.app"
+)'>
+2026-04-24 09:10:24 +0000  codesign output: /var/folders/fh/z1lp7_dj1zl_mt46lmswyr580000gp/T/XcodeDistPipeline.~~~hX7Bep/Root/Payload/App.app: replacing existing signature
+/var/folders/fh/z1lp7_dj1zl_mt46lmswyr580000gp/T/XcodeDistPipeline.~~~hX7Bep/Root/Payload/App.app: signed app bundle with Mach-O thin (arm64) [com.lkstores.app]
+2026-04-24 09:10:24 +0000  Processing step: IDEDistributionZipODRItemStep
+2026-04-24 09:10:24 +0000  Skipping step: IDEDistributionZipODRItemStep because it said so
+2026-04-24 09:10:24 +0000  Skipping step: IDEDistributionZipODRItemStep because it said so
+2026-04-24 09:10:24 +0000  Skipping step: IDEDistributionZipODRItemStep because it said so
+2026-04-24 09:10:24 +0000  Skipping step: IDEDistributionZipODRItemStep because it said so
+2026-04-24 09:10:24 +0000  Skipping step: IDEDistributionZipODRItemStep because it said so
+2026-04-24 09:10:24 +0000  Skipping step: IDEDistributionZipODRItemStep because it said so
+2026-04-24 09:10:24 +0000  Skipping step: IDEDistributionZipODRItemStep because it said so
+2026-04-24 09:10:24 +0000  Skipping step: IDEDistributionZipODRItemStep because it said so
+2026-04-24 09:10:24 +0000  Processing step: IDEDistributionCreateIPAStep
+2026-04-24 09:10:24 +0000  Running /usr/bin/ditto '-V' '-c' '-k' '--norsrc' '/var/folders/fh/z1lp7_dj1zl_mt46lmswyr580000gp/T/XcodeDistPipeline.~~~hX7Bep/Root' '/var/folders/fh/z1lp7_dj1zl_mt46lmswyr580000gp/T/XcodeDistPipeline.~~~hX7Bep/Packages/App.ipa'
+2026-04-24 09:10:24 +0000  >>> Copying /var/folders/fh/z1lp7_dj1zl_mt46lmswyr580000gp/T/XcodeDistPipeline.~~~hX7Bep/Root 
+2026-04-24 09:10:24 +0000  copying file ./Payload/App.app/_CodeSignature/CodeResources ... 
+2026-04-24 09:10:24 +0000  18655 bytes for ./Payload/App.app/_CodeSignature/CodeResources
+2026-04-24 09:10:24 +0000  copying file ./Payload/App.app/App ... 
+2026-04-24 09:10:24 +0000  111088 bytes for ./Payload/App.app/App
+2026-04-24 09:10:24 +0000  copying file ./Payload/App.app/AppIcon60x60@2x.png ... 
+2026-04-24 09:10:24 +0000  4734 bytes for ./Payload/App.app/AppIcon60x60@2x.png
+2026-04-24 09:10:24 +0000  copying file ./Payload/App.app/Base.lproj/Main.storyboardc/UIViewController-BYZ-38-t0r.nib ... 
+2026-04-24 09:10:24 +0000  858 bytes for ./Payload/App.app/Base.lproj/Main.storyboardc/UIViewController-BYZ-38-t0r.nib
+2026-04-24 09:10:24 +0000  copying file ./Payload/App.app/Base.lproj/Main.storyboardc/Info.plist ... 
+2026-04-24 09:10:24 +0000  258 bytes for ./Payload/App.app/Base.lproj/Main.storyboardc/Info.plist
+2026-04-24 09:10:24 +0000  copying file ./Payload/App.app/Base.lproj/LaunchScreen.storyboardc/01J-lp-oVM-view-snD-IY-ifK.nib ... 
+2026-04-24 09:10:24 +0000  1278 bytes for ./Payload/App.app/Base.lproj/LaunchScreen.storyboardc/01J-lp-oVM-view-snD-IY-ifK.nib
+2026-04-24 09:10:24 +0000  copying file ./Payload/App.app/Base.lproj/LaunchScreen.storyboardc/UIViewController-01J-lp-oVM.nib ... 
+2026-04-24 09:10:24 +0000  924 bytes for ./Payload/App.app/Base.lproj/LaunchScreen.storyboardc/UIViewController-01J-lp-oVM.nib
+2026-04-24 09:10:24 +0000  copying file ./Payload/App.app/Base.lproj/LaunchScreen.storyboardc/Info.plist ... 
+2026-04-24 09:10:24 +0000  258 bytes for ./Payload/App.app/Base.lproj/LaunchScreen.storyboardc/Info.plist
+2026-04-24 09:10:24 +0000  copying file ./Payload/App.app/config.xml ... 
+2026-04-24 09:10:24 +0000  185 bytes for ./Payload/App.app/config.xml
+2026-04-24 09:10:24 +0000  copying file ./Payload/App.app/public/index.html ... 
+2026-04-24 09:10:24 +0000  2332 bytes for ./Payload/App.app/public/index.html
+2026-04-24 09:10:24 +0000  copying file ./Payload/App.app/public/cordova.js ... 
+0 bytes for ./Payload/App.app/public/cordova.js
+copying file ./Payload/App.app/public/favicon.png ... 
+2026-04-24 09:10:24 +0000  930 bytes for ./Payload/App.app/public/favicon.png
+2026-04-24 09:10:24 +0000  copying file ./Payload/App.app/public/manifest.json ... 
+2026-04-24 09:10:24 +0000  438 bytes for ./Payload/App.app/public/manifest.json
+2026-04-24 09:10:24 +0000  copying file ./Payload/App.app/public/cordova_plugins.js ... 
+2026-04-24 09:10:24 +0000  0 bytes for ./Payload/App.app/public/cordova_plugins.js
+2026-04-24 09:10:24 +0000  copying file ./Payload/App.app/public/assets/index-CH1ltIa6.css ... 
+2026-04-24 09:10:24 +0000  214683 bytes for ./Payload/App.app/public/assets/index-CH1ltIa6.css
+2026-04-24 09:10:24 +0000  copying file ./Payload/App.app/public/assets/p-CBzELu-H-BXpcJ0gd.js ... 
+2026-04-24 09:10:24 +0000  11041 bytes for ./Payload/App.app/public/assets/p-CBzELu-H-BXpcJ0gd.js
+2026-04-24 09:10:24 +0000  copying file ./Payload/App.app/public/assets/web-CT_By4lB.js ... 
+2026-04-24 09:10:24 +0000  803918 bytes for ./Payload/App.app/public/assets/web-CT_By4lB.js
+copying file ./Payload/App.app/public/assets/p-CU1SSH8_-legacy-BW8Gdkh0.js ... 
+2026-04-24 09:10:24 +0000  1104 bytes for ./Payload/App.app/public/assets/p-CU1SSH8_-legacy-BW8Gdkh0.js
+2026-04-24 09:10:24 +0000  copying file ./Payload/App.app/public/assets/shoppingIllustration-BSlsp9-Y.webp ... 
+2026-04-24 09:10:24 +0000  193794 bytes for ./Payload/App.app/public/assets/shoppingIllustration-BSlsp9-Y.webp
+copying file ./Payload/App.app/public/assets/p-CBzELu-H-legacy-DvobBj8a.js ... 
+2026-04-24 09:10:24 +0000  10574 bytes for ./Payload/App.app/public/assets/p-CBzELu-H-legacy-DvobBj8a.js
+2026-04-24 09:10:24 +0000  copying file ./Payload/App.app/public/assets/p-CneGxKsZ-legacy-CB8kH2l1.js ... 
+2026-04-24 09:10:24 +0000  559 bytes for ./Payload/App.app/public/assets/p-CneGxKsZ-legacy-CB8kH2l1.js
+2026-04-24 09:10:24 +0000  copying file ./Payload/App.app/public/assets/index-DiyqoyGb.js ... 
+2026-04-24 09:10:24 +0000  1681752 bytes for ./Payload/App.app/public/assets/index-DiyqoyGb.js
+copying file ./Payload/App.app/public/assets/index-legacy-BwoL1J4c.js ... 
+2026-04-24 09:10:24 +0000  1872953 bytes for ./Payload/App.app/public/assets/index-legacy-BwoL1J4c.js
+copying file ./Payload/App.app/public/assets/p-Cwv-vmkN-C40rTzoy.js ... 
+2026-04-24 09:10:24 +0000  4921 bytes for ./Payload/App.app/public/assets/p-Cwv-vmkN-C40rTzoy.js
+copying file ./Payload/App.app/public/assets/web-legacy-C8_DxIRk.js ... 
+2026-04-24 09:10:24 +0000  802171 bytes for ./Payload/App.app/public/assets/web-legacy-C8_DxIRk.js
+copying file ./Payload/App.app/public/assets/index-legacy-D3Zy57pf.js ... 
+2026-04-24 09:10:24 +0000  714 bytes for ./Payload/App.app/public/assets/index-legacy-D3Zy57pf.js
+2026-04-24 09:10:24 +0000  copying file ./Payload/App.app/public/assets/index-D8W51Fnj.js ... 
+2026-04-24 09:10:24 +0000  813 bytes for ./Payload/App.app/public/assets/index-D8W51Fnj.js
+copying file ./Payload/App.app/public/assets/p-BgwEQWW6-legacy-CzdCbcvm.js ... 
+2026-04-24 09:10:24 +0000  1705 bytes for ./Payload/App.app/public/assets/p-BgwEQWW6-legacy-CzdCbcvm.js
+2026-04-24 09:10:24 +0000  copying file ./Payload/App.app/public/assets/polyfills-legacy-51yBChQX.js ... 
+2026-04-24 09:10:24 +0000  56815 bytes for ./Payload/App.app/public/assets/polyfills-legacy-51yBChQX.js
+copying file ./Payload/App.app/public/assets/p-Cz5nLPGT-Bfp3falt.js ... 
+2026-04-24 09:10:24 +0000  669 bytes for ./Payload/App.app/public/assets/p-Cz5nLPGT-Bfp3falt.js
+2026-04-24 09:10:24 +0000  copying file ./Payload/App.app/public/assets/p-CU1SSH8_-wVNwyJcW.js ... 
+2026-04-24 09:10:24 +0000  1038 bytes for ./Payload/App.app/public/assets/p-CU1SSH8_-wVNwyJcW.js
+2026-04-24 09:10:24 +0000  copying file ./Payload/App.app/public/assets/p-Cz5nLPGT-legacy-BbnXgJXU.js ... 
+2026-04-24 09:10:24 +0000  763 bytes for ./Payload/App.app/public/assets/p-Cz5nLPGT-legacy-BbnXgJXU.js
+2026-04-24 09:10:24 +0000  copying file ./Payload/App.app/public/assets/p-CneGxKsZ-a0XHt20b.js ... 
+2026-04-24 09:10:24 +0000  467 bytes for ./Payload/App.app/public/assets/p-CneGxKsZ-a0XHt20b.js
+copying file ./Payload/App.app/public/assets/p-BgwEQWW6-DGXTvbhs.js ... 
+2026-04-24 09:10:24 +0000  1615 bytes for ./Payload/App.app/public/assets/p-BgwEQWW6-DGXTvbhs.js
+2026-04-24 09:10:24 +0000  copying file ./Payload/App.app/public/assets/logo.svg ... 
+333 bytes for ./Payload/App.app/public/assets/logo.svg
+2026-04-24 09:10:24 +0000  copying file ./Payload/App.app/public/assets/p-Cwv-vmkN-legacy-DE0-MXBh.js ... 
+2026-04-24 09:10:24 +0000  4973 bytes for ./Payload/App.app/public/assets/p-Cwv-vmkN-legacy-DE0-MXBh.js
+2026-04-24 09:10:24 +0000  copying file ./Payload/App.app/Assets.car ... 
+2026-04-24 09:10:24 +0000  295656 bytes for ./Payload/App.app/Assets.car
+2026-04-24 09:10:24 +0000  copying file ./Payload/App.app/AppIcon76x76@2x~ipad.png ... 
+2026-04-24 09:10:24 +0000  6563 bytes for ./Payload/App.app/AppIcon76x76@2x~ipad.png
+2026-04-24 09:10:24 +0000  copying file ./Payload/App.app/capacitor.config.json ... 
+2026-04-24 09:10:24 +0000  504 bytes for ./Payload/App.app/capacitor.config.json
+2026-04-24 09:10:24 +0000  copying file ./Payload/App.app/Frameworks/Capacitor.framework/_CodeSignature/CodeResources ... 
+2026-04-24 09:10:24 +0000  2252 bytes for ./Payload/App.app/Frameworks/Capacitor.framework/_CodeSignature/CodeResources
+2026-04-24 09:10:24 +0000  copying file ./Payload/App.app/Frameworks/Capacitor.framework/native-bridge.js ... 
+2026-04-24 09:10:24 +0000  51793 bytes for ./Payload/App.app/Frameworks/Capacitor.framework/native-bridge.js
+copying file ./Payload/App.app/Frameworks/Capacitor.framework/Capacitor ... 
+2026-04-24 09:10:24 +0000  1036464 bytes for ./Payload/App.app/Frameworks/Capacitor.framework/Capacitor
+2026-04-24 09:10:24 +0000  copying file ./Payload/App.app/Frameworks/Capacitor.framework/PrivacyInfo.xcprivacy ... 
+2026-04-24 09:10:24 +0000  598 bytes for ./Payload/App.app/Frameworks/Capacitor.framework/PrivacyInfo.xcprivacy
+copying file ./Payload/App.app/Frameworks/Capacitor.framework/Info.plist ... 
+2026-04-24 09:10:24 +0000  790 bytes for ./Payload/App.app/Frameworks/Capacitor.framework/Info.plist
+2026-04-24 09:10:24 +0000  copying file ./Payload/App.app/Frameworks/CapacitorStatusBar.framework/_CodeSignature/CodeResources ... 
+2026-04-24 09:10:24 +0000  1798 bytes for ./Payload/App.app/Frameworks/CapacitorStatusBar.framework/_CodeSignature/CodeResources
+2026-04-24 09:10:24 +0000  copying file ./Payload/App.app/Frameworks/CapacitorStatusBar.framework/CapacitorStatusBar ... 
+2026-04-24 09:10:24 +0000  142048 bytes for ./Payload/App.app/Frameworks/CapacitorStatusBar.framework/CapacitorStatusBar
+2026-04-24 09:10:24 +0000  copying file ./Payload/App.app/Frameworks/CapacitorStatusBar.framework/Info.plist ... 
+2026-04-24 09:10:24 +0000  810 bytes for ./Payload/App.app/Frameworks/CapacitorStatusBar.framework/Info.plist
+2026-04-24 09:10:24 +0000  copying file ./Payload/App.app/Frameworks/CapacitorKeyboard.framework/_CodeSignature/CodeResources ... 
+2026-04-24 09:10:24 +0000  1798 bytes for ./Payload/App.app/Frameworks/CapacitorKeyboard.framework/_CodeSignature/CodeResources
+2026-04-24 09:10:24 +0000  copying file ./Payload/App.app/Frameworks/CapacitorKeyboard.framework/CapacitorKeyboard ... 
+2026-04-24 09:10:24 +0000  103760 bytes for ./Payload/App.app/Frameworks/CapacitorKeyboard.framework/CapacitorKeyboard
+2026-04-24 09:10:24 +0000  copying file ./Payload/App.app/Frameworks/CapacitorKeyboard.framework/Info.plist ... 
+2026-04-24 09:10:24 +0000  808 bytes for ./Payload/App.app/Frameworks/CapacitorKeyboard.framework/Info.plist
+2026-04-24 09:10:24 +0000  copying file ./Payload/App.app/Frameworks/CapacitorHaptics.framework/_CodeSignature/CodeResources ... 
+2026-04-24 09:10:24 +0000  1798 bytes for ./Payload/App.app/Frameworks/CapacitorHaptics.framework/_CodeSignature/CodeResources
+2026-04-24 09:10:24 +0000  copying file ./Payload/App.app/Frameworks/CapacitorHaptics.framework/CapacitorHaptics ... 
+2026-04-24 09:10:24 +0000  152464 bytes for ./Payload/App.app/Frameworks/CapacitorHaptics.framework/CapacitorHaptics
+2026-04-24 09:10:24 +0000  copying file ./Payload/App.app/Frameworks/CapacitorHaptics.framework/Info.plist ... 
+2026-04-24 09:10:24 +0000  806 bytes for ./Payload/App.app/Frameworks/CapacitorHaptics.framework/Info.plist
+2026-04-24 09:10:24 +0000  copying file ./Payload/App.app/Frameworks/Cordova.framework/_CodeSignature/CodeResources ... 
+2026-04-24 09:10:24 +0000  2034 bytes for ./Payload/App.app/Frameworks/Cordova.framework/_CodeSignature/CodeResources
+2026-04-24 09:10:24 +0000  copying file ./Payload/App.app/Frameworks/Cordova.framework/Cordova ... 
+2026-04-24 09:10:24 +0000  148576 bytes for ./Payload/App.app/Frameworks/Cordova.framework/Cordova
+2026-04-24 09:10:24 +0000  copying file ./Payload/App.app/Frameworks/Cordova.framework/PrivacyInfo.xcprivacy ... 
+2026-04-24 09:10:24 +0000  373 bytes for ./Payload/App.app/Frameworks/Cordova.framework/PrivacyInfo.xcprivacy
+2026-04-24 09:10:24 +0000  copying file ./Payload/App.app/Frameworks/Cordova.framework/Info.plist ... 
+2026-04-24 09:10:24 +0000  786 bytes for ./Payload/App.app/Frameworks/Cordova.framework/Info.plist
+2026-04-24 09:10:24 +0000  copying file ./Payload/App.app/Frameworks/CapacitorCommunityBarcodeScanner.framework/_CodeSignature/CodeResources ... 
+2026-04-24 09:10:24 +0000  1798 bytes for ./Payload/App.app/Frameworks/CapacitorCommunityBarcodeScanner.framework/_CodeSignature/CodeResources
+2026-04-24 09:10:24 +0000  copying file ./Payload/App.app/Frameworks/CapacitorCommunityBarcodeScanner.framework/Info.plist ... 
+2026-04-24 09:10:24 +0000  838 bytes for ./Payload/App.app/Frameworks/CapacitorCommunityBarcodeScanner.framework/Info.plist
+2026-04-24 09:10:24 +0000  copying file ./Payload/App.app/Frameworks/CapacitorCommunityBarcodeScanner.framework/CapacitorCommunityBarcodeScanner ... 
+2026-04-24 09:10:24 +0000  236528 bytes for ./Payload/App.app/Frameworks/CapacitorCommunityBarcodeScanner.framework/CapacitorCommunityBarcodeScanner
+2026-04-24 09:10:24 +0000  copying file ./Payload/App.app/Frameworks/CapacitorApp.framework/_CodeSignature/CodeResources ... 
+2026-04-24 09:10:24 +0000  1798 bytes for ./Payload/App.app/Frameworks/CapacitorApp.framework/_CodeSignature/CodeResources
+2026-04-24 09:10:24 +0000  copying file ./Payload/App.app/Frameworks/CapacitorApp.framework/CapacitorApp ... 
+2026-04-24 09:10:24 +0000  149168 bytes for ./Payload/App.app/Frameworks/CapacitorApp.framework/CapacitorApp
+2026-04-24 09:10:24 +0000  copying file ./Payload/App.app/Frameworks/CapacitorApp.framework/Info.plist ... 
+2026-04-24 09:10:24 +0000  796 bytes for ./Payload/App.app/Frameworks/CapacitorApp.framework/Info.plist
+2026-04-24 09:10:24 +0000  copying file ./Payload/App.app/embedded.mobileprovision ... 
+2026-04-24 09:10:24 +0000  16843 bytes for ./Payload/App.app/embedded.mobileprovision
+2026-04-24 09:10:24 +0000  copying file ./Payload/App.app/Info.plist ... 
+2026-04-24 09:10:24 +0000  1483 bytes for ./Payload/App.app/Info.plist
+2026-04-24 09:10:24 +0000  copying file ./Payload/App.app/PkgInfo ... 
+2026-04-24 09:10:24 +0000  8 bytes for ./Payload/App.app/PkgInfo
+2026-04-24 09:10:24 +0000  /usr/bin/ditto exited with 0
+2026-04-24 09:10:24 +0000  Processing step: IDEDistributionAppStoreInformationStep
+2026-04-24 09:10:24 +0000  Skipping step: IDEDistributionAppStoreInformationStep because it said so
+2026-04-24 09:10:24 +0000  Processing step: IDEDistributionGenerateProcessedDistributionItems
+2026-04-24 09:10:24 +0000  IDEDistributionItem init <DVTFilePath:0xad52c3020:'/var/folders/fh/z1lp7_dj1zl_mt46lmswyr580000gp/T/XcodeDistPipeline.~~~hX7Bep/Root/Payload/App.app/Frameworks/CapacitorStatusBar.framework'>
+2026-04-24 09:10:24 +0000  IDEDistributionItem init <DVTFilePath:0xad52c2b50:'/var/folders/fh/z1lp7_dj1zl_mt46lmswyr580000gp/T/XcodeDistPipeline.~~~hX7Bep/Root/Payload/App.app/Frameworks/Capacitor.framework'>
+2026-04-24 09:10:24 +0000  IDEDistributionItem init <DVTFilePath:0xad52c3790:'/var/folders/fh/z1lp7_dj1zl_mt46lmswyr580000gp/T/XcodeDistPipeline.~~~hX7Bep/Root/Payload/App.app/Frameworks/CapacitorKeyboard.framework'>
+2026-04-24 09:10:24 +0000  IDEDistributionItem init <DVTFilePath:0xad52c2df0:'/var/folders/fh/z1lp7_dj1zl_mt46lmswyr580000gp/T/XcodeDistPipeline.~~~hX7Bep/Root/Payload/App.app/Frameworks/Cordova.framework'>
+2026-04-24 09:10:24 +0000  IDEDistributionItem init <DVTFilePath:0xad52c3560:'/var/folders/fh/z1lp7_dj1zl_mt46lmswyr580000gp/T/XcodeDistPipeline.~~~hX7Bep/Root/Payload/App.app/Frameworks/CapacitorHaptics.framework'>
+2026-04-24 09:10:24 +0000  IDEDistributionItem init <DVTFilePath:0xab8bbfc00:'/var/folders/fh/z1lp7_dj1zl_mt46lmswyr580000gp/T/XcodeDistPipeline.~~~hX7Bep/Root/Payload/App.app/Frameworks/CapacitorCommunityBarcodeScanner.framework'>
+2026-04-24 09:10:24 +0000  IDEDistributionItem init <DVTFilePath:0xad52c2bc0:'/var/folders/fh/z1lp7_dj1zl_mt46lmswyr580000gp/T/XcodeDistPipeline.~~~hX7Bep/Root/Payload/App.app/Frameworks/CapacitorApp.framework'>
+2026-04-24 09:10:24 +0000  IDEDistributionItem init <DVTFilePath:0xab8ef0f60:'/var/folders/fh/z1lp7_dj1zl_mt46lmswyr580000gp/T/XcodeDistPipeline.~~~hX7Bep/Root/Payload/App.app'>
+2026-04-24 09:10:24 +0000  Processing step: IDEDistributionCreateManifestStep
