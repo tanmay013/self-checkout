@@ -12,7 +12,10 @@
     "ionic:serve": "ionic serve",
     "lint": "eslint",
     "cap:sync": "npm run build && npx cap sync",
-    "cap:android": "npx cap run android"
+    "cap:android": "npx cap run android",
+    "cap:ios": "npx cap run ios",
+    "cap:open:ios": "npx cap open ios",
+    "cap:build:ios": "npm run build && npx cap sync ios && xcodebuild -workspace ios/App/App.xcworkspace -scheme App -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' build CODE_SIGNING_ALLOWED=NO"
   },
   "dependencies": {
     "@capacitor-community/barcode-scanner": "4.0.1",
@@ -20,6 +23,7 @@
     "@capacitor/app": "5.0.8",
     "@capacitor/core": "5.7.8",
     "@capacitor/haptics": "5.0.8",
+    "@capacitor/ios": "5.7.8",
     "@capacitor/keyboard": "5.0.9",
     "@capacitor/status-bar": "5.0.8",
     "@ionic/react": "^8.5.0",

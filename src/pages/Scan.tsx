@@ -210,8 +210,9 @@ export default function Scan() {
   const [hasInteracted, setHasInteracted] = useState(false);
   const [present] = useIonToast();
   const platform = Capacitor.getPlatform();
-  /** Android: in-WebView camera + BarcodeDetector/jsQR (native plugin often resolves with no content on dismiss). */
-  const useEmbeddedCamera = platform === 'web' || platform === 'android';
+  /** Web + native shells: in-WebView camera + BarcodeDetector/jsQR (reliable vs full-screen plugin on mobile). */
+  const useEmbeddedCamera =
+    platform === 'web' || platform === 'android' || platform === 'ios';
 
   const openProduct = useCallback(
     async (rawId: string, source: 'scan' | 'manual' = 'manual') => {

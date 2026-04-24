@@ -1,12 +1,16 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-  appId: 'com.retail.kiosk.selfcheckout',
+  appId: 'com.lkstores.app',
   appName: 'Store Kiosk',
   webDir: 'dist',
   android: {
     backgroundColor: '#ffffff',
     allowMixedContent: false,
+  },
+  ios: {
+    contentInset: 'automatic',
+    backgroundColor: '#ffffff',
   },
   plugins: {
     StatusBar: {
