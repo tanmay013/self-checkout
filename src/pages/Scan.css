@@ -10,7 +10,9 @@
 .scan-page__frame {
   position: relative;
   min-height: 100%;
-  padding: clamp(16px, 2.6vw, 28px) var(--page-pad-x) clamp(16px, 2.6vw, 28px);
+  /* Clear status bar / notch on native shells (viewport-fit=cover). */
+  padding: calc(env(safe-area-inset-top, 0px) + clamp(12px, 2.4vw, 22px)) var(--page-pad-x)
+    calc(env(safe-area-inset-bottom, 0px) + clamp(14px, 2.6vw, 28px));
   display: flex;
   flex-direction: column;
   gap: clamp(12px, 2vw, 20px);
@@ -145,8 +147,10 @@
 .scan-vf {
   position: relative;
   width: 100%;
-  aspect-ratio: 4 / 4.6;
-  max-height: 60vh;
+  flex: 1 1 auto;
+  min-height: min(52vw, 280px);
+  aspect-ratio: 3 / 4;
+  max-height: min(64vh, 560px);
   border-radius: 28px;
   background: radial-gradient(
     120% 80% at 50% 40%,
@@ -266,7 +270,11 @@
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
   backdrop-filter: blur(8px);
   z-index: 2;
-  white-space: nowrap;
+  max-width: calc(100% - 24px);
+  white-space: normal;
+  text-align: center;
+  line-height: 1.25;
+  justify-content: center;
 }
 
 .scan-vf__status-dot {
@@ -729,14 +737,14 @@
 .scan-or__line {
   flex: 1;
   height: 1px;
-  background: rgba(0, 0, 68, 0.15);
+  background: rgba(0, 0, 68, 0.24);
 }
 
 .scan-or__text {
   font-size: clamp(11px, 1.3vw, 13px);
   font-weight: 800;
   letter-spacing: 0.3em;
-  color: var(--text-secondary);
+  color: rgba(0, 0, 68, 0.52);
 }
 
 /* ---------- Manual entry ---------- */
@@ -819,8 +827,9 @@
 }
 
 .scan-entry__input::placeholder {
-  color: var(--text-muted);
+  color: rgba(0, 0, 68, 0.42);
   font-weight: 500;
+  font-size: clamp(12px, 3.4vw, 15px);
 }
 
 .scan-proceed {
@@ -869,7 +878,10 @@
   margin: 0;
   text-align: center;
   font-size: clamp(12px, 1.4vw, 14px);
-  color: var(--text-secondary);
+  font-weight: 600;
+  color: rgba(0, 0, 68, 0.55);
+  line-height: 1.45;
+  padding-inline: 4px;
 }
 
 .scan-page__demo-row {
@@ -947,11 +959,18 @@
 
 @media (orientation: landscape) and (max-height: 640px) {
   .scan-vf {
-    aspect-ratio: auto;
-    max-height: 54vh;
-    min-height: 280px;
+    aspect-ratio: 16 / 10;
+    max-height: min(52vh, 420px);
+    min-height: 200px;
   }
   .scan-page__frame {
     gap: 10px;
+  }
+}
+
+@media (max-width: 520px) {
+  .scan-vf {
+    max-height: min(68vh, 580px);
+    min-height: 260px;
   }
 }

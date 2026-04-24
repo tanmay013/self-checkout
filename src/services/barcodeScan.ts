@@ -1,6 +1,6 @@
 import { Capacitor } from '@capacitor/core';
 
-export type ScanFailureReason = 'web' | 'permission' | 'plugin' | 'empty';
+export type ScanFailureReason = 'web' | 'permission' | 'plugin' | 'cancelled';
 
 /** Stops an in-progress Capacitor scan and restores the WebView (native only). */
 export async function stopCameraScan(): Promise<void> {
@@ -62,7 +62,8 @@ export async function scanWithNativePlugin(): Promise<
     if (result.hasContent && result.content?.trim()) {
       return { ok: true, value: result.content.trim() };
     }
-    return { ok: false, reason: 'empty' };
+    /* User closed the scanner or no decode — not a hard failure (see Scan page). */
+    return { ok: false, reason: 'cancelled' };
   } catch (err) {
     document.querySelector('body')?.classList.remove('scanner-active');
     try {

@@ -1,7 +1,6 @@
 import { Capacitor } from '@capacitor/core';
 import { IonContent, IonPage, useIonToast, useIonViewWillLeave } from '@ionic/react';
 import { useCallback, useEffect, useState } from 'react';
-import QRCode from 'react-qr-code';
 import { useNavigate } from 'react-router-dom';
 import { WebBarcodeCamera } from '../components/WebBarcodeCamera';
 import { getProductById } from '../services/productService';
@@ -9,8 +8,6 @@ import { scanWithNativePlugin, stopCameraScan } from '../services/barcodeScan';
 import './Scan.css';
 
 type ScannerStatus = 'idle' | 'searching' | 'unavailable' | 'error';
-
-const DEMO_PRODUCT_ID = 'LK-RX-2041';
 
 function ChevronLeftIcon() {
   return (
@@ -212,7 +209,9 @@ export default function Scan() {
   const [webCameraOn, setWebCameraOn] = useState(false);
   const [hasInteracted, setHasInteracted] = useState(false);
   const [present] = useIonToast();
-  const isWeb = Capacitor.getPlatform() === 'web';
+  const platform = Capacitor.getPlatform();
+  /** Android: in-WebView camera + BarcodeDetector/jsQR (native plugin often resolves with no content on dismiss). */
+  const useEmbeddedCamera = platform === 'web' || platform === 'android';
 
   const openProduct = useCallback(
     async (rawId: string, source: 'scan' | 'manual' = 'manual') => {
@@ -263,8 +262,8 @@ export default function Scan() {
 
   const startScan = useCallback(async () => {
     setStatus('searching');
-    if (isWeb) {
-      if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia) {
+    if (useEmbeddedCamera) {
+      if (!navigator.mediaDevices?.getUserMedia) {
         setStatus('unavailable');
         return;
       }
@@ -275,6 +274,10 @@ export default function Scan() {
     const result = await scanWithNativePlugin();
     if (result.ok) {
       await openProduct(result.value, 'scan');
+      setStatus('idle');
+      return;
+    }
+    if (result.reason === 'cancelled') {
       setStatus('idle');
       return;
     }
@@ -293,7 +296,7 @@ export default function Scan() {
       return;
     }
     setStatus('error');
-  }, [isWeb, openProduct, present]);
+  }, [useEmbeddedCamera, openProduct, present]);
 
   useIonViewWillLeave(() => {
     setWebCameraOn(false);
@@ -312,7 +315,11 @@ export default function Scan() {
   const statusLabel = (() => {
     switch (status) {
       case 'searching':
-        return isWeb ? 'Point camera at barcode or QR' : 'Looking for barcode';
+        return webCameraOn
+          ? 'Point camera at barcode or QR'
+          : useEmbeddedCamera
+            ? 'Opening camera…'
+            : 'Looking for barcode';
       case 'unavailable':
         return 'Scanner unavailable · enter ID below';
       case 'error':
@@ -329,13 +336,9 @@ export default function Scan() {
     await openProduct(trimmed, 'manual');
   };
 
-  const useDemo = async () => {
-    await openProduct(DEMO_PRODUCT_ID, 'manual');
-  };
-
   return (
     <IonPage>
-      <IonContent fullscreen className="scan-page">
+      <IonContent fullscreen className="scan-page scan-page--safe">
         <div className="scan-page__frame">
           <header className="scan-page__nav">
             <button
@@ -403,7 +406,7 @@ export default function Scan() {
               }
             }}
           >
-            {isWeb && webCameraOn ? (
+            {useEmbeddedCamera && webCameraOn ? (
               <WebBarcodeCamera
                 onDecoded={handleWebDecoded}
                 onCameraError={handleWebCameraError}
@@ -487,7 +490,7 @@ export default function Scan() {
                   spellCheck={false}
                   value={manualId}
                   onChange={(e) => setManualId(e.target.value)}
-                  placeholder="Enter product code, e.g. VC S11748"
+                  placeholder="SKU or PID (e.g. lkpid-222496)"
                   aria-label="Product ID"
                 />
               </span>

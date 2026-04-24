@@ -1,10 +1,4 @@
-import {
-  IonContent,
-  IonFooter,
-  IonPage,
-  IonToolbar,
-  useIonToast,
-} from '@ionic/react';
+import { IonContent, IonFooter, IonPage, IonToolbar } from '@ionic/react';
 import { useEffect, useMemo, useState, type ReactElement } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { AppHeader } from '../components/AppHeader';
@@ -12,8 +6,71 @@ import { getProductById } from '../services/productService';
 import { useCartStore } from '../store/useCartStore';
 import type { LensSelection as LensSelectionT, Product, VisionType } from '../types';
 import { formatCurrency } from '../utils/formatCurrency';
-import { ADDON_PRICES, VISION_PRICES } from '../utils/pricing';
+import {
+  ADDON_PRICES,
+  computeLineUnitTotal,
+  VISION_PRICES,
+} from '../utils/pricing';
 import './LensSelection.css';
+
+/** Lens row used for non–lens-wear cart lines (cleaner, bitz) so unit price = product.price only. */
+const ACCESSORY_LENS: LensSelectionT = {
+  visionType: 'single',
+  antiGlare: false,
+  scratchResistant: false,
+};
+
+const GST_RATE = 0.18;
+
+/** Cross-sell SKUs from Lenskart API (static snapshot). */
+const OFFER_AQUALENS: Product = {
+  id: '123656',
+  name: 'Aqualens Lens Cleaner',
+  brand: 'Aqualens',
+  price: 129,
+  mrp: 150,
+  material: 'Solution',
+  shape: 'Accessory',
+  size: '100 ml',
+  color: '',
+  description: '100 ml · alcohol-free · anti-streak',
+  images: [
+    'https://static5.lenskart.com/media/catalog/product/pro/1/thumbnail/1080x1080/9df78eab33525d08d6e5fb8d27136e95//a/q/aqualens-lens-lens-spray-100-ml__mg_9794_1.jpg',
+  ],
+  faceShapes: ['Oval'],
+  gender: 'Unisex',
+  priceBand: 'lt1500',
+};
+
+const OFFER_BITZ: Product = {
+  id: '239250',
+  name: 'Lenskart Tropical BITZ',
+  brand: 'Lenskart',
+  price: 500,
+  mrp: 500,
+  material: 'Metal',
+  shape: 'Accessory',
+  size: 'One size',
+  color: 'Silver',
+  description: 'Accessory',
+  images: [
+    'https://static5.lenskart.com/media/catalog/product/pro/1/thumbnail/1080x1080/9df78eab33525d08d6e5fb8d27136e95//l/i/lenskart-tropical-bitz-accessory_dsc3468_09_12_2025.jpg',
+  ],
+  faceShapes: ['Oval'],
+  gender: 'Women',
+  priceBand: 'lt1500',
+};
+
+const BITZ_GRID: {
+  id: string;
+  name: string;
+  detail: string;
+  cardBg: string;
+}[] = [
+  { id: 'shell', name: 'Shell', detail: 'Silver · coastal', cardBg: '#e8eef8' },
+  { id: 'shuriken', name: 'Shuriken', detail: 'Silver · edge', cardBg: '#ede8f8' },
+  { id: 'starfish', name: 'Starfish', detail: 'Silver · reef', cardBg: '#fff5e6' }
+];
 
 /* ---------------- Icons ---------------- */
 
@@ -156,6 +213,34 @@ function ChevronRightIcon() {
         strokeWidth="2.4"
         strokeLinecap="round"
         strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function CloseIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden>
+      <path
+        d="M7 7l10 10M17 7L7 17"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+function PlusTinyIcon() {
+  return (
+    <svg viewBox="0 0 16 16" aria-hidden>
+      <path
+        d="M8 3.5v9M3.5 8h9"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
       />
     </svg>
   );
@@ -332,13 +417,16 @@ export default function LensSelection() {
   const { id } = useParams();
   const navigate = useNavigate();
   const addItem = useCartStore((s) => s.addItem);
+  const cartSubtotal = useCartStore((s) => s.getSubtotal());
+  const cartDiscount = useCartStore((s) => s.getDiscount());
   const [product, setProduct] = useState<Product | null>(null);
   const [visionType, setVisionType] = useState<VisionType>('single');
   const [antiGlare, setAntiGlare] = useState(true);
   const [scratchResistant, setScratchResistant] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
-  const [present] = useIonToast();
-
+  const [completeLookOpen, setCompleteLookOpen] = useState(false);
+  const [cleanerPending, setCleanerPending] = useState(false);
+  const [bitzSelected, setBitzSelected] = useState<Set<string>>(() => new Set());
   useEffect(() => {
     let cancelled = false;
     if (!id) return;
@@ -372,16 +460,52 @@ export default function LensSelection() {
     return product.price + VISION_PRICES[visionType] + addonsTotal;
   }, [product, visionType, addonsTotal]);
 
-  const save = () => {
+  const pendingUpsellSubtotal = useMemo(() => {
+    const bitzN = bitzSelected.size;
+    return (cleanerPending ? OFFER_AQUALENS.price : 0) + bitzN * OFFER_BITZ.price;
+  }, [cleanerPending, bitzSelected]);
+
+  const modalCartTotal = useMemo(() => {
+    const sub = cartSubtotal + pendingUpsellSubtotal;
+    const taxable = Math.max(0, sub - cartDiscount);
+    return sub - cartDiscount + Math.round(taxable * GST_RATE);
+  }, [cartSubtotal, cartDiscount, pendingUpsellSubtotal]);
+
+  const openCompleteLook = () => {
     if (!product) return;
     addItem(product, lens, 1);
-    present({
-      message: 'Added to cart',
-      duration: 2000,
-      position: 'bottom',
-      color: 'dark',
-    });
+    setCleanerPending(false);
+    setBitzSelected(new Set());
+    setCompleteLookOpen(true);
+  };
+
+  const goCart = () => {
+    setCompleteLookOpen(false);
     navigate('/cart');
+  };
+
+  const skipUpsells = () => {
+    goCart();
+  };
+
+  const addAllUpsells = () => {
+    if (cleanerPending) {
+      addItem(OFFER_AQUALENS, ACCESSORY_LENS, 1);
+    }
+    const n = bitzSelected.size;
+    if (n > 0) {
+      addItem(OFFER_BITZ, ACCESSORY_LENS, n);
+    }
+    goCart();
+  };
+
+  const toggleBitz = (bitzId: string) => {
+    setBitzSelected((prev) => {
+      const next = new Set(prev);
+      if (next.has(bitzId)) next.delete(bitzId);
+      else next.add(bitzId);
+      return next;
+    });
   };
 
   const visionLabel =
@@ -403,6 +527,14 @@ export default function LensSelection() {
         product.name ? ` ${product.name}` : ''
       }`.trim() || 'Selected frame'
     : 'Selected frame';
+
+  const justAddedSku = product?.id ?? '—';
+  const justAddedLine2 = product
+    ? [product.brand, product.color].filter(Boolean).join(' · ') || product.name
+    : '';
+  const frameLineUnit = product
+    ? computeLineUnitTotal(product, lens)
+    : 0;
 
   return (
     <IonPage className={`ls-ionpage${isScrolled ? ' is-scrolled' : ''}`}>
@@ -544,7 +676,7 @@ export default function LensSelection() {
               type="button"
               className="ls-footer__cta btn-press"
               disabled={!product}
-              onClick={save}
+              onClick={openCompleteLook}
             >
               <span className="ls-footer__cta-bag">
                 <BagPlusIcon />
@@ -557,6 +689,178 @@ export default function LensSelection() {
           </div>
         </IonToolbar>
       </IonFooter>
+
+      {completeLookOpen && product ? (
+        <div
+          className="cyl-overlay"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="cyl-title"
+        >
+          <div className="cyl-sheet">
+            <div className="cyl-head">
+              <span className="cyl-badge">
+                <span className="cyl-badge__dot" aria-hidden />
+                Almost there
+              </span>
+              <button
+                type="button"
+                className="cyl-close btn-press"
+                aria-label="Close"
+                onClick={skipUpsells}
+              >
+                <CloseIcon />
+              </button>
+              <h2 id="cyl-title" className="cyl-title">
+                Complete your look
+              </h2>
+              <p className="cyl-sub">
+                Add personal touches before we drop the frame in your cart
+              </p>
+              <span className="cyl-goldline" aria-hidden />
+            </div>
+
+            <div className="cyl-body">
+              <div className="cyl-banner">
+                <span className="cyl-banner__check" aria-hidden>
+                  <CheckIcon />
+                </span>
+                <div className="cyl-banner__mid">
+                  <p className="cyl-banner__eyebrow">
+                    Just added · {justAddedSku}
+                  </p>
+                  <p className="cyl-banner__name">{justAddedLine2}</p>
+                </div>
+                <div className="cyl-banner__price">
+                  <p className="cyl-banner__amt">{formatCurrency(frameLineUnit)}</p>
+                  <p className="cyl-banner__note">In your cart</p>
+                </div>
+              </div>
+
+              <p className="cyl-section-label">Keep it clean · Recommended</p>
+              <div className="cyl-card">
+                <img
+                  className="cyl-card__img"
+                  src={OFFER_AQUALENS.images[0]}
+                  alt=""
+                />
+                <div className="cyl-card__main">
+                  <p className="cyl-card__title">{OFFER_AQUALENS.name}</p>
+                  <p className="cyl-card__meta">{OFFER_AQUALENS.description}</p>
+                  <span className="cyl-stock">
+                    <CheckIcon />
+                    Store stocked
+                  </span>
+                  <p className="cyl-card__hint">Lasts ~6 months of daily use</p>
+                </div>
+                <div className="cyl-card__side">
+                  <div className="cyl-card__prices">
+                    <span className="cyl-card__sale">
+                      {formatCurrency(OFFER_AQUALENS.price)}
+                    </span>
+                    <span className="cyl-card__mrp">
+                      {formatCurrency(OFFER_AQUALENS.mrp)}
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    className={
+                      'cyl-addbtn btn-press' + (cleanerPending ? ' is-on' : '')
+                    }
+                    onClick={() => setCleanerPending((v) => !v)}
+                  >
+                    {cleanerPending ? 'Added' : 'Add+'}
+                  </button>
+                </div>
+              </div>
+
+              <div className="cyl-bitz-head">
+                <div>
+                  <p className="cyl-section-label">
+                    Lenskart Bitz · Stick to your frame
+                  </p>
+                  <p className="cyl-bitz-sub">
+                    Tiny metal charms that clip on to the bridge or temples ·{' '}
+                    {formatCurrency(OFFER_BITZ.price)} each
+                  </p>
+                </div>
+                <span className="cyl-bitz-pill">
+                  <span className="cyl-bitz-pill__dot" aria-hidden />
+                  {bitzSelected.size} selected
+                </span>
+              </div>
+
+              <div className="cyl-bitz-grid">
+                {BITZ_GRID.map((b) => {
+                  const on = bitzSelected.has(b.id);
+                  return (
+                    <button
+                      key={b.id}
+                      type="button"
+                      className={'cyl-bitz-card btn-press' + (on ? ' is-on' : '')}
+                      style={{ background: b.cardBg }}
+                      onClick={() => toggleBitz(b.id)}
+                      aria-pressed={on}
+                    >
+                      <span className={'cyl-bitz-card__corner' + (on ? ' is-on' : '')}>
+                        {on ? <CheckIcon /> : <PlusTinyIcon />}
+                      </span>
+                      <img
+                        className="cyl-bitz-card__img"
+                        src={OFFER_BITZ.images[0]}
+                        alt=""
+                      />
+                      <span className="cyl-bitz-card__name">{b.name}</span>
+                      <span className="cyl-bitz-card__detail">{b.detail}</span>
+                    </button>
+                  );
+                })}
+              </div>
+              <p className="cyl-bitz-foot">
+                <span className="cyl-bitz-foot__dot" aria-hidden />
+                Bitz stick on magnetically · pop on and off anytime
+              </p>
+            </div>
+
+            <div className="cyl-footer">
+              <div className="cyl-footer__tot">
+                <span className="cyl-footer__label">Cart total</span>
+                <span className="cyl-footer__amt">
+                  {formatCurrency(modalCartTotal)}
+                </span>
+                {pendingUpsellSubtotal > 0 ? (
+                  <span className="cyl-footer__addon">
+                    + {formatCurrency(pendingUpsellSubtotal)} add-ons
+                  </span>
+                ) : (
+                  <span className="cyl-footer__addon cyl-footer__addon--muted">
+                    No add-ons selected
+                  </span>
+                )}
+              </div>
+              <div className="cyl-footer__actions">
+                <button
+                  type="button"
+                  className="cyl-btn cyl-btn--ghost btn-press"
+                  onClick={skipUpsells}
+                >
+                  Skip
+                </button>
+                <button
+                  type="button"
+                  className="cyl-btn cyl-btn--primary btn-press"
+                  onClick={addAllUpsells}
+                >
+                  Add all
+                  <span className="cyl-btn__chev">
+                    <ChevronRightIcon />
+                  </span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      ) : null}
     </IonPage>
   );
 }

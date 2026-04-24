@@ -10,14 +10,24 @@ type BarcodeDetectorCtor = new (options?: { formats?: string[] }) => {
   detect(image: ImageBitmapSource): Promise<{ rawValue?: string }[]>;
 };
 
-function getQrBarcodeDetector(): InstanceType<BarcodeDetectorCtor> | null {
+/** Formats common on Lenskart tags (QR + linear). Narrow lists first — some engines reject unknown names. */
+const BARCODE_FORMAT_TRIES: string[][] = [
+  ['qr_code', 'ean_13', 'ean_8', 'code_128', 'code_39', 'upc_a', 'upc_e', 'itf', 'data_matrix'],
+  ['qr_code', 'ean_13', 'code_128'],
+  ['qr_code'],
+];
+
+function getNativeBarcodeDetector(): InstanceType<BarcodeDetectorCtor> | null {
   const BD = (globalThis as unknown as { BarcodeDetector?: BarcodeDetectorCtor }).BarcodeDetector;
   if (!BD) return null;
-  try {
-    return new BD({ formats: ['qr_code'] });
-  } catch {
-    return null;
+  for (const formats of BARCODE_FORMAT_TRIES) {
+    try {
+      return new BD({ formats });
+    } catch {
+      /* try narrower list */
+    }
   }
+  return null;
 }
 
 function isPermissionLikeError(err: unknown): boolean {
@@ -89,7 +99,7 @@ async function openCameraStream(): Promise<MediaStream> {
 }
 
 /**
- * Web QR scan: camera + native BarcodeDetector when available, otherwise jsQR on video frames.
+ * In-WebView scan: BarcodeDetector (QR + common 1D/2D) when available, else jsQR for QR on frames.
  * (react-qr-code is encode-only; it is used on the Scan page for an on-screen test pattern.)
  */
 export function WebBarcodeCamera({ onDecoded, onCameraError }: Props) {
@@ -105,9 +115,9 @@ export function WebBarcodeCamera({ onDecoded, onCameraError }: Props) {
 
     const canvas = document.createElement('canvas');
     const ctx = canvas.getContext('2d', { willReadFrequently: true });
-    const detector = getQrBarcodeDetector();
+    const detector = getNativeBarcodeDetector();
     let lastDecodeAt = 0;
-    const minIntervalMs = detector ? 55 : 95;
+    const minIntervalMs = detector ? 72 : 95;
 
     const stopTracks = () => {
       streamRef.current?.getTracks().forEach((t) => t.stop());
@@ -234,7 +244,7 @@ export function WebBarcodeCamera({ onDecoded, onCameraError }: Props) {
           <span className="scan-vf__ow-sweep" />
         </div>
         <p className="scan-vf__overlay-hint">
-          Hold steady · arm&apos;s length · fill the frame with the QR
+          Hold steady · arm&apos;s length · align barcode or QR in the square
         </p>
       </div>
     </>
