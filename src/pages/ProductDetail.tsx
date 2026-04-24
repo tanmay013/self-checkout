@@ -8,6 +8,7 @@ import {
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { AppHeader } from '../components/AppHeader';
+import { useTranslation } from '../i18n/useTranslation';
 import {
   extractLenskartPid,
   fetchLenskartProductRaw,
@@ -1161,6 +1162,7 @@ function getFooterData(
 export default function ProductDetail() {
   const { id } = useParams();
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const [view, setView] = useState<PdView>({ kind: 'loading' });
   const [isScrolled, setIsScrolled] = useState(false);
 
@@ -1198,7 +1200,7 @@ export default function ProductDetail() {
 
   return (
     <IonPage className={`pd-ionpage${isScrolled ? ' is-scrolled' : ''}`}>
-      <AppHeader title="Product" defaultHref="/home" />
+      <AppHeader title={t('product.header')} defaultHref="/home" />
       <IonContent
         fullscreen
         className="pd-page"

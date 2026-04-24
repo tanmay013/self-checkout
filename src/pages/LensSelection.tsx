@@ -2,6 +2,8 @@ import { IonContent, IonFooter, IonPage, IonToolbar } from '@ionic/react';
 import { useEffect, useMemo, useState, type ReactElement } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { AppHeader } from '../components/AppHeader';
+import type { MessageKey } from '../i18n/messages';
+import { useTranslation } from '../i18n/useTranslation';
 import { getProductById } from '../services/productService';
 import { useCartStore } from '../store/useCartStore';
 import type { LensSelection as LensSelectionT, Product, VisionType } from '../types';
@@ -279,10 +281,17 @@ function BagPlusIcon() {
 const TOTAL_STEPS = 4;
 const ACTIVE_STEP = 3;
 
-function StepIndicator() {
+function StepIndicator({
+  t,
+}: {
+  t: (key: MessageKey, params?: Record<string, string | number>) => string;
+}) {
   const steps = Array.from({ length: TOTAL_STEPS }, (_, i) => i + 1);
   return (
-    <div className="ls-steps" aria-label={`Step ${ACTIVE_STEP} of ${TOTAL_STEPS}`}>
+    <div
+      className="ls-steps"
+      aria-label={t('cart.stepAria', { active: ACTIVE_STEP, total: TOTAL_STEPS })}
+    >
       {steps.map((n) => {
         const isDone = n < ACTIVE_STEP;
         const isActive = n === ACTIVE_STEP;
@@ -327,6 +336,7 @@ function VisionOptionCard({
   comingSoon,
   onSelect,
 }: VisionOptionProps) {
+  const { t } = useTranslation();
   const cls =
     'ls-vision' +
     (selected ? ' is-selected' : '') +
@@ -351,11 +361,11 @@ function VisionOptionCard({
       </span>
       <span className="ls-vision__tail">
         {comingSoon ? (
-          <span className="ls-soon">Coming Soon</span>
+          <span className="ls-soon">{t('cart.comingSoon')}</span>
         ) : included ? (
           <>
             <span className="ls-vision__pricecol">
-              <span className="ls-vision__price ls-vision__price--inc">Included</span>
+              <span className="ls-vision__price ls-vision__price--inc">{t('lens.included')}</span>
               {subPriceLabel ? (
                 <span className="ls-vision__sub">{subPriceLabel}</span>
               ) : null}
@@ -416,6 +426,7 @@ function AddonCard({
 export default function LensSelection() {
   const { id } = useParams();
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const addItem = useCartStore((s) => s.addItem);
   const cartSubtotal = useCartStore((s) => s.getSubtotal());
   const cartDiscount = useCartStore((s) => s.getDiscount());
@@ -508,25 +519,25 @@ export default function LensSelection() {
     });
   };
 
-  const visionLabel =
-    visionType === 'single'
-      ? 'Single Vision'
-      : visionType === 'blue'
-        ? 'Blue Light'
-        : 'Progressive';
+  const visionLabel = useMemo(() => {
+    if (visionType === 'single') return t('lens.singleTitle');
+    if (visionType === 'blue') return t('lens.blueTitle');
+    return t('lens.progTitle');
+  }, [visionType, t]);
 
-  const selectedAddonsLabel = [
-    antiGlare ? 'Anti-glare' : null,
-    scratchResistant ? 'Scratch-resistant' : null,
-  ]
-    .filter(Boolean)
-    .join(', ');
+  const selectedAddonsLabel = useMemo(
+    () =>
+      [antiGlare ? t('lens.agTitle') : null, scratchResistant ? t('lens.srTitle') : null]
+        .filter(Boolean)
+        .join(', '),
+    [antiGlare, scratchResistant, t]
+  );
 
   const frameLabel = product
     ? `${product.brand ?? ''}${
         product.name ? ` ${product.name}` : ''
-      }`.trim() || 'Selected frame'
-    : 'Selected frame';
+      }`.trim() || t('lens.selectedFrame')
+    : t('lens.selectedFrame');
 
   const justAddedSku = product?.id ?? '—';
   const justAddedLine2 = product
@@ -539,9 +550,9 @@ export default function LensSelection() {
   return (
     <IonPage className={`ls-ionpage${isScrolled ? ' is-scrolled' : ''}`}>
       <AppHeader
-        title="Lens Selection"
+        title={t('lens.header')}
         defaultHref={id ? `/product/${id}` : '/home'}
-        endSlot={<StepIndicator />}
+        endSlot={<StepIndicator t={t} />}
       />
       <IonContent
         fullscreen
@@ -555,36 +566,34 @@ export default function LensSelection() {
       >
         <div className="ls-body">
           <section className="ls-intro">
-            <p className="ls-intro__eyebrow">STEP 3 · LENS OPTIONS</p>
-            <h1 className="ls-intro__title">Build your perfect lens</h1>
-            <p className="ls-intro__sub">
-              Pick a vision type, then tap any add-ons you want
-            </p>
+            <p className="ls-intro__eyebrow">{t('lens.introEyebrow')}</p>
+            <h1 className="ls-intro__title">{t('lens.introTitle')}</h1>
+            <p className="ls-intro__sub">{t('lens.introSub')}</p>
             <span className="ls-intro__underline" aria-hidden />
           </section>
 
           <section className="ls-section">
             <header className="ls-section__head">
-              <h2 className="ls-section__title">Vision type</h2>
-              <span className="ls-section__hint">Required · one of three</span>
+              <h2 className="ls-section__title">{t('lens.visionTitle')}</h2>
+              <span className="ls-section__hint">{t('lens.visionHint')}</span>
             </header>
 
             <div className="ls-stack">
               <VisionOptionCard
                 icon={<EyeIcon />}
-                title="Single Vision"
-                badge={{ label: 'Most common', tone: 'neutral' }}
-                description="Clear distance or reading correction · included"
+                title={t('lens.singleTitle')}
+                badge={{ label: t('lens.singleBadge'), tone: 'neutral' }}
+                description={t('lens.singleDesc')}
                 included
-                subPriceLabel="₹0 add-on"
+                subPriceLabel={t('lens.addon0')}
                 selected={visionType === 'single'}
                 onSelect={() => setVisionType('single')}
               />
               <VisionOptionCard
                 icon={<BlueLightIcon />}
-                title="Blue Light"
-                badge={{ label: 'Great for screens', tone: 'green' }}
-                description="Reduces screen strain · 98% UV + blue cut"
+                title={t('lens.blueTitle')}
+                badge={{ label: t('lens.blueBadge'), tone: 'green' }}
+                description={t('lens.blueDesc')}
                 priceLabel={`+ ${formatCurrency(VISION_PRICES.blue)}`}
                 selected={false}
                 comingSoon
@@ -592,9 +601,9 @@ export default function LensSelection() {
               />
               <VisionOptionCard
                 icon={<ProgressiveIcon />}
-                title="Progressive"
-                badge={{ label: 'Premium lens', tone: 'amber' }}
-                description="Distance, mid-range and near — one lens, three zones"
+                title={t('lens.progTitle')}
+                badge={{ label: t('lens.progBadge'), tone: 'amber' }}
+                description={t('lens.progDesc')}
                 priceLabel={`+ ${formatCurrency(VISION_PRICES.progressive)}`}
                 selected={false}
                 comingSoon
@@ -605,23 +614,23 @@ export default function LensSelection() {
 
           <section className="ls-section">
             <header className="ls-section__head">
-              <h2 className="ls-section__title">Add-ons</h2>
-              <span className="ls-section__hint">Optional · tap to enable</span>
+              <h2 className="ls-section__title">{t('lens.addonsTitle')}</h2>
+              <span className="ls-section__hint">{t('lens.addonsHint')}</span>
             </header>
 
             <div className="ls-stack">
               <AddonCard
                 icon={<AntiGlareIcon />}
-                title="Anti-glare"
-                description="Cuts reflections · sharper low-light view"
+                title={t('lens.agTitle')}
+                description={t('lens.agDesc')}
                 priceLabel={`+ ${formatCurrency(ADDON_PRICES.antiGlare)}`}
                 checked={antiGlare}
                 onChange={setAntiGlare}
               />
               <AddonCard
                 icon={<ShieldCheckIcon />}
-                title="Scratch-resistant"
-                description="Hard coat that keeps lenses looking new"
+                title={t('lens.srTitle')}
+                description={t('lens.srDesc')}
                 priceLabel={`+ ${formatCurrency(ADDON_PRICES.scratchResistant)}`}
                 checked={scratchResistant}
                 onChange={setScratchResistant}
@@ -631,24 +640,29 @@ export default function LensSelection() {
 
           <section className="ls-summary">
             <div className="ls-summary__row">
-              <span>Frame · {frameLabel}</span>
+              <span>{t('lens.summaryFrame', { label: frameLabel })}</span>
               <span>{product ? formatCurrency(product.price) : '—'}</span>
             </div>
             <div className="ls-summary__row">
-              <span>Lens type · {visionLabel}</span>
-              <span>{VISION_PRICES[visionType] === 0 ? 'Included' : formatCurrency(VISION_PRICES[visionType])}</span>
+              <span>{t('lens.summaryLensRow', { vision: visionLabel })}</span>
+              <span>
+                {VISION_PRICES[visionType] === 0
+                  ? t('lens.included')
+                  : formatCurrency(VISION_PRICES[visionType])}
+              </span>
             </div>
             <div className="ls-summary__row">
               <span>
-                Add-ons{selectedAddonsLabel ? ` · ${selectedAddonsLabel}` : ''}
+                {t('lens.summaryAddons')}
+                {selectedAddonsLabel ? ` · ${selectedAddonsLabel}` : ''}
               </span>
               <span>+ {formatCurrency(addonsTotal)}</span>
             </div>
             <div className="ls-summary__divider" aria-hidden />
             <div className="ls-summary__row ls-summary__row--total">
-              <span>Total</span>
+              <span>{t('lens.total')}</span>
               <span className="ls-summary__totalgroup">
-                <span className="ls-summary__tax">inclusive of taxes</span>
+                <span className="ls-summary__tax">{t('lens.taxInclusive')}</span>
                 <span className="ls-summary__totalval">{formatCurrency(total)}</span>
               </span>
             </div>
@@ -660,7 +674,7 @@ export default function LensSelection() {
         <IonToolbar className="ls-footer">
           <div className="ls-footer__inner">
             <div className="ls-footer__price">
-              <span className="ls-footer__label">TOTAL · 1 PAIR</span>
+              <span className="ls-footer__label">{t('lens.footerTotalOne')}</span>
               <div className="ls-footer__priceRow">
                 <span className="ls-footer__amount">
                   {formatCurrency(total)}
@@ -681,7 +695,7 @@ export default function LensSelection() {
               <span className="ls-footer__cta-bag">
                 <BagPlusIcon />
               </span>
-              Save &amp; add to cart
+              {t('lens.saveAddCart')}
               <span className="ls-footer__cta-chev">
                 <ChevronRightIcon />
               </span>
@@ -701,22 +715,20 @@ export default function LensSelection() {
             <div className="cyl-head">
               <span className="cyl-badge">
                 <span className="cyl-badge__dot" aria-hidden />
-                Almost there
+                {t('lens.cylAlmostThere')}
               </span>
               <button
                 type="button"
                 className="cyl-close btn-press"
-                aria-label="Close"
+                aria-label={t('common.close')}
                 onClick={skipUpsells}
               >
                 <CloseIcon />
               </button>
               <h2 id="cyl-title" className="cyl-title">
-                Complete your look
+                {t('lens.cylCompleteTitle')}
               </h2>
-              <p className="cyl-sub">
-                Add personal touches before we drop the frame in your cart
-              </p>
+              <p className="cyl-sub">{t('lens.cylCompleteSub')}</p>
               <span className="cyl-goldline" aria-hidden />
             </div>
 
@@ -727,17 +739,17 @@ export default function LensSelection() {
                 </span>
                 <div className="cyl-banner__mid">
                   <p className="cyl-banner__eyebrow">
-                    Just added · {justAddedSku}
+                    {t('lens.cylJustAdded', { sku: justAddedSku })}
                   </p>
                   <p className="cyl-banner__name">{justAddedLine2}</p>
                 </div>
                 <div className="cyl-banner__price">
                   <p className="cyl-banner__amt">{formatCurrency(frameLineUnit)}</p>
-                  <p className="cyl-banner__note">In your cart</p>
+                  <p className="cyl-banner__note">{t('lens.cylInCart')}</p>
                 </div>
               </div>
 
-              <p className="cyl-section-label">Keep it clean · Recommended</p>
+              <p className="cyl-section-label">{t('lens.cylCleanSection')}</p>
               <div className="cyl-card">
                 <img
                   className="cyl-card__img"
@@ -749,9 +761,9 @@ export default function LensSelection() {
                   <p className="cyl-card__meta">{OFFER_AQUALENS.description}</p>
                   <span className="cyl-stock">
                     <CheckIcon />
-                    Store stocked
+                    {t('lens.cylStocked')}
                   </span>
-                  <p className="cyl-card__hint">Lasts ~6 months of daily use</p>
+                  <p className="cyl-card__hint">{t('lens.cylHintMonths')}</p>
                 </div>
                 <div className="cyl-card__side">
                   <div className="cyl-card__prices">
@@ -769,24 +781,21 @@ export default function LensSelection() {
                     }
                     onClick={() => setCleanerPending((v) => !v)}
                   >
-                    {cleanerPending ? 'Added' : 'Add+'}
+                    {cleanerPending ? t('lens.cylAdded') : t('lens.cylAddPlus')}
                   </button>
                 </div>
               </div>
 
               <div className="cyl-bitz-head">
                 <div>
-                  <p className="cyl-section-label">
-                    Lenskart Bitz · Stick to your frame
-                  </p>
+                  <p className="cyl-section-label">{t('lens.cylBitzHead')}</p>
                   <p className="cyl-bitz-sub">
-                    Tiny metal charms that clip on to the bridge or temples ·{' '}
-                    {formatCurrency(OFFER_BITZ.price)} each
+                    {t('lens.cylBitzSub', { price: formatCurrency(OFFER_BITZ.price) })}
                   </p>
                 </div>
                 <span className="cyl-bitz-pill">
                   <span className="cyl-bitz-pill__dot" aria-hidden />
-                  {bitzSelected.size} selected
+                  {t('lens.cylSelectedCount', { n: bitzSelected.size })}
                 </span>
               </div>
 
@@ -818,23 +827,25 @@ export default function LensSelection() {
               </div>
               <p className="cyl-bitz-foot">
                 <span className="cyl-bitz-foot__dot" aria-hidden />
-                Bitz stick on magnetically · pop on and off anytime
+                {t('lens.cylBitzFoot')}
               </p>
             </div>
 
             <div className="cyl-footer">
               <div className="cyl-footer__tot">
-                <span className="cyl-footer__label">Cart total</span>
+                <span className="cyl-footer__label">{t('lens.cylCartTotal')}</span>
                 <span className="cyl-footer__amt">
                   {formatCurrency(modalCartTotal)}
                 </span>
                 {pendingUpsellSubtotal > 0 ? (
                   <span className="cyl-footer__addon">
-                    + {formatCurrency(pendingUpsellSubtotal)} add-ons
+                    {t('lens.cylAddonsLine', {
+                      amount: formatCurrency(pendingUpsellSubtotal),
+                    })}
                   </span>
                 ) : (
                   <span className="cyl-footer__addon cyl-footer__addon--muted">
-                    No add-ons selected
+                    {t('lens.cylNoAddons')}
                   </span>
                 )}
               </div>
@@ -844,14 +855,14 @@ export default function LensSelection() {
                   className="cyl-btn cyl-btn--ghost btn-press"
                   onClick={skipUpsells}
                 >
-                  Skip
+                  {t('lens.cylSkip')}
                 </button>
                 <button
                   type="button"
                   className="cyl-btn cyl-btn--primary btn-press"
                   onClick={addAllUpsells}
                 >
-                  Add all
+                  {t('lens.cylAddAll')}
                   <span className="cyl-btn__chev">
                     <ChevronRightIcon />
                   </span>

@@ -2,12 +2,14 @@ import { IonButton, IonContent, IonPage, useIonToast } from '@ionic/react';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { AppHeader } from '../components/AppHeader';
+import { useTranslation } from '../i18n/useTranslation';
 import { NumericKeypad } from '../components/NumericKeypad';
 import { getProductById } from '../services/productService';
 import './EnterId.css';
 
 export default function EnterId() {
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const [value, setValue] = useState('');
   const [present] = useIonToast();
 
@@ -15,7 +17,7 @@ export default function EnterId() {
     const id = value.trim();
     if (!id) {
       present({
-        message: 'Enter a product ID',
+        message: t('enterId.enterPid'),
         duration: 2000,
         position: 'bottom',
         color: 'medium',
@@ -27,7 +29,7 @@ export default function EnterId() {
       navigate(`/product/${encodeURIComponent(id)}`);
     } catch {
       present({
-        message: 'Product not found',
+        message: t('enterId.notFound'),
         duration: 2000,
         position: 'bottom',
         color: 'danger',
@@ -37,7 +39,7 @@ export default function EnterId() {
 
   return (
     <IonPage>
-      <AppHeader title="Enter Product ID" defaultHref="/home" />
+      <AppHeader title={t('enterId.title')} defaultHref="/home" />
       <IonContent fullscreen className="enter-id-page">
         <div className="page-pad enter-id-page__inner">
           <NumericKeypad
@@ -47,7 +49,7 @@ export default function EnterId() {
             onBackspace={() => setValue((v) => v.slice(0, -1))}
           />
           <IonButton expand="block" className="primary-btn btn-press" onClick={onContinue}>
-            Continue
+            {t('enterId.continue')}
           </IonButton>
         </div>
       </IonContent>

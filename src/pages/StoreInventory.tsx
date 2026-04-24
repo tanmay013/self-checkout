@@ -7,6 +7,7 @@ import {
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { AppHeader } from '../components/AppHeader';
+import { useTranslation } from '../i18n/useTranslation';
 import {
   DEFAULT_INVENTORY_STORE_CODE,
   fetchStoreInventory,
@@ -23,12 +24,6 @@ const STORE_LOCATION = 'HSR LAYOUT · BENGALURU';
 const PER_PAGE = 10;
 
 type SortKey = 'new' | 'price-asc' | 'price-desc';
-
-const SORT_LABELS: Record<SortKey, string> = {
-  new: 'New in',
-  'price-asc': 'Price · Low first',
-  'price-desc': 'Price · High first',
-};
 
 /* ---------------- Icons ---------------- */
 
@@ -315,6 +310,7 @@ function CardSkeleton() {
 
 export default function StoreInventory() {
   const navigate = useNavigate();
+  const { t, locale } = useTranslation();
   const [present] = useIonToast();
   const [page, setPage] = useState(1);
   const [data, setData] = useState<StoreInventoryPage | null>(null);
@@ -323,6 +319,16 @@ export default function StoreInventory() {
   const [sort, setSort] = useState<SortKey>('new');
   const [sortOpen, setSortOpen] = useState(false);
   const abortRef = useRef<AbortController | null>(null);
+
+  const sortLabels = useMemo(
+    () =>
+      ({
+        new: t('inventory.sortNew'),
+        'price-asc': t('inventory.sortPriceLow'),
+        'price-desc': t('inventory.sortPriceHigh'),
+      }) satisfies Record<SortKey, string>,
+    [t]
+  );
 
   useEffect(() => {
     abortRef.current?.abort();
@@ -342,15 +348,14 @@ export default function StoreInventory() {
       })
       .catch((e: unknown) => {
         if ((e as { name?: string })?.name === 'AbortError') return;
-        const msg = e instanceof Error ? e.message : 'Could not load inventory';
-        setError(msg);
+        setError('generic');
       })
       .finally(() => {
         if (!controller.signal.aborted) setLoading(false);
       });
 
     return () => controller.abort();
-  }, [page]);
+  }, [page, t]);
 
   const sortedItems = useMemo(() => {
     if (!data?.items?.length) return [];
@@ -387,16 +392,16 @@ export default function StoreInventory() {
   return (
     <IonPage className="si-ionpage">
       <AppHeader
-        title="Frames at this store"
+        title={t('inventory.title')}
         defaultHref="/home"
         endSlot={
           <button
             type="button"
             className="si-share"
-            aria-label="Share"
+            aria-label={t('common.share')}
             onClick={() =>
               present({
-                message: 'Share link copied — demo only',
+                message: t('inventory.shareToast'),
                 duration: 1800,
                 position: 'bottom',
                 color: 'dark',
@@ -412,26 +417,26 @@ export default function StoreInventory() {
         <div className="si-body">
           <section className="si-intro">
             <p className="si-intro__eyebrow">
-              STORE {STORE_CODE} · {STORE_LOCATION}
+              {t('inventory.introEyebrow', { code: STORE_CODE, location: STORE_LOCATION })}
             </p>
-            <h1 className="si-intro__title">In stock today</h1>
-            <p className="si-intro__sub">
-              Every frame below is physically on the shelves · tap to view
-              details
-            </p>
+            <h1 className="si-intro__title">{t('inventory.introTitle')}</h1>
+            <p className="si-intro__sub">{t('inventory.introSub')}</p>
             <span className="si-intro__underline" aria-hidden />
           </section>
 
           <section className="si-controls">
             <span className="si-controls__count">
               {loading && !data ? (
-                <>Loading frames…</>
+                <>{t('inventory.loading')}</>
               ) : error ? (
-                <>Could not load frames</>
+                <>{t('inventory.error')}</>
               ) : (
                 <>
-                  Showing <strong>{rangeFrom}–{rangeTo}</strong> of{' '}
-                  <strong>{total.toLocaleString('en-IN')}</strong> frames
+                  {t('inventory.showing', {
+                    from: rangeFrom,
+                    to: rangeTo,
+                    total: total.toLocaleString(locale === 'hi' ? 'hi-IN' : 'en-IN'),
+                  })}
                 </>
               )}
             </span>
@@ -447,7 +452,7 @@ export default function StoreInventory() {
                 <span className="si-sort__icon">
                   <SortIcon />
                 </span>
-                Sort by&nbsp;<strong>{SORT_LABELS[sort]}</strong>
+                {t('inventory.sortBy')}&nbsp;<strong>{sortLabels[sort]}</strong>
                 <span className="si-sort__chev">
                   <ChevronDownIcon />
                 </span>
@@ -458,11 +463,11 @@ export default function StoreInventory() {
                   <button
                     type="button"
                     className="si-sort__overlay"
-                    aria-label="Close sort"
+                    aria-label={t('inventory.closeSort')}
                     onClick={() => setSortOpen(false)}
                   />
                   <ul className="si-sort__menu" role="listbox">
-                    {(Object.keys(SORT_LABELS) as SortKey[]).map((k) => (
+                    {(Object.keys(sortLabels) as SortKey[]).map((k) => (
                       <li key={k}>
                         <button
                           type="button"
@@ -476,7 +481,7 @@ export default function StoreInventory() {
                             setSortOpen(false);
                           }}
                         >
-                          {SORT_LABELS[k]}
+                          {sortLabels[k]}
                         </button>
                       </li>
                     ))}
@@ -488,13 +493,13 @@ export default function StoreInventory() {
 
           {error ? (
             <div className="si-error">
-              <p>{error}</p>
+              <p>{t('inventory.error')}</p>
               <button
                 type="button"
                 className="si-error__retry"
                 onClick={() => setPage((p) => p)}
               >
-                Try again
+                {t('inventory.tryAgain')}
               </button>
             </div>
           ) : null}
@@ -518,13 +523,13 @@ export default function StoreInventory() {
           {loading && data ? (
             <div className="si-inline-loader" aria-live="polite">
               <IonSpinner name="dots" />
-              <span>Loading page {page}…</span>
+              <span>{t('inventory.loadingPage', { page })}</span>
             </div>
           ) : null}
 
           <nav
             className="si-pager"
-            aria-label="Pagination"
+            aria-label={t('inventory.paginationAria')}
             hidden={!data || pageCount <= 1}
           >
             <button
@@ -536,7 +541,7 @@ export default function StoreInventory() {
               <span className="si-pager__navIcon">
                 <ChevronLeftIcon />
               </span>
-              Prev
+              {t('inventory.prev')}
             </button>
 
             <ul className="si-pager__pages">
@@ -569,7 +574,7 @@ export default function StoreInventory() {
               onClick={() => goto(page + 1)}
               disabled={page >= pageCount || loading}
             >
-              Next
+              {t('inventory.next')}
               <span className="si-pager__navIcon">
                 <ChevronRightIcon />
               </span>

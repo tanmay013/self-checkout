@@ -6,9 +6,10 @@ import {
   useIonToast,
   useIonViewDidEnter,
 } from '@ionic/react';
-import { useEffect, useRef, useState, type ReactElement } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactElement } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { AppHeader } from '../components/AppHeader';
+import { useTranslation } from '../i18n/useTranslation';
 import { useCartStore } from '../store/useCartStore';
 import { useCustomerSignInStore } from '../store/useCustomerSignInStore';
 import { formatCurrency } from '../utils/formatCurrency';
@@ -224,35 +225,14 @@ interface DeliveryOption {
   tag?: { label: string; tone: 'default' | 'comingSoon' };
 }
 
-const DELIVERY_OPTIONS: DeliveryOption[] = [
+const SAVED_ADDRESSES_META = [
   {
-    id: 'pickup',
-    icon: <StoreIcon />,
-    eyebrow: 'STORE PICKUP · INSTANT',
-    title: 'Lenskart Store · LK001, HSR Layout',
-    subtitle: 'Ready at the counter in under 5 min · no shipping fee',
-    tag: { label: 'DEFAULT', tone: 'default' },
-  },
-  {
-    id: 'home',
-    icon: <HomeBoxIcon />,
-    eyebrow: 'HOME DELIVERY',
-    title: 'Ship to any of your saved addresses',
-    subtitle: 'Enabled for this kiosk in the next update · estimated 3–5 days',
-    tag: { label: 'COMING SOON', tone: 'comingSoon' },
-  },
-];
-
-const SAVED_ADDRESSES = [
-  {
-    id: 'home',
-    label: 'Home',
-    tag: 'default',
+    id: 'home' as const,
+    tag: 'default' as const,
     line: '12A Koramangala 5th Block, Bengaluru 560095',
   },
   {
-    id: 'office',
-    label: 'Office',
+    id: 'office' as const,
     line: 'WeWork Galaxy, Residency Rd, Bengaluru',
   },
 ];
@@ -282,6 +262,7 @@ const emptyOtp = (): string[] => Array.from({ length: OTP_LENGTH }, () => '');
 
 export default function SignIn() {
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const items = useCartStore((s) => s.items);
   const total = useCartStore((s) => s.getTotal());
   const [present] = useIonToast();
@@ -294,6 +275,28 @@ export default function SignIn() {
   const [delivery, setDelivery] = useState<DeliveryOption['id']>('pickup');
   const [isScrolled, setIsScrolled] = useState(false);
   const expiresIn = useCountdown(OTP_COUNTDOWN_SEC, phase === 'otp', resendKey);
+
+  const deliveryOptions = useMemo<DeliveryOption[]>(
+    () => [
+      {
+        id: 'pickup',
+        icon: <StoreIcon />,
+        eyebrow: t('signIn.pickupEyebrow'),
+        title: t('signIn.pickupTitle'),
+        subtitle: t('signIn.pickupSub'),
+        tag: { label: t('signIn.defaultTag'), tone: 'default' },
+      },
+      {
+        id: 'home',
+        icon: <HomeBoxIcon />,
+        eyebrow: t('signIn.homeEyebrow'),
+        title: t('signIn.homeTitle'),
+        subtitle: t('signIn.homeSub'),
+        tag: { label: t('signIn.comingSoonTag'), tone: 'comingSoon' },
+      },
+    ],
+    [t]
+  );
 
   const pairs = items.reduce((n, i) => n + i.qty, 0);
   const mrpTotal = items.reduce((sum, i) => sum + i.product.mrp * i.qty, 0);
@@ -333,7 +336,7 @@ export default function SignIn() {
   const handleSendOtp = () => {
     if (!isValidIndianMobile10(mobileClean)) {
       present({
-        message: 'Enter a valid 10-digit Indian mobile (starts with 6–9)',
+        message: t('signIn.invalidMobile'),
         duration: 2600,
         position: 'bottom',
         color: 'warning',
@@ -344,7 +347,7 @@ export default function SignIn() {
     setPhase('otp');
     setResendKey((k) => k + 1);
     present({
-      message: 'OTP sent (demo — any 6 digits work)',
+      message: t('signIn.otpSentDemo'),
       duration: 2200,
       position: 'bottom',
       color: 'dark',
@@ -354,7 +357,7 @@ export default function SignIn() {
   const handleVerifyOtp = () => {
     if (!otpFilled) {
       present({
-        message: `Enter all ${OTP_LENGTH} digits`,
+        message: t('signIn.enterAllDigits', { n: OTP_LENGTH }),
         duration: 2000,
         position: 'bottom',
         color: 'warning',
@@ -365,7 +368,7 @@ export default function SignIn() {
     useCustomerSignInStore.getState().setSignedIn(mobileClean);
     setPhase('verified');
     present({
-      message: 'Signed in successfully',
+      message: t('signIn.signedIn'),
       duration: 2000,
       position: 'bottom',
       color: 'success',
@@ -413,14 +416,14 @@ export default function SignIn() {
   return (
     <IonPage className={`si-ionpage${isScrolled ? ' is-scrolled' : ''}`}>
       <AppHeader
-        title="Secure sign-in"
+        title={t('signIn.title')}
         defaultHref="/cart"
         endSlot={
           <span className="si-safe-chip" aria-hidden>
             <span className="si-safe-chip__icon">
               <LockShieldIcon />
             </span>
-            End-to-end safe
+            {t('signIn.safeChip')}
           </span>
         }
       />
@@ -436,24 +439,24 @@ export default function SignIn() {
       >
         <div className="si-body">
           <section className="si-intro">
-            <p className="si-intro__eyebrow">STEP 4 OF 5 · VERIFY IDENTITY</p>
-            <h1 className="si-intro__title">Sign in to confirm order</h1>
-            <p className="si-intro__sub">
-              We use your number only to send pickup updates — no spam, no marketing
-            </p>
+            <p className="si-intro__eyebrow">{t('signIn.introEyebrow')}</p>
+            <h1 className="si-intro__title">{t('signIn.introTitle')}</h1>
+            <p className="si-intro__sub">{t('signIn.introSub')}</p>
             <span className="si-intro__underline" aria-hidden />
           </section>
 
           {/* ---- Mobile number ---- */}
           <section className="si-section">
             <header className="si-section__head">
-              <h2 className="si-section__title">Mobile number</h2>
+              <h2 className="si-section__title">{t('signIn.mobileTitle')}</h2>
               {phase === 'verified' ? (
-                <span className="si-section__hint si-section__hint--verified">Verified</span>
+                <span className="si-section__hint si-section__hint--verified">
+                  {t('common.verified')}
+                </span>
               ) : phase === 'otp' ? (
-                <span className="si-section__hint">Code sent</span>
+                <span className="si-section__hint">{t('signIn.codeSent')}</span>
               ) : (
-                <span className="si-section__hint">Required</span>
+                <span className="si-section__hint">{t('common.required')}</span>
               )}
             </header>
 
@@ -461,7 +464,7 @@ export default function SignIn() {
               <div
                 className={`si-mobile si-mobile--phase-${phase}`}
               >
-                <button type="button" className="si-mobile__cc" aria-label="Country code">
+                <button type="button" className="si-mobile__cc" aria-label={t('signIn.countryAria')}>
                   <span className="si-mobile__flag">
                     <IndianFlag />
                   </span>
@@ -478,7 +481,7 @@ export default function SignIn() {
                     autoComplete="tel-national"
                     placeholder="9xxxx xxxxx"
                     maxLength={14}
-                    aria-label="10-digit mobile number"
+                    aria-label={t('signIn.mobileAria')}
                     value={formatMobile10(mobileDigits)}
                     onChange={(e) => {
                       const raw = e.target.value.replace(/\D/g, '').slice(0, 10);
@@ -489,7 +492,7 @@ export default function SignIn() {
                   <>
                     <span className="si-mobile__value">{formatMobile10(mobileClean)}</span>
                     <button type="button" className="si-mobile__change" onClick={handleChangeNumber}>
-                      Change
+                      {t('common.change')}
                     </button>
                   </>
                 )}
@@ -501,7 +504,7 @@ export default function SignIn() {
               </div>
               {phase === 'mobile' ? (
                 <button type="button" className="si-primary-btn btn-press" onClick={handleSendOtp}>
-                  Send OTP
+                  {t('signIn.sendOtp')}
                 </button>
               ) : null}
             </div>
@@ -512,22 +515,25 @@ export default function SignIn() {
             <section className="si-section">
               <header className="si-section__head">
                 <div className="si-otp__titlerow">
-                  <h2 className="si-section__title">6-digit code</h2>
+                  <h2 className="si-section__title">{t('signIn.otpTitle')}</h2>
                   {phase === 'verified' ? (
                     <span className="si-otp__auto">
                       <span className="si-otp__auto-dot" />
-                      Verified
+                      {t('common.verified')}
                     </span>
                   ) : (
-                    <span className="si-otp__pending">Enter code below</span>
+                    <span className="si-otp__pending">{t('signIn.enterCodeBelow')}</span>
                   )}
                 </div>
                 <span className="si-section__hint">
-                  Sent to {MOBILE_PREFIX} {maskMobileHint(mobileClean)}
+                  {t('signIn.sentTo', {
+                    prefix: MOBILE_PREFIX,
+                    masked: maskMobileHint(mobileClean),
+                  })}
                 </span>
               </header>
 
-              <div className="si-otp" role="group" aria-label="One-time code">
+              <div className="si-otp" role="group" aria-label={t('signIn.otpGroupAria')}>
                 {otpDigits.map((d, i) =>
                   phase === 'verified' ? (
                     <div key={i} className="si-otp__cell si-otp__cell--locked" aria-hidden>
@@ -544,7 +550,7 @@ export default function SignIn() {
                         inputMode="numeric"
                         maxLength={1}
                         autoComplete="one-time-code"
-                        aria-label={`Digit ${i + 1} of ${OTP_LENGTH}`}
+                        aria-label={t('signIn.otpDigitAria', { n: i + 1, total: OTP_LENGTH })}
                         value={d}
                         onChange={(e) => setOtpAt(i, e.target.value)}
                         onKeyDown={(e) => handleOtpKeyDown(i, e)}
@@ -562,28 +568,30 @@ export default function SignIn() {
                     className="si-primary-btn si-primary-btn--narrow btn-press"
                     onClick={handleVerifyOtp}
                   >
-                    Verify &amp; continue
+                    {t('signIn.verifyContinue')}
                   </button>
                   <div className="si-otp__foot">
                     <span>
-                      Didn&apos;t get it?{' '}
+                      {t('signIn.didntGet')}{' '}
                       <button
                         type="button"
                         className="si-linkbtn"
                         onClick={() => {
                           setResendKey((k) => k + 1);
                           present({
-                            message: 'Code resent (demo)',
+                            message: t('signIn.resendDemo'),
                             duration: 1800,
                             position: 'bottom',
                             color: 'dark',
                           });
                         }}
                       >
-                        Resend code
+                        {t('signIn.resend')}
                       </button>
                     </span>
-                    <span className="si-otp__expires">Expires in {expiresIn}</span>
+                    <span className="si-otp__expires">
+                      {t('signIn.expires', { time: expiresIn })}
+                    </span>
                   </div>
                 </>
               ) : null}
@@ -594,12 +602,12 @@ export default function SignIn() {
           {phase === 'verified' ? (
           <section className="si-section">
             <header className="si-section__head">
-              <h2 className="si-section__title">Delivery method</h2>
-              <span className="si-section__hint">Pick one · default set</span>
+              <h2 className="si-section__title">{t('signIn.deliveryTitle')}</h2>
+              <span className="si-section__hint">{t('signIn.deliveryHint')}</span>
             </header>
 
             <div className="si-stack">
-              {DELIVERY_OPTIONS.map((opt) => {
+              {deliveryOptions.map((opt) => {
                 const isComingSoon = opt.tag?.tone === 'comingSoon';
                 const isActive = !isComingSoon && delivery === opt.id;
                 const cls =
@@ -655,10 +663,10 @@ export default function SignIn() {
                       <>
                         <div className="si-dm__rule" aria-hidden />
                         <p className="si-dm__addrlabel">
-                          {SAVED_ADDRESSES.length} ADDRESSES ON YOUR ACCOUNT
+                          {t('signIn.addrsOnAccount', { count: SAVED_ADDRESSES_META.length })}
                         </p>
                         <div className="si-dm__addrs">
-                          {SAVED_ADDRESSES.map((a) => (
+                          {SAVED_ADDRESSES_META.map((a) => (
                             <div key={a.id} className="si-addr">
                               <span className="si-addr__icon">
                                 <AddressIcon />
@@ -666,11 +674,11 @@ export default function SignIn() {
                               <div className="si-addr__body">
                                 <div className="si-addr__titlerow">
                                   <span className="si-addr__label">
-                                    {a.label}
+                                    {a.id === 'home' ? t('signIn.addrHome') : t('signIn.addrOffice')}
                                   </span>
-                                  {a.tag ? (
+                                  {'tag' in a && a.tag ? (
                                     <span className="si-addr__tag">
-                                      · {a.tag}
+                                      · {t('signIn.addrDefaultTag')}
                                     </span>
                                   ) : null}
                                 </div>
@@ -691,25 +699,23 @@ export default function SignIn() {
 
             <div className="si-notify">
               <span>
-                Want home delivery? We&apos;ll ping{' '}
-                <strong>
-                  {MOBILE_PREFIX} {formatMobile10(mobileClean)}
-                </strong>{' '}
-                when it goes live.
+                {t('signIn.notifyCopy', {
+                  phone: `${MOBILE_PREFIX} ${formatMobile10(mobileClean)}`,
+                })}
               </span>
               <button
                 type="button"
                 className="si-linkbtn si-notify__cta"
                 onClick={() =>
                   present({
-                    message: "We'll notify you when home delivery is ready",
+                    message: t('signIn.notifyToast'),
                     duration: 2000,
                     position: 'bottom',
                     color: 'dark',
                   })
                 }
               >
-                Notify me
+                {t('signIn.notifyMe')}
               </button>
             </div>
           </section>
@@ -722,13 +728,16 @@ export default function SignIn() {
           <div className="si-footer__inner">
             <div className="si-footer__price">
               <span className="si-footer__label">
-                TOTAL · {pairs} {pairs === 1 ? 'PAIR' : 'PAIRS'} · STORE PICKUP
+                {t('signIn.footerLabel', {
+                  pairs,
+                  pairWord: pairs === 1 ? t('signIn.pair') : t('signIn.pairs'),
+                })}
               </span>
               <div className="si-footer__priceRow">
                 <span className="si-footer__amount">{formatCurrency(total)}</span>
                 {savings > 0 ? (
                   <span className="si-footer__save">
-                    You saved {formatCurrency(savings)}
+                    {t('signIn.youSaved', { amount: formatCurrency(savings) })}
                   </span>
                 ) : null}
               </div>
@@ -742,7 +751,7 @@ export default function SignIn() {
               <span className="si-footer__cta-check">
                 <CheckIcon />
               </span>
-              Continue to pay
+              {t('signIn.continuePay')}
               <span className="si-footer__cta-chev">
                 <ChevronRightIcon />
               </span>

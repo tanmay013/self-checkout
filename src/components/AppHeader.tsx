@@ -9,6 +9,7 @@ import {
 import { chevronBackOutline } from 'ionicons/icons';
 import type { ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from '../i18n/useTranslation';
 import './AppHeader.css';
 
 interface AppHeaderProps {
@@ -19,6 +20,7 @@ interface AppHeaderProps {
 
 export function AppHeader({ title, defaultHref, endSlot }: AppHeaderProps) {
   const navigate = useNavigate();
+  const { t } = useTranslation();
 
   return (
     <IonHeader className="app-header ion-no-border">
@@ -27,7 +29,7 @@ export function AppHeader({ title, defaultHref, endSlot }: AppHeaderProps) {
           <IonButtons slot="start">
             <IonButton
               fill="clear"
-              aria-label="Back"
+              aria-label={t('appHeader.backAria')}
               className="app-header__back"
               onClick={() => navigate(defaultHref)}
             >

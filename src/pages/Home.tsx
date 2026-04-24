@@ -1,6 +1,7 @@
 import { IonContent, IonPage } from '@ionic/react';
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from '../i18n/useTranslation';
 import {
   DEFAULT_INVENTORY_STORE_CODE,
   fetchStoreInventory,
@@ -11,8 +12,6 @@ import { formatCurrency } from '../utils/formatCurrency';
 import lkIconUrl from '../../lkIcon.svg?url';
 import shoppingIllustrationUrl from '../../shoppingIllustration.webp?url';
 import './Home.css';
-
-type Lang = 'en' | 'hi' | 'kn';
 
 function ChevronLeftIcon() {
   return (
@@ -206,12 +205,12 @@ function BrowseFramesArt() {
 
 export default function Home() {
   const navigate = useNavigate();
+  const { t, locale, setLocale } = useTranslation();
   const storeId = useStoreSessionStore((s) => s.storeId);
   const items = useCartStore((s) => s.items);
   const getTotal = useCartStore((s) => s.getTotal);
   const itemCount = items.reduce((n, i) => n + i.qty, 0);
   const cartTotal = getTotal();
-  const [lang, setLang] = useState<Lang>('en');
   const [inventoryTotal, setInventoryTotal] = useState<number | null>(null);
   const [inventoryFailed, setInventoryFailed] = useState(false);
 
@@ -242,10 +241,12 @@ export default function Home() {
       ? '…'
       : inventoryTotal.toLocaleString('en-IN');
   const framesDesc = inventoryFailed
-    ? 'In-store frames · live inventory unavailable'
+    ? t('home.browseDescUnavailable')
     : inventoryTotal === null
-      ? 'Loading in-store styles…'
-      : `${inventoryTotal.toLocaleString('en-IN')} styles in stock · updated live`;
+      ? t('home.browseDescLoading')
+      : t('home.browseDescLive', {
+          count: inventoryTotal.toLocaleString(locale === 'hi' ? 'hi-IN' : 'en-IN'),
+        });
 
   return (
     <IonPage>
@@ -256,16 +257,16 @@ export default function Home() {
               type="button"
               className="home-page__back btn-press"
               onClick={() => navigate('/offers')}
-              aria-label="Back to offers"
+              aria-label={t('home.backAria')}
             >
               <span className="home-page__back-icon" aria-hidden>
                 <ChevronLeftIcon />
               </span>
-              Back
+              {t('common.back')}
             </button>
             <div className="home-page__pill" role="status">
               <span className="home-page__pill-dot" />
-              <span>5,000+ styles</span>
+              <span>{t('home.pillStyles')}</span>
             </div>
           </header>
 
@@ -290,7 +291,7 @@ export default function Home() {
           </div>
 
           <p className="home-page__sub">
-            SELECT AN OPTION · STORE {storeId ?? 'LK001'}
+            {t('home.selectOption', { store: storeId ?? 'LK001' })}
           </p>
 
           <div className="home-page__grid">
@@ -301,16 +302,16 @@ export default function Home() {
             >
               <span className="home-card__tag home-card__tag--primary">
                 <span className="home-card__tag-dot" />
-                PRIMARY
+                {t('home.primary')}
               </span>
               <div className="home-card__art">
                 <ScanArt />
               </div>
               <div className="home-card__text">
-                <h3 className="home-card__title">Scan product</h3>
-                <p className="home-card__desc">Point at the frame tag</p>
+                <h3 className="home-card__title">{t('home.scanTitle')}</h3>
+                <p className="home-card__desc">{t('home.scanDesc')}</p>
               </div>
-              <div className="home-card__footer">TAP TO START</div>
+              <div className="home-card__footer">{t('home.tapToStart')}</div>
             </button>
 
             <button
@@ -320,17 +321,17 @@ export default function Home() {
             >
               <span className="home-card__tag home-card__tag--live">
                 <span className="home-card__tag-livedot" />
-                LIVE INVENTORY
+                {t('home.liveInventory')}
               </span>
               <span className="home-card__count" aria-hidden>
                 <span className="home-card__count-num">{framesLabel}</span>
-                <span className="home-card__count-label">FRAMES</span>
+                <span className="home-card__count-label">{t('home.framesCount')}</span>
               </span>
               <div className="home-card__art">
                 <BrowseFramesArt />
               </div>
               <div className="home-card__text">
-                <h3 className="home-card__title">Frames Available In-Store</h3>
+                <h3 className="home-card__title">{t('home.browseTitle')}</h3>
                 <p className="home-card__desc">{framesDesc}</p>
               </div>
               <div className="home-card__methods home-card__methods--brands">
@@ -339,7 +340,7 @@ export default function Home() {
                 </span>
                 <span className="home-card__method">JJ</span>
                 <span className="home-card__method">RAY-BAN</span>
-                <span className="home-card__method">+12 MORE</span>
+                <span className="home-card__method">{t('home.plusMore')}</span>
               </div>
             </button>
 
@@ -348,18 +349,26 @@ export default function Home() {
               className="home-card home-card--light btn-press"
               onClick={() => navigate('/cart')}
             >
-              <span className="home-card__tag">REVIEW</span>
+              <span className="home-card__tag">{t('home.review')}</span>
               <div className="home-card__art">
                 <CartArt count={itemCount} />
               </div>
               <div className="home-card__text">
-                <h3 className="home-card__title">Cart</h3>
-                <p className="home-card__desc">Review your selections</p>
+                <h3 className="home-card__title">{t('home.cartTitle')}</h3>
+                <p className="home-card__desc">{t('home.cartDesc')}</p>
               </div>
               <div className="home-card__footer">
                 {itemCount > 0
-                  ? `${formatCurrency(cartTotal)} · ${itemCount} ITEM${itemCount > 1 ? 'S' : ''}`
-                  : 'EMPTY'}
+                  ? itemCount === 1
+                    ? t('home.itemsLine', {
+                        amount: formatCurrency(cartTotal),
+                        count: String(itemCount),
+                      })
+                    : t('home.itemsLine_plural', {
+                        amount: formatCurrency(cartTotal),
+                        count: String(itemCount),
+                      })
+                  : t('home.empty')}
               </div>
             </button>
 
@@ -369,21 +378,19 @@ export default function Home() {
               aria-disabled="true"
               disabled
             >
-              <span className="home-card__badge">COMING SOON</span>
+              <span className="home-card__badge">{t('home.comingSoon')}</span>
               <span className="home-card__tag home-card__tag--prescription">
-                PRESCRIPTION
+                {t('home.prescription')}
                 <span className="home-card__tag-plus">+</span>
               </span>
               <div className="home-card__art">
                 <PowerLensArt />
               </div>
               <div className="home-card__text">
-                <h3 className="home-card__title">Power lens</h3>
-                <p className="home-card__desc">Buy prescription lenses</p>
+                <h3 className="home-card__title">{t('home.powerLensTitle')}</h3>
+                <p className="home-card__desc">{t('home.powerLensDesc')}</p>
               </div>
-              <div className="home-card__footer">
-                SINGLE · BLUE-CUT · PROGRESSIVE
-              </div>
+              <div className="home-card__footer">{t('home.powerFooter')}</div>
             </button>
           </div>
 
@@ -391,33 +398,24 @@ export default function Home() {
             <div className="home-page__help-text">
               <p className="home-page__help-title">
                 <span className="home-page__help-dot" />
-                A store associate can assist any time
+                {t('home.helpTitle')}
               </p>
-              <p className="home-page__help-sub">
-                Average wait at this kiosk today: under 2 min
-              </p>
+              <p className="home-page__help-sub">{t('home.helpSub')}</p>
             </div>
-            <div className="home-page__lang" role="group" aria-label="Language">
+            <div className="home-page__lang" role="group" aria-label={t('common.language')}>
               <button
                 type="button"
-                className={`home-page__lang-btn${lang === 'en' ? ' is-active' : ''}`}
-                onClick={() => setLang('en')}
+                className={`home-page__lang-btn${locale === 'en' ? ' is-active' : ''}`}
+                onClick={() => setLocale('en')}
               >
                 EN
               </button>
               <button
                 type="button"
-                className={`home-page__lang-btn${lang === 'hi' ? ' is-active' : ''}`}
-                onClick={() => setLang('hi')}
+                className={`home-page__lang-btn${locale === 'hi' ? ' is-active' : ''}`}
+                onClick={() => setLocale('hi')}
               >
                 हिन्दी
-              </button>
-              <button
-                type="button"
-                className={`home-page__lang-btn${lang === 'kn' ? ' is-active' : ''}`}
-                onClick={() => setLang('kn')}
-              >
-                ಕನ್ನಡ
               </button>
             </div>
           </footer>

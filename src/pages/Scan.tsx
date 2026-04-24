@@ -1,9 +1,10 @@
 import { Capacitor } from '@capacitor/core';
 import { Keyboard } from '@capacitor/keyboard';
 import { IonContent, IonPage, useIonToast, useIonViewWillLeave } from '@ionic/react';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { WebBarcodeCamera } from '../components/WebBarcodeCamera';
+import { useTranslation } from '../i18n/useTranslation';
 import { getProductById } from '../services/productService';
 import { scanWithNativePlugin, stopCameraScan } from '../services/barcodeScan';
 import './Scan.css';
@@ -205,6 +206,7 @@ const STEPS = [1, 2, 3, 4] as const;
 
 export default function Scan() {
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const contentRef = useRef<HTMLIonContentElement>(null);
   const manualFormRef = useRef<HTMLFormElement>(null);
   const manualInputRef = useRef<HTMLInputElement>(null);
@@ -228,7 +230,7 @@ export default function Scan() {
         return true;
       } catch {
         present({
-          message: source === 'scan' ? 'Invalid QR' : 'Invalid product ID',
+          message: source === 'scan' ? t('scan.invalidQr') : t('scan.invalidPid'),
           duration: 2400,
           position: 'bottom',
           color: 'danger',
@@ -236,7 +238,7 @@ export default function Scan() {
         return false;
       }
     },
-    [navigate, present]
+    [navigate, present, t]
   );
 
   const handleWebDecoded = useCallback(
@@ -255,14 +257,14 @@ export default function Scan() {
       setStatus('unavailable');
       if (reason === 'permission') {
         present({
-          message: 'Camera permission denied — use manual entry',
+          message: t('scan.permDenied'),
           duration: 2400,
           position: 'bottom',
           color: 'warning',
         });
       }
     },
-    [present]
+    [present, t]
   );
 
   const startScan = useCallback(async () => {
@@ -293,7 +295,7 @@ export default function Scan() {
     if (result.reason === 'permission') {
       setStatus('unavailable');
       present({
-        message: 'Camera permission denied — use manual entry',
+        message: t('scan.permDenied'),
         duration: 2400,
         position: 'bottom',
         color: 'warning',
@@ -301,7 +303,7 @@ export default function Scan() {
       return;
     }
     setStatus('error');
-  }, [useEmbeddedCamera, openProduct, present]);
+  }, [useEmbeddedCamera, openProduct, present, t]);
 
   useIonViewWillLeave(() => {
     setWebCameraOn(false);
@@ -385,22 +387,22 @@ export default function Scan() {
     };
   }, [scrollManualEntryIntoView]);
 
-  const statusLabel = (() => {
+  const statusLabel = useMemo(() => {
     switch (status) {
       case 'searching':
         return webCameraOn
-          ? 'Point camera at barcode or QR'
+          ? t('scan.statusPoint')
           : useEmbeddedCamera
-            ? 'Opening camera…'
-            : 'Looking for barcode';
+            ? t('scan.statusOpening')
+            : t('scan.statusLooking');
       case 'unavailable':
-        return 'Scanner unavailable · enter ID below';
+        return t('scan.statusUnavailable');
       case 'error':
-        return "Couldn't read barcode · tap to retry";
+        return t('scan.statusRetry');
       default:
-        return hasInteracted ? 'Ready to scan' : 'Tap to scan PID';
+        return hasInteracted ? t('scan.statusReady') : t('scan.statusTap');
     }
-  })();
+  }, [status, webCameraOn, useEmbeddedCamera, hasInteracted, t]);
 
   const handleManualSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -427,10 +429,10 @@ export default function Scan() {
               <span className="scan-nav-btn__icon">
                 <ChevronLeftIcon />
               </span>
-              Back
+              {t('scan.back')}
             </button>
 
-            <div className="scan-steps" role="group" aria-label="Checkout steps">
+            <div className="scan-steps" role="group" aria-label={t('scan.stepAria')}>
               {STEPS.map((n, idx) => (
                 <div key={n} className="scan-steps__group">
                   <div
@@ -452,14 +454,14 @@ export default function Scan() {
               <span className="scan-nav-btn__icon scan-nav-btn__icon--danger">
                 <XIcon />
               </span>
-              Cancel
+              {t('scan.cancel')}
             </button>
           </header>
 
           <section className="scan-page__title">
-            <p className="scan-page__eyebrow">STEP 1 · SCANNING</p>
-            <h1 className="scan-page__heading">Scan your frame</h1>
-            <p className="scan-page__subtitle">Hold the barcode tag in view of the camera</p>
+            <p className="scan-page__eyebrow">{t('scan.eyebrow')}</p>
+            <h1 className="scan-page__heading">{t('scan.title')}</h1>
+            <p className="scan-page__subtitle">{t('scan.subtitle')}</p>
           </section>
 
           <div
@@ -468,7 +470,7 @@ export default function Scan() {
             }`}
             role="button"
             tabIndex={0}
-            aria-label={webCameraOn ? undefined : 'Tap to scan PID'}
+            aria-label={webCameraOn ? undefined : t('scan.vfAria')}
             onClick={() => {
               if (!webCameraOn && status !== 'searching') {
                 setHasInteracted(true);
@@ -517,10 +519,8 @@ export default function Scan() {
                         />
                       </svg>
                     </span>
-                    <span className="scan-vf__cta-title">Tap to scan PID</span>
-                    <span className="scan-vf__cta-sub">
-                      Activate camera to read the barcode
-                    </span>
+                    <span className="scan-vf__cta-title">{t('scan.statusTap')}</span>
+                    <span className="scan-vf__cta-sub">{t('scan.tapCtaSub')}</span>
                   </div>
                 )}
               </>
@@ -542,14 +542,14 @@ export default function Scan() {
 
             <div className="scan-vf__meta scan-vf__meta--left">
               <span className="scan-vf__live-dot" />
-              LIVE
+              {t('scan.live')}
             </div>
-            <div className="scan-vf__meta scan-vf__meta--right">1× · AUTO</div>
+            <div className="scan-vf__meta scan-vf__meta--right">{t('scan.metaZoom')}</div>
           </div>
 
           <div className="scan-or" aria-hidden>
             <span className="scan-or__line" />
-            <span className="scan-or__text">OR</span>
+            <span className="scan-or__text">{t('scan.or')}</span>
             <span className="scan-or__line" />
           </div>
 
@@ -563,7 +563,7 @@ export default function Scan() {
                 <KeyboardIcon />
               </span>
               <span className="scan-entry__body">
-                <span className="scan-entry__label">PRODUCT ID</span>
+                <span className="scan-entry__label">{t('scan.productId')}</span>
                 <input
                   ref={manualInputRef}
                   className="scan-entry__input"
@@ -574,15 +574,15 @@ export default function Scan() {
                   value={manualId}
                   onChange={(e) => setManualId(e.target.value)}
                   onFocus={() => kickScrollForKeyboard()}
-                  placeholder="SKU or PID (e.g. lkpid-222496)"
-                  aria-label="Product ID"
+                  placeholder={t('scan.pidPlaceholder')}
+                  aria-label={t('scan.pidAria')}
                 />
               </span>
               <button
                 type="button"
                 className="scan-entry__trailing"
                 onClick={() => navigate('/enter-id')}
-                aria-label="Open numeric keypad"
+                aria-label={t('scan.keypadAria')}
               >
                 <EditIcon />
               </button>
@@ -593,16 +593,14 @@ export default function Scan() {
               className="scan-proceed btn-press"
               disabled={!manualId.trim()}
             >
-              Proceed
+              {t('scan.proceed')}
               <span className="scan-proceed__icon">
                 <ChevronRightIcon />
               </span>
             </button>
           </form>
 
-          <p className="scan-page__helper">
-            Find the product code on the frame&apos;s price tag · 6 digits or SKU
-          </p>
+          <p className="scan-page__helper">{t('scan.helper')}</p>
 
         </div>
       </IonContent>

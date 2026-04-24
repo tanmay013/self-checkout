@@ -2,20 +2,44 @@ import { IonChip, IonContent, IonPage } from '@ionic/react';
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { AppHeader } from '../components/AppHeader';
+import { useTranslation } from '../i18n/useTranslation';
 import { ProductCard } from '../components/ProductCard';
 import { SkeletonCard } from '../components/SkeletonCard';
 import { getRecommendations, type RecommendationFilters } from '../services/productService';
+import type { MessageKey } from '../i18n/messages';
 import type { FaceShape, Gender, Product } from '../types';
 import './Recommendations.css';
 
 type PriceFilter = RecommendationFilters['price'];
+type TFn = (key: MessageKey, params?: Record<string, string | number>) => string;
 
 const FACE: Array<FaceShape | 'Any'> = ['Any', 'Oval', 'Round', 'Square', 'Heart'];
 const GENDERS: Array<Gender | 'Any'> = ['Any', 'Men', 'Women', 'Unisex'];
 const PRICES: PriceFilter[] = ['Any', '<1500', '1500-3000', '3000+'];
 
+function faceChipLabel(t: TFn, v: FaceShape | 'Any') {
+  if (v === 'Any') return t('reco.any');
+  const key = `reco.face${v}` as MessageKey;
+  return t(key);
+}
+
+function genderChipLabel(t: TFn, v: Gender | 'Any') {
+  if (v === 'Any') return t('reco.any');
+  if (v === 'Men') return t('reco.genderMen');
+  if (v === 'Women') return t('reco.genderWomen');
+  return t('reco.genderUnisex');
+}
+
+function priceChipLabel(t: TFn, v: PriceFilter) {
+  if (v === 'Any') return t('reco.any');
+  if (v === '<1500') return t('reco.priceLt1500');
+  if (v === '1500-3000') return t('reco.priceMid');
+  return t('reco.price3000Plus');
+}
+
 export default function Recommendations() {
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const [face, setFace] = useState<FaceShape | 'Any'>('Any');
   const [gender, setGender] = useState<Gender | 'Any'>('Any');
   const [price, setPrice] = useState<PriceFilter>('Any');
@@ -40,10 +64,10 @@ export default function Recommendations() {
 
   return (
     <IonPage>
-      <AppHeader title="Frame Recommendations" defaultHref="/home" />
+      <AppHeader title={t('reco.title')} defaultHref="/home" />
       <IonContent fullscreen className="reco-page">
         <div className="reco-page__section page-pad">
-          <p className="caption reco-page__label">Face Shape</p>
+          <p className="caption reco-page__label">{t('reco.faceShape')}</p>
           <div className="reco-page__chips">
             {FACE.map((v) => (
               <IonChip
@@ -52,14 +76,14 @@ export default function Recommendations() {
                 color={face === v ? 'primary' : 'medium'}
                 onClick={() => setFace(v)}
               >
-                {v}
+                {faceChipLabel(t, v)}
               </IonChip>
             ))}
           </div>
         </div>
 
         <div className="reco-page__section page-pad">
-          <p className="caption reco-page__label">Gender</p>
+          <p className="caption reco-page__label">{t('reco.gender')}</p>
           <div className="reco-page__chips">
             {GENDERS.map((v) => (
               <IonChip
@@ -68,14 +92,14 @@ export default function Recommendations() {
                 color={gender === v ? 'primary' : 'medium'}
                 onClick={() => setGender(v)}
               >
-                {v}
+                {genderChipLabel(t, v)}
               </IonChip>
             ))}
           </div>
         </div>
 
         <div className="reco-page__section page-pad">
-          <p className="caption reco-page__label">Price</p>
+          <p className="caption reco-page__label">{t('reco.budget')}</p>
           <div className="reco-page__chips">
             {PRICES.map((v) => (
               <IonChip
@@ -84,7 +108,7 @@ export default function Recommendations() {
                 color={price === v ? 'primary' : 'medium'}
                 onClick={() => setPrice(v)}
               >
-                {v === 'Any' ? 'Any' : v === '<1500' ? '<₹1500' : v === '1500-3000' ? '₹1500–3000' : '₹3000+'}
+                {priceChipLabel(t, v)}
               </IonChip>
             ))}
           </div>
@@ -100,8 +124,8 @@ export default function Recommendations() {
 
         {items && items.length === 0 ? (
           <div className="reco-page__empty page-pad">
-            <p className="h2">No frames match</p>
-            <p className="caption">Try changing filters to see more options.</p>
+            <p className="h2">{t('reco.emptyTitle')}</p>
+            <p className="caption">{t('reco.emptyHint')}</p>
           </div>
         ) : null}
       </IonContent>

@@ -1,6 +1,7 @@
 import { IonContent, IonPage, useIonToast } from '@ionic/react';
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useTranslation } from '../i18n/useTranslation';
 import { useIdleStore } from '../store/useIdleStore';
 import {
   getKioskDeviceId,
@@ -343,6 +344,7 @@ const STORE_LOCATION_HINTS: Record<string, string> = {
 
 export default function Login() {
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const login = useStoreSessionStore((s) => s.login);
   const resetIdle = useIdleStore((s) => s.reset);
   const [present] = useIonToast();
@@ -380,7 +382,7 @@ export default function Login() {
       return;
     }
     present({
-      message: 'Invalid store credentials',
+      message: t('login.invalidCreds'),
       duration: 2000,
       position: 'bottom',
       color: 'danger',
@@ -396,7 +398,7 @@ export default function Login() {
     setStoreId(MOCK.storeId);
     setPasscode(MOCK.passcode);
     present({
-      message: 'Fingerprint verified · credentials filled',
+      message: t('login.fpVerified'),
       duration: 1800,
       position: 'bottom',
       color: 'dark',
@@ -405,7 +407,7 @@ export default function Login() {
 
   const askManager = () =>
     present({
-      message: 'A store manager has been paged to the kiosk',
+      message: t('login.managerPaged'),
       duration: 2000,
       position: 'bottom',
       color: 'dark',
@@ -419,7 +421,7 @@ export default function Login() {
           <header className="login-top">
             <span className="login-status">
               <span className="login-status__dot" />
-              Kiosk online
+              {t('login.kioskOnline')}
             </span>
             <span className="login-time">
               <span className="login-time__icon">
@@ -439,9 +441,9 @@ export default function Login() {
             </span>
             <div className="login-logo">
               <span className="login-logo__staff" aria-hidden>
-                STAFF
+                {t('login.staff')}
               </span>
-              <span className="login-logo__text">Kiosk LensStore</span>
+              <span className="login-logo__text">{t('login.kioskLensStore')}</span>
             </div>
             <span className="login-rule login-rule--right" aria-hidden>
               <span className="login-rule__dot" />
@@ -450,20 +452,18 @@ export default function Login() {
 
           {/* Intro */}
           <section className="login-intro">
-            <p className="login-intro__eyebrow">BEFORE YOU BEGIN</p>
-            <h1 className="login-intro__title">Store login</h1>
-            <p className="login-intro__sub">
-              Enter your store credentials to start the associate session
-            </p>
+            <p className="login-intro__eyebrow">{t('login.beforeBegin')}</p>
+            <h1 className="login-intro__title">{t('login.title')}</h1>
+            <p className="login-intro__sub">{t('login.subtitle')}</p>
           </section>
 
           {/* Store ID */}
           <section className="login-field">
             <header className="login-field__head">
               <label htmlFor="loginStoreId" className="login-field__label">
-                STORE ID
+                {t('login.storeId')}
               </label>
-              <span className="login-field__meta">Required</span>
+              <span className="login-field__meta">{t('common.required')}</span>
             </header>
             <div
               className={`login-input${storeId ? ' is-filled' : ''}`}
@@ -492,7 +492,7 @@ export default function Login() {
                 <button
                   type="button"
                   className="login-input__clear"
-                  aria-label="Clear store ID"
+                  aria-label={t('login.clearStoreId')}
                   onClick={() => setStoreId('')}
                 >
                   <XIcon />
@@ -505,16 +505,16 @@ export default function Login() {
           <section className="login-field">
             <header className="login-field__head">
               <label htmlFor="loginPasscode" className="login-field__label">
-                STORE PASSCODE
+                {t('login.passcode')}
               </label>
               <span className="login-field__meta">
-                Forgot?{' '}
+                {t('login.forgot')}{' '}
                 <button
                   type="button"
                   className="login-linkbtn"
                   onClick={askManager}
                 >
-                  Ask manager
+                  {t('login.askManager')}
                 </button>
               </span>
             </header>
@@ -539,7 +539,7 @@ export default function Login() {
               <button
                 type="button"
                 className="login-input__eye"
-                aria-label={showPasscode ? 'Hide passcode' : 'Show passcode'}
+                aria-label={showPasscode ? t('login.hidePasscode') : t('login.showPasscode')}
                 onClick={() => setShowPasscode((v) => !v)}
               >
                 {showPasscode ? <EyeOffIcon /> : <EyeIcon />}
@@ -558,9 +558,7 @@ export default function Login() {
               <span className="login-check__box" aria-hidden>
                 <CheckIcon />
               </span>
-              <span className="login-check__label">
-                Remember this kiosk for 8 hours
-              </span>
+              <span className="login-check__label">{t('login.remember')}</span>
             </label>
 
             <button
@@ -571,7 +569,7 @@ export default function Login() {
               <span className="login-fingerprint__icon">
                 <FingerprintIcon />
               </span>
-              Use fingerprint
+              {t('login.fingerprint')}
             </button>
           </div>
 
@@ -585,16 +583,13 @@ export default function Login() {
             <span className="login-cta__play">
               <PlayIcon />
             </span>
-            <span className="login-cta__label">Start session</span>
+            <span className="login-cta__label">{t('login.startSession')}</span>
             <span className="login-cta__arrow">
               <ArrowRightIcon />
             </span>
           </button>
 
-          <p className="login-note">
-            Your session ends automatically in 8 hours or when the device is
-            idle for 2 minutes
-          </p>
+          <p className="login-note">{t('login.sessionNote')}</p>
 
           {/* Kiosk info */}
           <section className="login-kiosk">
@@ -602,11 +597,11 @@ export default function Login() {
               <DeviceIcon />
             </span>
             <div className="login-kiosk__body">
-              <p className="login-kiosk__eyebrow">THIS KIOSK</p>
-              <p className="login-kiosk__title">LKST202 · HSR Layout, Bengaluru</p>
+              <p className="login-kiosk__eyebrow">{t('login.thisKiosk')}</p>
+              <p className="login-kiosk__title">{t('login.kioskLocation')}</p>
               <p className="login-kiosk__meta">
                 <span>
-                  Device <strong>{deviceId}</strong>
+                  {t('common.device')} <strong>{deviceId}</strong>
                 </span>
                 <span className="login-kiosk__divider" aria-hidden>
                   |
@@ -623,20 +618,18 @@ export default function Login() {
                 <span className="login-kiosk__tag-icon">
                   <ShieldCheckIcon />
                 </span>
-                PCI-DSS ready
+                {t('login.pciReady')}
               </span>
               <span className="login-kiosk__tag login-kiosk__tag--yellow">
                 <span className="login-kiosk__tag-icon">
                   <ClockIcon />
                 </span>
-                Up {uptimeLabel}
+                {t('login.up', { uptime: uptimeLabel })}
               </span>
             </div>
           </section>
 
-          <footer className="login-foot">
-            © Lenskart · associate console · support ext. 5410
-          </footer>
+          <footer className="login-foot">{t('login.footer')}</footer>
         </div>
       </IonContent>
     </IonPage>

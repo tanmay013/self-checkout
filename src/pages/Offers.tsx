@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Autoplay, Pagination } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
+import { useTranslation } from '../i18n/useTranslation';
 import { getOffers } from '../services/productService';
 import { useCartStore } from '../store/useCartStore';
 import { useStoreSessionStore } from '../store/useStoreSessionStore';
@@ -246,6 +247,7 @@ function PedestalScene() {
 
 export default function Offers() {
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const [offers, setOffers] = useState<Offer[] | null>(null);
   const logout = useStoreSessionStore((s) => s.logout);
   const storeName = useStoreSessionStore((s) => s.storeName);
@@ -275,14 +277,14 @@ export default function Offers() {
   const handleLogout: React.MouseEventHandler<HTMLButtonElement> = (e) => {
     e.stopPropagation();
     presentAlert({
-      header: 'End associate session?',
+      header: t('offers.endSessionHeader'),
       message: storeName
-        ? `You are about to sign out of ${storeName}. Any items in the cart will be cleared.`
-        : 'You are about to sign out of this kiosk. Any items in the cart will be cleared.',
+        ? t('offers.endSessionMsgWithStore', { store: storeName })
+        : t('offers.endSessionMsg'),
       buttons: [
-        { text: 'Cancel', role: 'cancel' },
+        { text: t('common.cancel'), role: 'cancel' },
         {
-          text: 'Sign out',
+          text: t('offers.signOut'),
           role: 'destructive',
           handler: () => {
             clearCart();
@@ -305,7 +307,7 @@ export default function Offers() {
           className="offers-page__frame"
           role="button"
           tabIndex={0}
-          aria-label="Touch anywhere to order"
+          aria-label={t('offers.touchAria')}
           onClick={goHome}
           onKeyDown={handleFrameKey}
         >
@@ -327,7 +329,7 @@ export default function Offers() {
               className="offers-page__pill offers-page__pill--btn"
               onClick={handleLogout}
               onKeyDown={handleLogoutKey}
-              aria-label="End associate session and log out"
+              aria-label={t('offers.logoutAria')}
             >
               <span className="offers-page__pill-icon" aria-hidden>
                 <svg viewBox="0 0 24 24">
@@ -356,7 +358,7 @@ export default function Offers() {
                   />
                 </svg>
               </span>
-              <span>Logout</span>
+              <span>{t('offers.logout')}</span>
             </button>
           </header>
 
@@ -374,9 +376,7 @@ export default function Offers() {
                 {offers.map((o) => (
                   <SwiperSlide key={o.id}>
                     <div className="offers-headline">
-                      <div className="offers-headline__eyebrow">
-                        NEW ARRIVALS · SUMMER '26
-                      </div>
+                      <div className="offers-headline__eyebrow">{t('offers.newArrivals')}</div>
                       <h1 className="offers-headline__title">{o.title}</h1>
                       <p className="offers-headline__sub">{o.subtitle}</p>
                     </div>
@@ -385,7 +385,7 @@ export default function Offers() {
               </Swiper>
             ) : (
               <div className="offers-headline offers-headline--placeholder">
-                <div className="offers-headline__eyebrow">NEW ARRIVALS · SUMMER '26</div>
+                <div className="offers-headline__eyebrow">{t('offers.newArrivals')}</div>
               </div>
             )}
           </section>
@@ -430,9 +430,9 @@ export default function Offers() {
             </div>
 
             <div className="offers-tap__text">
-              <p className="offers-tap__title">Touch anywhere to order</p>
+              <p className="offers-tap__title">{t('offers.touchTitle')}</p>
               <p className="offers-tap__sub">
-                TAP THE SCREEN TO CONTINUE
+                {t('offers.tapContinue')}
                 <svg className="offers-tap__arrow" viewBox="0 0 16 16" aria-hidden>
                   <path
                     d="M 4 6 L 8 10 L 12 6"

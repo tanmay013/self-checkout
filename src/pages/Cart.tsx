@@ -9,6 +9,7 @@ import {
 import { useMemo, useState, type ReactElement } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { AppHeader } from '../components/AppHeader';
+import { useTranslation } from '../i18n/useTranslation';
 import { EmptyState } from '../components/EmptyState';
 import { getUnitBreakdown, useCartStore } from '../store/useCartStore';
 import { useCustomerSignInStore } from '../store/useCustomerSignInStore';
@@ -229,9 +230,13 @@ const TOTAL_STEPS = 4;
 const ACTIVE_STEP = 4;
 
 function StepIndicator() {
+  const { t } = useTranslation();
   const steps = Array.from({ length: TOTAL_STEPS }, (_, i) => i + 1);
   return (
-    <div className="ct-steps" aria-label={`Step ${ACTIVE_STEP} of ${TOTAL_STEPS}`}>
+    <div
+      className="ct-steps"
+      aria-label={t('cart.stepAria', { active: ACTIVE_STEP, total: TOTAL_STEPS })}
+    >
       {steps.map((n) => {
         const isDone = n < ACTIVE_STEP;
         const isActive = n === ACTIVE_STEP;
@@ -257,6 +262,7 @@ interface CartLineCardProps {
 
 function CartLineCard({ item }: CartLineCardProps) {
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const updateQty = useCartStore((s) => s.updateQty);
   const removeItem = useCartStore((s) => s.removeItem);
   const [present] = useIonToast();
@@ -272,11 +278,11 @@ function CartLineCard({ item }: CartLineCardProps) {
       <button
         type="button"
         className="ct-line__remove"
-        aria-label="Remove from cart"
+        aria-label={t('cart.removeAria')}
         onClick={() => {
           removeItem(item.id);
           present({
-            message: 'Removed from cart',
+            message: t('cart.removedToast'),
             duration: 2000,
             position: 'bottom',
             color: 'dark',
@@ -307,10 +313,11 @@ function CartLineCard({ item }: CartLineCardProps) {
           <h3 className="ct-line__name">{item.product.name}</h3>
           {modelHint ? (
             <p className="ct-line__model">
-              {`Model ${item.product.id}${item.product.color ? ` · ${item.product.color}` : ''}`}
+              {t('cart.model', { id: item.product.id })}
+              {item.product.color ? ` · ${item.product.color}` : ''}
             </p>
           ) : (
-            <p className="ct-line__model">{`Model ${item.product.id}`}</p>
+            <p className="ct-line__model">{t('cart.model', { id: item.product.id })}</p>
           )}
 
           <div className="ct-line__pills">
@@ -321,13 +328,13 @@ function CartLineCard({ item }: CartLineCardProps) {
             {item.lens.antiGlare ? (
               <span className="ct-pill ct-pill--addon">
                 <AntiGlarePillIcon />
-                Anti-glare
+                {t('cart.antiGlare')}
               </span>
             ) : null}
             {item.lens.scratchResistant ? (
               <span className="ct-pill ct-pill--addon">
                 <AntiGlarePillIcon />
-                Scratch-resistant
+                {t('cart.scratchResistant')}
               </span>
             ) : null}
             <button
@@ -338,7 +345,7 @@ function CartLineCard({ item }: CartLineCardProps) {
               }
             >
               <EditIcon />
-              Edit lens
+              {t('cart.editLens')}
             </button>
           </div>
         </div>
@@ -352,12 +359,12 @@ function CartLineCard({ item }: CartLineCardProps) {
       </div>
 
       <div className="ct-line__qtyrow">
-        <span className="ct-line__qtylabel">QUANTITY</span>
-        <div className="ct-stepper" role="group" aria-label="Quantity">
+        <span className="ct-line__qtylabel">{t('cart.quantity')}</span>
+        <div className="ct-stepper" role="group" aria-label={t('cart.quantity')}>
           <button
             type="button"
             className="ct-stepper__btn"
-            aria-label="Decrease quantity"
+            aria-label={t('cart.decQtyAria')}
             onClick={() => updateQty(item.id, item.qty - 1)}
             disabled={item.qty <= 1}
           >
@@ -367,7 +374,7 @@ function CartLineCard({ item }: CartLineCardProps) {
           <button
             type="button"
             className="ct-stepper__btn ct-stepper__btn--plus"
-            aria-label="Increase quantity"
+            aria-label={t('cart.incQtyAria')}
             onClick={() => updateQty(item.id, item.qty + 1)}
           >
             <PlusIcon />
@@ -388,26 +395,11 @@ interface DeliveryOption {
   comingSoon?: boolean;
 }
 
-const DELIVERY_OPTIONS: DeliveryOption[] = [
-  {
-    id: 'pickup',
-    icon: <TruckIcon />,
-    title: 'Store pickup · today',
-    subtitle: 'Ready in 30 min · free',
-  },
-  {
-    id: 'home',
-    icon: <BoxIcon />,
-    title: 'Home delivery · 5–7 days',
-    subtitle: 'Free above ₹999',
-    comingSoon: true,
-  },
-];
-
 /* ---------------- Page ---------------- */
 
 export default function Cart() {
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const isCustomerSignedIn = useCustomerSignInStore((s) => s.isSignedIn);
   const items = useCartStore((s) => s.items);
   const subtotal = useCartStore((s) => s.getSubtotal());
@@ -420,6 +412,25 @@ export default function Cart() {
   const [isScrolled, setIsScrolled] = useState(false);
 
   const hasItems = items.length > 0;
+
+  const deliveryOptions = useMemo<DeliveryOption[]>(
+    () => [
+      {
+        id: 'pickup',
+        icon: <TruckIcon />,
+        title: t('cart.deliveryPickupTitle'),
+        subtitle: t('cart.deliveryPickupSub'),
+      },
+      {
+        id: 'home',
+        icon: <BoxIcon />,
+        title: t('cart.deliveryHomeTitle'),
+        subtitle: t('cart.deliveryHomeSub'),
+        comingSoon: true,
+      },
+    ],
+    [t]
+  );
 
   useIonViewDidEnter(() => {
     void useCustomerSignInStore.persist.rehydrate();
@@ -472,10 +483,10 @@ export default function Cart() {
     const anyAntiGlare = items.some((i) => i.lens.antiGlare);
     const anyScratch = items.some((i) => i.lens.scratchResistant);
     const labels: string[] = [];
-    if (anyAntiGlare) labels.push('Anti-glare');
-    if (anyScratch) labels.push('Scratch-resistant');
+    if (anyAntiGlare) labels.push(t('cart.antiGlare'));
+    if (anyScratch) labels.push(t('cart.scratchResistant'));
     return labels.length ? labels.join(' + ') : null;
-  }, [items]);
+  }, [items, t]);
 
   const applyCoupon = () => {
     const code = coupon.trim().toUpperCase();
@@ -483,7 +494,7 @@ export default function Cart() {
     if (code === 'SINGLE') {
       setCouponApplied(true);
       present({
-        message: 'Coupon applied · ₹200 off',
+        message: t('cart.couponAppliedToast'),
         duration: 2000,
         position: 'bottom',
         color: 'dark',
@@ -491,7 +502,7 @@ export default function Cart() {
     } else {
       setCouponApplied(false);
       present({
-        message: 'Invalid coupon code',
+        message: t('cart.couponInvalidToast'),
         duration: 2000,
         position: 'bottom',
         color: 'danger',
@@ -502,7 +513,7 @@ export default function Cart() {
   return (
     <IonPage className={`ct-ionpage${isScrolled ? ' is-scrolled' : ''}`}>
       <AppHeader
-        title="Cart"
+        title={t('cart.title')}
         defaultHref="/home"
         endSlot={<StepIndicator />}
       />
@@ -519,19 +530,21 @@ export default function Cart() {
         {!hasItems ? (
           <div className="ct-empty-wrap">
             <EmptyState
-              title="Your cart is empty"
-              description="Add frames from scan, ID entry, or recommendations."
-              actionLabel="Browse Frames"
+              title={t('cart.emptyTitle')}
+              description={t('cart.emptyDesc')}
+              actionLabel={t('cart.browseFrames')}
               onAction={() => navigate('/frames')}
             />
           </div>
         ) : (
           <div className="ct-body">
             <section className="ct-intro">
-              <p className="ct-intro__eyebrow">STEP 4 · REVIEW &amp; CHECKOUT</p>
-              <h1 className="ct-intro__title">Your cart</h1>
+              <p className="ct-intro__eyebrow">{t('cart.stepEyebrow')}</p>
+              <h1 className="ct-intro__title">{t('cart.introTitle')}</h1>
               <p className="ct-intro__sub">
-                {totals.pairs} {totals.pairs === 1 ? 'item' : 'items'} · ready to check out
+                {totals.pairs === 1
+                  ? t('cart.introSub_one', { count: totals.pairs })
+                  : t('cart.introSub_other', { count: totals.pairs })}
               </p>
               <span className="ct-intro__underline" aria-hidden />
             </section>
@@ -552,13 +565,11 @@ export default function Cart() {
                 <HardCaseIcon />
               </span>
               <span className="ct-upsell__body">
-                <span className="ct-upsell__title">Hard case + cleaning kit</span>
-                <span className="ct-upsell__desc">
-                  Protects your frame · ₹299 (save ₹100 when added)
-                </span>
+                <span className="ct-upsell__title">{t('cart.hardCaseTitle')}</span>
+                <span className="ct-upsell__desc">{t('cart.hardCaseDesc')}</span>
               </span>
               <span className="ct-upsell__cta">
-                {hardCaseAdded ? 'ADDED' : 'ADD'}
+                {hardCaseAdded ? t('cart.added') : t('cart.add')}
               </span>
             </button>
 
@@ -568,12 +579,12 @@ export default function Cart() {
                 <CouponXIcon />
               </span>
               <div className="ct-coupon__body">
-                <span className="ct-coupon__title">Apply coupon</span>
+                <span className="ct-coupon__title">{t('cart.applyCoupon')}</span>
                 <label className="ct-coupon__field">
                   <input
                     className="ct-coupon__input"
                     type="text"
-                    placeholder="Try SINGLE for flat ₹200 off"
+                    placeholder={t('cart.couponPlaceholder')}
                     value={coupon}
                     onChange={(e) => {
                       setCoupon(e.target.value);
@@ -590,58 +601,58 @@ export default function Cart() {
                 onClick={applyCoupon}
                 disabled={!coupon.trim() || couponApplied}
               >
-                {couponApplied ? 'APPLIED' : 'APPLY'}
+                {couponApplied ? t('cart.applied') : t('cart.apply')}
               </button>
             </div>
 
             {/* Order summary */}
             <section className="ct-summary">
               <header className="ct-summary__head">
-                <h2 className="ct-summary__title">Order summary</h2>
+                <h2 className="ct-summary__title">{t('cart.orderSummary')}</h2>
                 <span className="ct-summary__pairs">
-                  {totals.pairs} {totals.pairs === 1 ? 'PAIR' : 'PAIRS'}
+                  {totals.pairs} {totals.pairs === 1 ? t('cart.pair') : t('cart.pairs')}
                 </span>
               </header>
               <div className="ct-summary__rule" aria-hidden />
               <div className="ct-summary__rows">
                 <div className="ct-summary__row">
-                  <span>Frame subtotal</span>
+                  <span>{t('cart.frameSubtotal')}</span>
                   <span>{formatCurrency(totals.frameSubtotal)}</span>
                 </div>
                 {totals.lensSubtotal > 0 ? (
                   <div className="ct-summary__row">
-                    <span>Lens type</span>
+                    <span>{t('cart.lensType')}</span>
                     <span>+ {formatCurrency(totals.lensSubtotal)}</span>
                   </div>
                 ) : null}
                 {activeAddonLabel ? (
                   <div className="ct-summary__row">
-                    <span>{activeAddonLabel} add-on</span>
+                    <span>{t('cart.addonRow', { label: activeAddonLabel })}</span>
                     <span>+ {formatCurrency(totals.addonSubtotal)}</span>
                   </div>
                 ) : null}
                 {hardCaseAdded ? (
                   <div className="ct-summary__row">
-                    <span>Hard case + cleaning kit</span>
+                    <span>{t('cart.hardCaseTitle')}</span>
                     <span>+ {formatCurrency(totals.hardCaseAmount)}</span>
                   </div>
                 ) : null}
                 <div className="ct-summary__row ct-summary__row--discount">
-                  <span>Discount</span>
+                  <span>{t('cart.discount')}</span>
                   <span>− {formatCurrency(totals.couponDiscount)}</span>
                 </div>
                 <div className="ct-summary__row">
-                  <span>GST (18%)</span>
+                  <span>{t('cart.gst')}</span>
                   <span>{formatCurrency(totals.gst)}</span>
                 </div>
               </div>
               <div className="ct-summary__rule ct-summary__rule--dashed" aria-hidden />
               <div className="ct-summary__total">
-                <span className="ct-summary__totallabel">Total payable</span>
+                <span className="ct-summary__totallabel">{t('cart.totalPayable')}</span>
                 <span className="ct-summary__totalmeta">
                   {totals.totalSavings > 0 ? (
                     <span className="ct-summary__save">
-                      You save {formatCurrency(totals.totalSavings)}
+                      {t('cart.youSave', { amount: formatCurrency(totals.totalSavings) })}
                     </span>
                   ) : null}
                   <span className="ct-summary__totalval">
@@ -653,7 +664,7 @@ export default function Cart() {
 
             {/* Delivery options */}
             <section className="ct-delivery">
-              {DELIVERY_OPTIONS.map((opt) => {
+              {deliveryOptions.map((opt) => {
                 const isActive = !opt.comingSoon && delivery === opt.id;
                 const cls =
                   'ct-delivery__card' +
@@ -676,7 +687,7 @@ export default function Cart() {
                       <span className="ct-delivery__sub">{opt.subtitle}</span>
                     </span>
                     {opt.comingSoon ? (
-                      <span className="ct-delivery__soon">Coming Soon</span>
+                      <span className="ct-delivery__soon">{t('cart.comingSoon')}</span>
                     ) : null}
                   </button>
                 );
@@ -691,14 +702,14 @@ export default function Cart() {
           <IonToolbar className="ct-footer">
             <div className="ct-footer__inner">
               <div className="ct-footer__price">
-                <span className="ct-footer__label">TOTAL · INCL. TAXES</span>
+                <span className="ct-footer__label">{t('cart.footerTotal')}</span>
                 <div className="ct-footer__priceRow">
                   <span className="ct-footer__amount">
                     {formatCurrency(totals.total)}
                   </span>
                   {totals.totalSavings > 0 ? (
                     <span className="ct-footer__save">
-                      Saved {formatCurrency(totals.totalSavings)}
+                      {t('cart.saved', { amount: formatCurrency(totals.totalSavings) })}
                     </span>
                   ) : null}
                 </div>
@@ -712,7 +723,7 @@ export default function Cart() {
                 <span className="ct-footer__cta-pay">
                   <PaymentIcon />
                 </span>
-                Proceed to pay
+                {t('cart.proceedPay')}
                 <span className="ct-footer__cta-chev">
                   <ChevronRightIcon />
                 </span>

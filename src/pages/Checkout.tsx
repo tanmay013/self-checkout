@@ -16,6 +16,8 @@ import {
 import { useMemo, useState, type ReactElement } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { AppHeader } from '../components/AppHeader';
+import type { MessageKey } from '../i18n/messages';
+import { useTranslation } from '../i18n/useTranslation';
 import { createOrder } from '../services/orderService';
 import {
   createRazorpayOrder,
@@ -238,37 +240,41 @@ interface PaymentOption {
   brands: { label: string; cls: string }[];
 }
 
-const PAYMENT_OPTIONS: PaymentOption[] = [
-  {
-    id: 'upi',
-    title: 'UPI',
-    subtitle: 'GPay · PhonePe · Paytm · BHIM',
-    icon: <UpiMarkIcon />,
-    brands: [
-      { label: 'GPay', cls: 'ck-brand--gpay' },
-      { label: 'PhonePe', cls: 'ck-brand--phonepe' },
-      { label: 'Paytm', cls: 'ck-brand--paytm' },
-    ],
-  },
-  {
-    id: 'card',
-    title: 'Card',
-    subtitle: 'Visa · Mastercard · RuPay · Amex',
-    icon: <CardIcon />,
-    brands: [
-      { label: 'VISA', cls: 'ck-brand--visa' },
-      { label: 'MC', cls: 'ck-brand--mc' },
-      { label: 'RUPAY', cls: 'ck-brand--rupay' },
-    ],
-  },
-  {
-    id: 'cash',
-    title: 'Cash at counter',
-    subtitle: 'Pay at the billing desk · associate will assist',
-    icon: <RupeeCoinIcon />,
-    brands: [],
-  },
-];
+function paymentOptionsForLocale(
+  t: (key: MessageKey, params?: Record<string, string | number>) => string
+): PaymentOption[] {
+  return [
+    {
+      id: 'upi',
+      title: t('checkout.paymentUpi'),
+      subtitle: t('checkout.paymentUpiSub'),
+      icon: <UpiMarkIcon />,
+      brands: [
+        { label: 'GPay', cls: 'ck-brand--gpay' },
+        { label: 'PhonePe', cls: 'ck-brand--phonepe' },
+        { label: 'Paytm', cls: 'ck-brand--paytm' },
+      ],
+    },
+    {
+      id: 'card',
+      title: t('checkout.paymentCard'),
+      subtitle: t('checkout.paymentCardSub'),
+      icon: <CardIcon />,
+      brands: [
+        { label: 'VISA', cls: 'ck-brand--visa' },
+        { label: 'MC', cls: 'ck-brand--mc' },
+        { label: 'RUPAY', cls: 'ck-brand--rupay' },
+      ],
+    },
+    {
+      id: 'cash',
+      title: t('checkout.paymentCash'),
+      subtitle: t('checkout.paymentCashSub'),
+      icon: <RupeeCoinIcon />,
+      brands: [],
+    },
+  ];
+}
 
 /* ---------------- Store pickup (kiosk default) ---------------- */
 
@@ -286,6 +292,7 @@ const PICKUP_ORDER_REF = 'LK-8741';
 
 export default function Checkout() {
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const items = useCartStore((s) => s.items);
   const subtotal = useCartStore((s) => s.getSubtotal());
   const discount = useCartStore((s) => s.getDiscount());
@@ -300,6 +307,8 @@ export default function Checkout() {
     'scan'
   );
   const mobileDigits = useCustomerSignInStore((s) => s.mobileDigits);
+
+  const paymentOptions = useMemo(() => paymentOptionsForLocale(t), [t]);
 
   const canPay = items.length > 0;
   const razorpayLive = isRazorpayConfigured();
@@ -348,7 +357,7 @@ export default function Checkout() {
 
   const payWithRazorpay = async () => {
     let razorpayCheckoutSucceeded = false;
-    await presentLoading({ message: 'Preparing Razorpay…', duration: 0 });
+    await presentLoading({ message: t('checkout.razorpayPrep'), duration: 0 });
     try {
       const keyId = (import.meta.env.VITE_RAZORPAY_KEY_ID ?? '').trim();
       const amountPaise = inrToPaise(total);
@@ -371,8 +380,7 @@ export default function Checkout() {
       await dismissLoading().catch(() => undefined);
       if (razorpayCheckoutSucceeded) {
         present({
-          message:
-            'Payment may have succeeded · order could not be confirmed. Please speak to staff.',
+          message: t('checkout.paymentStaff'),
           duration: 4200,
           position: 'bottom',
           color: 'danger',
@@ -383,8 +391,8 @@ export default function Checkout() {
       present({
         message:
           detail === 'Razorpay checkout dismissed'
-            ? 'Payment cancelled · no charge was made'
-            : `Payment failed · ${detail}`,
+            ? t('checkout.paymentCancelled')
+            : `${t('checkout.paymentFailedPrefix')} ${detail}`,
         duration: 3800,
         position: 'bottom',
         color: 'danger',
@@ -394,12 +402,12 @@ export default function Checkout() {
 
   const pay = async () => {
     if (payment === 'cash') {
-      await presentLoading({ message: 'Processing payment…', duration: 0 });
+      await presentLoading({ message: t('checkout.processing'), duration: 0 });
       try {
         await runMockPaymentFinalize();
       } catch {
         present({
-          message: 'Payment failed · please try again',
+          message: t('checkout.payFail'),
           duration: 2400,
           position: 'bottom',
           color: 'danger',
@@ -421,7 +429,7 @@ export default function Checkout() {
         await payWithRazorpay();
       } catch {
         present({
-          message: 'Payment failed · please try again',
+          message: t('checkout.payFail'),
           duration: 2400,
           position: 'bottom',
           color: 'danger',
@@ -430,12 +438,12 @@ export default function Checkout() {
       return;
     }
 
-    await presentLoading({ message: 'Processing payment…', duration: 0 });
+    await presentLoading({ message: t('checkout.processing'), duration: 0 });
     try {
       await runMockPaymentFinalize();
     } catch {
       present({
-        message: 'Payment failed · please try again',
+        message: t('checkout.payFail'),
         duration: 2400,
         position: 'bottom',
         color: 'danger',
@@ -454,7 +462,7 @@ export default function Checkout() {
     } catch {
       setUpiModalStep('scan');
       present({
-        message: 'Payment failed · please try again',
+        message: t('checkout.payFail'),
         duration: 2400,
         position: 'bottom',
         color: 'danger',
@@ -470,14 +478,14 @@ export default function Checkout() {
   return (
     <IonPage className={`ck-ionpage${isScrolled ? ' is-scrolled' : ''}`}>
       <AppHeader
-        title="Checkout"
+        title={t('checkout.title')}
         defaultHref="/cart"
         endSlot={
           <span className="ck-secure-chip" aria-hidden>
             <span className="ck-secure-chip__icon">
               <ShieldCheckIcon />
             </span>
-            Secure checkout
+            {t('checkout.secureChip')}
           </span>
         }
       />
@@ -493,12 +501,10 @@ export default function Checkout() {
       >
         <div className="ck-body">
           <section className="ck-intro">
-            <p className="ck-intro__eyebrow">FINAL STEP · PAYMENT</p>
-            <h1 className="ck-intro__title">Confirm &amp; pay</h1>
+            <p className="ck-intro__eyebrow">{t('checkout.introEyebrow')}</p>
+            <h1 className="ck-intro__title">{t('checkout.introTitle')}</h1>
             <p className="ck-intro__sub">
-              {razorpayLive
-                ? 'Secured by Razorpay for UPI & card · order completes only after a successful payment'
-                : 'Demo checkout · configure Razorpay in .env for live test payments'}
+              {razorpayLive ? t('checkout.introSubRazorpay') : t('checkout.introSubDemo')}
             </p>
             <span className="ck-intro__underline" aria-hidden />
           </section>
@@ -506,8 +512,10 @@ export default function Checkout() {
           {/* ----- Order summary ----- */}
           <section className="ck-summary">
             <header className="ck-summary__head">
-              <h2 className="ck-summary__title">Order summary</h2>
-              <span className="ck-summary__ref">ORDER #{PICKUP_ORDER_REF}</span>
+              <h2 className="ck-summary__title">{t('checkout.orderSummary')}</h2>
+              <span className="ck-summary__ref">
+                {t('checkout.orderRef', { ref: PICKUP_ORDER_REF })}
+              </span>
             </header>
 
             {primaryLine ? (
@@ -531,14 +539,14 @@ export default function Checkout() {
                       {visionLabel(primaryLine.lens.visionType)}
                     </span>
                     <span className="ck-pill ck-pill--qty">
-                      Qty {primaryLine.qty}
+                      {t('checkout.qtyPill', { n: primaryLine.qty })}
                     </span>
                     {primaryLine.lens.antiGlare ? (
-                      <span className="ck-pill ck-pill--addon">Anti-glare</span>
+                      <span className="ck-pill ck-pill--addon">{t('cart.antiGlare')}</span>
                     ) : null}
                     {additionalCount > 0 ? (
                       <span className="ck-pill ck-pill--more">
-                        +{additionalCount} more
+                        {t('checkout.morePill', { n: additionalCount })}
                       </span>
                     ) : null}
                   </div>
@@ -550,21 +558,21 @@ export default function Checkout() {
 
             <div className="ck-summary__rows">
               <div className="ck-summary__row">
-                <span>Subtotal</span>
+                <span>{t('checkout.subtotal')}</span>
                 <span>{formatCurrency(summary.subtotal)}</span>
               </div>
               <div className="ck-summary__row ck-summary__row--discount">
-                <span>Discount</span>
+                <span>{t('checkout.discount')}</span>
                 <span>− {formatCurrency(summary.discount)}</span>
               </div>
               <div className="ck-summary__row">
-                <span>GST (18%)</span>
+                <span>{t('checkout.gst')}</span>
                 <span>{formatCurrency(summary.gst)}</span>
               </div>
             </div>
 
             <div className="ck-summary__total">
-              <span>Total payable</span>
+              <span>{t('checkout.totalPayable')}</span>
               <span className="ck-summary__totalval">
                 {formatCurrency(summary.total)}
               </span>
@@ -579,33 +587,30 @@ export default function Checkout() {
               </div>
               <div className="ck-pickup__body">
                 <div className="ck-pickup__headrow">
-                  <h2 className="ck-pickup__title">Pickup method</h2>
+                  <h2 className="ck-pickup__title">{t('checkout.pickupTitle')}</h2>
                   <button
                     type="button"
                     className="ck-pickup__change"
                     onClick={() =>
                       present({
-                        message:
-                          'Home delivery is coming soon · defaulting to store pickup',
+                        message: t('checkout.pickupToast'),
                         duration: 2200,
                         position: 'bottom',
                         color: 'dark',
                       })
                     }
                   >
-                    Change
+                    {t('checkout.pickupChange')}
                   </button>
                 </div>
-                <p className="ck-pickup__eyebrow">STORE PICKUP · INSTANT</p>
-                <p className="ck-pickup__store">Lenskart Store · LK001, HSR Layout</p>
-                <p className="ck-pickup__note">
-                  Ready at the counter in under 5 min · no shipping fee
-                </p>
+                <p className="ck-pickup__eyebrow">{t('checkout.pickupEyebrow')}</p>
+                <p className="ck-pickup__store">{t('checkout.pickupStore')}</p>
+                <p className="ck-pickup__note">{t('checkout.pickupNote')}</p>
               </div>
               <div className="ck-pickup__live" aria-hidden>
                 <span className="ck-pickup__livedot" />
-                <span className="ck-pickup__livemain">Live</span>
-                <span className="ck-pickup__livecounter">Counter 3</span>
+                <span className="ck-pickup__livemain">{t('checkout.live')}</span>
+                <span className="ck-pickup__livecounter">{t('checkout.counter')}</span>
               </div>
             </div>
           </section>
@@ -613,12 +618,12 @@ export default function Checkout() {
           {/* ----- Payment method ----- */}
           <section className="ck-payment">
             <header className="ck-payment__head">
-              <h2 className="ck-payment__title">Payment method</h2>
-              <span className="ck-payment__hint">Pick one</span>
+              <h2 className="ck-payment__title">{t('checkout.paymentTitle')}</h2>
+              <span className="ck-payment__hint">{t('checkout.paymentHint')}</span>
             </header>
 
             <div className="ck-stack">
-              {PAYMENT_OPTIONS.map((opt) => {
+              {paymentOptions.map((opt) => {
                 const isActive = payment === opt.id;
                 return (
                   <button
@@ -655,9 +660,7 @@ export default function Checkout() {
 
             <p className="ck-mock">
               <em>
-                {razorpayLive
-                  ? 'Razorpay for UPI & card · cash still uses demo checkout on this kiosk'
-                  : 'Demo payment — no charges until Razorpay keys are configured'}
+                {razorpayLive ? t('checkout.mockHintRazorpay') : t('checkout.mockHintDemo')}
               </em>
             </p>
           </section>
@@ -668,12 +671,12 @@ export default function Checkout() {
         <IonToolbar className="ck-footer">
           <div className="ck-footer__inner">
             <div className="ck-footer__price">
-              <span className="ck-footer__label">TOTAL PAYABLE</span>
+              <span className="ck-footer__label">{t('checkout.footerTotal')}</span>
               <div className="ck-footer__priceRow">
                 <span className="ck-footer__amount">
                   {formatCurrency(summary.total)}
                 </span>
-                <span className="ck-footer__incl">Incl. all taxes</span>
+                <span className="ck-footer__incl">{t('checkout.footerIncl')}</span>
               </div>
             </div>
             <button
@@ -685,7 +688,7 @@ export default function Checkout() {
               <span className="ck-footer__cta-lock">
                 <LockIcon />
               </span>
-              Pay now
+              {t('checkout.payNow')}
               <span className="ck-footer__cta-chev">
                 <ChevronRightIcon />
               </span>
@@ -702,7 +705,7 @@ export default function Checkout() {
       >
         <IonHeader className="ion-no-border ck-upi-modal__ionhead">
           <IonToolbar className="ck-upi-modal__toolbar">
-            <IonTitle className="ck-upi-modal__title">Pay with UPI</IonTitle>
+            <IonTitle className="ck-upi-modal__title">{t('checkout.upiTitle')}</IonTitle>
             <IonButtons slot="end">
               <IonButton
                 fill="clear"
@@ -710,7 +713,7 @@ export default function Checkout() {
                 onClick={() => setUpiModalOpen(false)}
                 disabled={upiModalStep === 'processing'}
               >
-                Close
+                {t('common.close')}
               </IonButton>
             </IonButtons>
           </IonToolbar>
@@ -719,16 +722,13 @@ export default function Checkout() {
           <div className="ck-upi-modal">
             {upiModalStep === 'scan' ? (
               <>
-                <p className="ck-upi-modal__eyebrow">SCAN &amp; PAY</p>
-                <p className="ck-upi-modal__lead">
-                  Scan this code with any UPI app — this is a mock QR for the
-                  kiosk demo.
-                </p>
+                <p className="ck-upi-modal__eyebrow">{t('checkout.upiScanEyebrow')}</p>
+                <p className="ck-upi-modal__lead">{t('checkout.upiScanLead')}</p>
                 <div className="ck-upi-modal__qrwrap">
                   <DummyUpiQr />
                 </div>
                 <p className="ck-upi-modal__amt">
-                  <span>Amount</span>
+                  <span>{t('checkout.upiAmount')}</span>
                   <strong>{formatCurrency(summary.total)}</strong>
                 </p>
                 <button
@@ -736,7 +736,7 @@ export default function Checkout() {
                   className="ck-upi-modal__cta btn-press"
                   onClick={() => void completeUpiFromModal()}
                 >
-                  Mark as complete
+                  {t('checkout.upiMarkComplete')}
                   <span className="ck-footer__cta-chev" aria-hidden>
                     <ChevronRightIcon />
                   </span>
@@ -745,12 +745,8 @@ export default function Checkout() {
             ) : (
               <div className="ck-upi-modal__processing">
                 <IonSpinner name="crescent" className="ck-upi-modal__spinner" />
-                <p className="ck-upi-modal__processing-label">
-                  Processing payment…
-                </p>
-                <p className="ck-upi-modal__processing-sub">
-                  Please wait while we confirm your order
-                </p>
+                <p className="ck-upi-modal__processing-label">{t('checkout.upiProcessing')}</p>
+                <p className="ck-upi-modal__processing-sub">{t('checkout.upiProcessingSub')}</p>
               </div>
             )}
           </div>

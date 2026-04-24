@@ -1,6 +1,8 @@
 import { IonContent, IonFooter, IonPage, IonToolbar, useIonToast } from '@ionic/react';
 import { useMemo } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
+import { useTranslation } from '../i18n/useTranslation';
+import type { AppLocale } from '../store/useLocaleStore';
 import { useCartStore } from '../store/useCartStore';
 import { useCustomerSignInStore } from '../store/useCustomerSignInStore';
 import { useIdleStore } from '../store/useIdleStore';
@@ -166,7 +168,7 @@ function ZigzagEdge({ position }: { position: 'top' | 'bottom' }) {
 
 /* ---------------- Mocked QR + barcode (SVG) ---------------- */
 
-function ReceiptQrIcon({ orderId }: { orderId: string }) {
+function ReceiptQrIcon({ orderId, ariaLabel }: { orderId: string; ariaLabel: string }) {
   // Deterministic pseudo-random fill based on orderId, 21x21 grid.
   const size = 21;
   let seed = 0;
@@ -190,7 +192,7 @@ function ReceiptQrIcon({ orderId }: { orderId: string }) {
     </g>
   );
   return (
-    <svg viewBox="0 0 21 21" className="su-qr" aria-label={`QR for ${orderId}`}>
+    <svg viewBox="0 0 21 21" className="su-qr" aria-label={ariaLabel}>
       <rect x="0" y="0" width="21" height="21" fill="#fffaec" />
       {cells.map(([x, y], i) => {
         const inFinder =
@@ -234,8 +236,6 @@ function ReceiptBarcode({ code }: { code: string }) {
 
 /* ---------------- Helpers ---------------- */
 
-const STORE_ADDRESS = 'KIOSK LK001 · HSR LAYOUT, BENGALURU';
-
 function brandCode(brand: string): string {
   if (!brand) return 'LK';
   const parts = brand.trim().split(/\s+/);
@@ -257,9 +257,9 @@ function formatLensLine(item: CartItem): string {
   return `+ ${bits.join(' · ')}`;
 }
 
-function formatKioskDate(d = new Date()): string {
+function formatKioskDate(d = new Date(), locale: AppLocale): string {
   const month = d
-    .toLocaleString('en-GB', { month: 'short' })
+    .toLocaleString(locale === 'hi' ? 'hi-IN' : 'en-GB', { month: 'short' })
     .toUpperCase();
   const day = String(d.getDate()).padStart(2, '0');
   const year = d.getFullYear();
@@ -280,6 +280,7 @@ const MOCK_LINE = {
 export default function Success() {
   const navigate = useNavigate();
   const location = useLocation();
+  const { t, locale } = useTranslation();
   const items = useCartStore((s) => s.items);
   const subtotal = useCartStore((s) => s.getSubtotal());
   const gst = useCartStore((s) => s.getGst());
@@ -293,7 +294,7 @@ export default function Success() {
     return sessionStorage.getItem('lastOrderId') ?? 'LK50132182';
   }, [location.state]);
 
-  const dateLine = useMemo(() => formatKioskDate(), []);
+  const dateLine = useMemo(() => formatKioskDate(new Date(), locale), [locale]);
   const upiRefTail = useMemo(() => {
     let seed = 0;
     for (const c of orderId) seed = (seed * 31 + c.charCodeAt(0)) >>> 0;
@@ -321,7 +322,7 @@ export default function Success() {
 
   const needHelp = () =>
     present({
-      message: 'A store associate will be with you shortly',
+      message: t('success.helpToast'),
       duration: 2000,
       position: 'bottom',
       color: 'dark',
@@ -334,7 +335,7 @@ export default function Success() {
           <span className="su-help__icon">
             <QuestionIcon />
           </span>
-          Need help?
+          {t('success.needHelp')}
         </button>
 
         <div className="su-body">
@@ -372,23 +373,21 @@ export default function Success() {
               </svg>
             </div>
 
-            <p className="su-hero__eyebrow">PAYMENT CONFIRMED</p>
-            <h1 className="su-hero__title">Order placed</h1>
-            <p className="su-hero__sub">
-              Your pair is being prepared · collect at Counter 3
-            </p>
+            <p className="su-hero__eyebrow">{t('success.paymentConfirmed')}</p>
+            <h1 className="su-hero__title">{t('success.orderPlaced')}</h1>
+            <p className="su-hero__sub">{t('success.heroSub')}</p>
           </section>
 
           {/* Info card */}
-          <section className="su-info" aria-label="Delivery channels">
+          <section className="su-info" aria-label={t('success.infoAria')}>
             <div className="su-info__col">
               <span className="su-info__icon">
                 <WhatsappIcon />
               </span>
               <div className="su-info__body">
-                <span className="su-info__eyebrow">QR SENT ON WHATSAPP</span>
+                <span className="su-info__eyebrow">{t('success.waEyebrow')}</span>
                 <span className="su-info__title">+91 98765 43210</span>
-                <span className="su-info__sub">Delivered · just now</span>
+                <span className="su-info__sub">{t('success.waSub')}</span>
               </div>
             </div>
             <div className="su-info__divider" aria-hidden />
@@ -397,15 +396,15 @@ export default function Success() {
                 <PrinterIcon />
               </span>
               <div className="su-info__body">
-                <span className="su-info__eyebrow">RECEIPT PRINTED</span>
-                <span className="su-info__title">Kiosk printer · below the screen</span>
-                <span className="su-info__sub">Pick it up — QR is on it</span>
+                <span className="su-info__eyebrow">{t('success.printEyebrow')}</span>
+                <span className="su-info__title">{t('success.printTitle')}</span>
+                <span className="su-info__sub">{t('success.printSub')}</span>
               </div>
             </div>
           </section>
 
           {/* Receipt stage */}
-          <section className="su-stage" aria-label="Printed receipt">
+          <section className="su-stage" aria-label={t('success.receiptAria')}>
             <div className="su-printwrap">
               <div className="su-print" aria-hidden>
                 <div className="su-print__bar" />
@@ -416,12 +415,12 @@ export default function Success() {
                   <ZigzagEdge position="top" />
                   <div className="su-receipt">
                     <h2 className="su-receipt__brand">LENSKART</h2>
-                    <p className="su-receipt__store">{STORE_ADDRESS}</p>
+                    <p className="su-receipt__store">{t('success.storeAddress')}</p>
                     <p className="su-receipt__date">{dateLine}</p>
 
                     <div className="su-receipt__rule" />
 
-                    <p className="su-receipt__label">ORDER</p>
+                    <p className="su-receipt__label">{t('success.order')}</p>
                     <p className="su-receipt__order">{orderId}</p>
 
                     <div className="su-receipt__rule" />
@@ -437,13 +436,13 @@ export default function Success() {
                             <p className="su-rline__price">
                               {formatCurrency(l.price)}
                             </p>
-                            <p className="su-rline__incl">INCL.</p>
+                            <p className="su-rline__incl">{t('success.receiptIncl')}</p>
                           </div>
                         </div>
                       ))}
                       <div className="su-rline">
                         <div className="su-rline__left">
-                          <p className="su-rline__primary">GST 18%</p>
+                          <p className="su-rline__primary">{t('success.gstLine')}</p>
                         </div>
                         <div className="su-rline__right">
                           <p className="su-rline__price">
@@ -456,26 +455,31 @@ export default function Success() {
                     <div className="su-receipt__rule" />
 
                     <div className="su-receipt__totalrow">
-                      <span className="su-receipt__totalLabel">TOTAL</span>
+                      <span className="su-receipt__totalLabel">{t('success.total')}</span>
                       <span className="su-receipt__totalValue">
                         {formatCurrency(receiptTotal)}
                       </span>
                     </div>
                     <p className="su-receipt__paid">
-                      PAID · UPI REF ****{upiRefTail}
+                      {t('success.paid', { tail: upiRefTail })}
                     </p>
 
                     <div className="su-receipt__rule" />
 
-                    <p className="su-receipt__collect">SHOW THIS AT COUNTER 3</p>
+                    <p className="su-receipt__collect">{t('success.collect')}</p>
 
                     <div className="su-receipt__qrwrap">
-                      <ReceiptQrIcon orderId={orderId} />
+                      <ReceiptQrIcon
+                        orderId={orderId}
+                        ariaLabel={t('success.receiptQrAria', { id: orderId })}
+                      />
                     </div>
 
                     <div className="su-receipt__barwrap">
                       <ReceiptBarcode code={orderId} />
-                      <p className="su-receipt__barlabel">*{orderId}*</p>
+                      <p className="su-receipt__barlabel">
+                        {t('success.barLabel', { id: orderId })}
+                      </p>
                     </div>
                   </div>
                   <ZigzagEdge position="bottom" />
@@ -493,7 +497,7 @@ export default function Success() {
               <span className="su-tear__arrow">
                 <PaperArrowIcon />
               </span>
-              Tear off the receipt from the slot below the screen
+              {t('success.tear')}
             </p>
           </section>
         </div>
@@ -503,12 +507,8 @@ export default function Success() {
         <IonToolbar className="su-footer">
           <div className="su-footer__inner">
             <div className="su-footer__text">
-              <span className="su-footer__eyebrow">
-                WHATSAPP + PRINTED RECEIPT
-              </span>
-              <span className="su-footer__title">
-                Show either at Counter 3 to collect
-              </span>
+              <span className="su-footer__eyebrow">{t('success.footerEyebrow')}</span>
+              <span className="su-footer__title">{t('success.footerTitle')}</span>
             </div>
             <button
               type="button"
@@ -518,7 +518,7 @@ export default function Success() {
               <span className="su-footer__cta-plus">
                 <PlusIcon />
               </span>
-              New session
+              {t('success.newSession')}
               <span className="su-footer__cta-chev">
                 <ChevronRightIcon />
               </span>

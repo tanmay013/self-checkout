@@ -12,6 +12,7 @@ import {
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { AppHeader } from '../components/AppHeader';
+import { useTranslation } from '../i18n/useTranslation';
 import { useUserStore } from '../store/useUserStore';
 import type { Address } from '../types';
 import { isValidPhone, isValidPincode } from '../utils/validators';
@@ -19,6 +20,7 @@ import './Address.css';
 
 export default function Address() {
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const existing = useUserStore((s) => s.address);
   const setAddress = useUserStore((s) => s.setAddress);
   const [present] = useIonToast();
@@ -31,12 +33,12 @@ export default function Address() {
 
   const save = () => {
     if (!name.trim()) {
-      present({ message: 'Enter name', duration: 2000, position: 'bottom', color: 'danger' });
+      present({ message: t('address.errName'), duration: 2000, position: 'bottom', color: 'danger' });
       return;
     }
     if (!isValidPhone(phone)) {
       present({
-        message: 'Phone must be 10 digits',
+        message: t('address.errPhone'),
         duration: 2000,
         position: 'bottom',
         color: 'danger',
@@ -44,16 +46,16 @@ export default function Address() {
       return;
     }
     if (!line1.trim()) {
-      present({ message: 'Enter address', duration: 2000, position: 'bottom', color: 'danger' });
+      present({ message: t('address.errLine'), duration: 2000, position: 'bottom', color: 'danger' });
       return;
     }
     if (!city.trim()) {
-      present({ message: 'Enter city', duration: 2000, position: 'bottom', color: 'danger' });
+      present({ message: t('address.errCity'), duration: 2000, position: 'bottom', color: 'danger' });
       return;
     }
     if (!isValidPincode(pincode)) {
       present({
-        message: 'Pincode must be 6 digits',
+        message: t('address.errPin'),
         duration: 2000,
         position: 'bottom',
         color: 'danger',
@@ -70,7 +72,7 @@ export default function Address() {
     };
     setAddress(next);
     present({
-      message: 'Address saved',
+      message: t('address.saved'),
       duration: 2000,
       position: 'bottom',
       color: 'dark',
@@ -80,17 +82,17 @@ export default function Address() {
 
   return (
     <IonPage>
-      <AppHeader title="Delivery" defaultHref="/cart" />
+      <AppHeader title={t('address.title')} defaultHref="/cart" />
       <IonContent fullscreen className="address-page">
         <div className="page-pad address-page__inner">
-          <h1 className="h1">Where should we deliver?</h1>
+          <h1 className="h1">{t('address.heading')}</h1>
           <IonList lines="none" className="address-page__form">
             <IonItem className="input-kiosk" lines="none">
-              <IonLabel position="floating">Name</IonLabel>
+              <IonLabel position="floating">{t('address.name')}</IonLabel>
               <IonInput value={name} onIonInput={(e) => setName(String(e.detail.value ?? ''))} />
             </IonItem>
             <IonItem className="input-kiosk" lines="none">
-              <IonLabel position="floating">Phone</IonLabel>
+              <IonLabel position="floating">{t('address.phone')}</IonLabel>
               <IonInput
                 inputmode="numeric"
                 value={phone}
@@ -98,7 +100,7 @@ export default function Address() {
               />
             </IonItem>
             <IonItem className="input-kiosk" lines="none">
-              <IonLabel position="floating">Address</IonLabel>
+              <IonLabel position="floating">{t('address.line')}</IonLabel>
               <IonTextarea
                 autoGrow
                 value={line1}
@@ -106,11 +108,11 @@ export default function Address() {
               />
             </IonItem>
             <IonItem className="input-kiosk" lines="none">
-              <IonLabel position="floating">City</IonLabel>
+              <IonLabel position="floating">{t('address.city')}</IonLabel>
               <IonInput value={city} onIonInput={(e) => setCity(String(e.detail.value ?? ''))} />
             </IonItem>
             <IonItem className="input-kiosk" lines="none">
-              <IonLabel position="floating">Pincode</IonLabel>
+              <IonLabel position="floating">{t('address.pincode')}</IonLabel>
               <IonInput
                 inputmode="numeric"
                 value={pincode}
@@ -122,7 +124,7 @@ export default function Address() {
           </IonList>
 
           <IonButton expand="block" className="primary-btn btn-press" onClick={save}>
-            Save & Continue to Checkout
+            {t('address.saveCta')}
           </IonButton>
         </div>
       </IonContent>
