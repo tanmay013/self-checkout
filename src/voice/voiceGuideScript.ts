@@ -28,14 +28,14 @@ const STEPS: Array<{ test: (pathname: string) => boolean; line: Line }> = [
     test: (p) => p === '/scan',
     line: {
       en: 'Scan step. Point the camera at the barcode on the price tag, or type the product I D below.',
-      hi: 'स्कैन चरण। कैमरा कीमत टैग के बारकोड पर रखें, या नीचे उत्पाद आईडी टाइप करें।',
+      hi: 'स्कैन चरण। कैमरा कीमत टैग के बारकोड पर रखें, या नीचे फ्रेम आईडी टाइप करें।',
     },
   },
   {
     test: (p) => p === '/enter-id',
     line: {
       en: 'Enter the product code from the tag, then continue.',
-      hi: 'टैग से उत्पाद कोड दर्ज करें, फिर आगे बढ़ें।',
+      hi: 'टैग से फ्रेम कोड दर्ज करें, फिर आगे बढ़ें।',
     },
   },
   {
@@ -56,7 +56,7 @@ const STEPS: Array<{ test: (pathname: string) => boolean; line: Line }> = [
     test: (p) => p.startsWith('/product/'),
     line: {
       en: 'Product details. Review price and options, then add to cart or choose lenses.',
-      hi: 'उत्पाद विवरण। कीमत और विकल्प देखें, फिर कार्ट में जोड़ें या लेंस चुनें।',
+      hi: 'फ्रेम विवरण। कीमत और विकल्प देखें, फिर कार्ट में जोड़ें या लेंस चुनें।',
     },
   },
   {

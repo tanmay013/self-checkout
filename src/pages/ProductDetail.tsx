@@ -294,6 +294,37 @@ function useHeroSwipe(opts: {
   };
 }
 
+/** Centers the active thumb inside the horizontal strip only — never scrolls the page. */
+function scrollThumbsStripToActive(
+  strip: HTMLDivElement,
+  activeIdx: number,
+  behavior: ScrollBehavior = 'smooth'
+) {
+  const thumb = strip.querySelector<HTMLElement>(`[data-idx="${activeIdx}"]`);
+  if (!thumb) return;
+  const sr = strip.getBoundingClientRect();
+  const tr = thumb.getBoundingClientRect();
+  const delta = tr.left + tr.width / 2 - (sr.left + sr.width / 2);
+  if (Math.abs(delta) < 2) return;
+  strip.scrollBy({ left: delta, behavior });
+}
+
+function useHeroCardInView(heroKey: string | number | undefined) {
+  const heroCardRef = useRef<HTMLDivElement | null>(null);
+  const [inView, setInView] = useState(false);
+  useEffect(() => {
+    const el = heroCardRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([e]) => setInView(Boolean(e?.isIntersecting)),
+      { threshold: 0.08, rootMargin: '0px' }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [heroKey]);
+  return { heroCardRef, inView };
+}
+
 /* ==================== Rich (Lenskart) view ==================== */
 
 function RichView({ raw }: { raw: LenskartProductRaw }) {
@@ -314,35 +345,27 @@ function RichView({ raw }: { raw: LenskartProductRaw }) {
   const [activeImg, setActiveImg] = useState(0);
   const [manualTs, setManualTs] = useState(0);
   const thumbsRef = useRef<HTMLDivElement | null>(null);
+  const { heroCardRef, inView: heroInView } = useHeroCardInView(raw.id);
   useEffect(() => {
     setActiveImg(0);
     setManualTs(0);
   }, [raw.id]);
 
-  // Auto-advance every 5s; reset timer on manual interaction
+  // Auto-advance only while hero carousel is visible (avoids stray scroll + wasted ticks)
   useEffect(() => {
-    if (mainImages.length <= 1) return;
+    if (mainImages.length <= 1 || !heroInView) return;
     const t = setInterval(() => {
       setActiveImg((i) => (i + 1) % mainImages.length);
     }, 5000);
     return () => clearInterval(t);
-  }, [mainImages.length, manualTs]);
+  }, [mainImages.length, manualTs, heroInView]);
 
-  // Scroll the active thumbnail into view whenever it changes
+  // Keep active thumb centered in the strip (strip scroll only — never scrollIntoView on document)
   useEffect(() => {
     const el = thumbsRef.current;
-    if (!el) return;
-    const btn = el.querySelector<HTMLButtonElement>(
-      `[data-idx="${activeImg}"]`
-    );
-    if (btn) {
-      btn.scrollIntoView({
-        behavior: 'smooth',
-        inline: 'center',
-        block: 'nearest',
-      });
-    }
-  }, [activeImg]);
+    if (!el || !heroInView) return;
+    scrollThumbsStripToActive(el, activeImg);
+  }, [activeImg, heroInView]);
 
   const swipeHandlers = useHeroSwipe({
     enabled: mainImages.length > 1,
@@ -431,7 +454,7 @@ function RichView({ raw }: { raw: LenskartProductRaw }) {
     <div className="pd-scroll">
       {/* ---------------- Hero card ---------------- */}
       <section className="pd-hero">
-        <div className="pd-hero__card">
+        <div ref={heroCardRef} className="pd-hero__card">
           <div
             className={`pd-hero__imgwrap${
               mainImages.length > 1 ? ' pd-hero__imgwrap--swipable' : ''
@@ -1019,25 +1042,23 @@ function BasicView({ product }: { product: Product }) {
   const [activeImg, setActiveImg] = useState(0);
   const [manualTs, setManualTs] = useState(0);
   const thumbsRef = useRef<HTMLDivElement | null>(null);
+  const { heroCardRef, inView: heroInView } = useHeroCardInView(product.id);
   useEffect(() => {
     setActiveImg(0);
     setManualTs(0);
   }, [product.id]);
   useEffect(() => {
-    if (images.length <= 1) return;
+    if (images.length <= 1 || !heroInView) return;
     const t = setInterval(() => {
       setActiveImg((i) => (i + 1) % images.length);
     }, 5000);
     return () => clearInterval(t);
-  }, [images.length, manualTs]);
+  }, [images.length, manualTs, heroInView]);
   useEffect(() => {
     const el = thumbsRef.current;
-    if (!el) return;
-    const btn = el.querySelector<HTMLButtonElement>(
-      `[data-idx="${activeImg}"]`
-    );
-    btn?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-  }, [activeImg]);
+    if (!el || !heroInView) return;
+    scrollThumbsStripToActive(el, activeImg);
+  }, [activeImg, heroInView]);
 
   const swipeHandlers = useHeroSwipe({
     enabled: images.length > 1,
@@ -1054,7 +1075,7 @@ function BasicView({ product }: { product: Product }) {
   return (
     <div className="pd-scroll">
       <section className="pd-hero">
-        <div className="pd-hero__card">
+        <div ref={heroCardRef} className="pd-hero__card">
           <div
             className={`pd-hero__imgwrap${
               images.length > 1 ? ' pd-hero__imgwrap--swipable' : ''
