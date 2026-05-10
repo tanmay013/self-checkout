@@ -201,6 +201,9 @@ function pickGoogleDefaultVoice(targetLang: string, voices: SpeechSynthesisVoice
  */
 export function waitForVoices(): Promise<SpeechSynthesisVoice[]> {
   const synth = window.speechSynthesis;
+  if (!synth) {
+    return Promise.resolve([]);
+  }
   const immediate = synth.getVoices();
   if (immediate.length > 0) {
     return Promise.resolve(immediate);

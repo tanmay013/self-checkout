@@ -1,7 +1,9 @@
+import { Capacitor } from '@capacitor/core';
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useLocaleStore } from '../store/useLocaleStore';
 import { useVoiceGuideStore } from '../store/useVoiceGuideStore';
+import { speakAndroidCapacitorTts, stopAndroidCapacitorTts } from '../voice/androidCapacitorTts';
 import { pickFemaleVoice, waitForVoices } from '../voice/pickFemaleVoice';
 import { getVoiceGuideMessage } from '../voice/voiceGuideScript';
 
@@ -15,8 +17,15 @@ export function VoiceGuideAnnouncer() {
   const locale = useLocaleStore((s) => s.locale);
 
   useEffect(() => {
+    const useNativeAndroidTts =
+      Capacitor.isNativePlatform() && Capacitor.getPlatform() === 'android';
+
     if (!enabled) {
-      window.speechSynthesis.cancel();
+      if (useNativeAndroidTts) {
+        void stopAndroidCapacitorTts();
+      } else {
+        window.speechSynthesis?.cancel();
+      }
       return;
     }
 
@@ -26,11 +35,30 @@ export function VoiceGuideAnnouncer() {
     const lang = locale === 'hi' ? 'hi-IN' : 'en-IN';
     let cancelled = false;
 
+    if (useNativeAndroidTts) {
+      void (async () => {
+        try {
+          await speakAndroidCapacitorTts(text, lang, { isCancelled: () => cancelled });
+        } catch {
+          // Missing TTS data / engine errors should not break navigation.
+        }
+      })();
+      return () => {
+        cancelled = true;
+        void stopAndroidCapacitorTts();
+      };
+    }
+
+    const synth = window.speechSynthesis;
+    if (!synth) {
+      return;
+    }
+
     void (async () => {
       const voices = await waitForVoices();
       if (cancelled) return;
 
-      window.speechSynthesis.cancel();
+      synth.cancel();
       const utter = new SpeechSynthesisUtterance(text);
       utter.lang = lang;
       utter.rate = 0.9;
@@ -39,12 +67,12 @@ export function VoiceGuideAnnouncer() {
       if (voice) {
         utter.voice = voice;
       }
-      window.speechSynthesis.speak(utter);
+      synth.speak(utter);
     })();
 
     return () => {
       cancelled = true;
-      window.speechSynthesis.cancel();
+      synth.cancel();
     };
   }, [pathname, enabled, locale]);
 
